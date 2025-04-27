@@ -1,0 +1,96 @@
+\documentclass{rapportECL}
+\usepackage{lipsum}
+\title{Rapport ECL - Template} %Titre du fichier
+
+\begin{document}
+
+%----------- Informations du rapport ---------
+
+\titre{Création d'une application mobile} %Titre du fichier .pdf
+\UE{SAÉ 2.05} %Nom de la UE
+\sujet{Gestion de projet} %Nom du sujet
+
+\enseignant{Inès \textsc{Hammouche}} %Nom de l'enseignant
+
+\eleves{Baptiste \textsc{Lavogiez} \\
+		Mark \textsc{Zavadskiyi} \\ 
+		Alex \textsc{Dupuis-Lopez} \\ Thibaut \textsc{Demaret} \\ Angèl \textsc{Zheng}} %Nom des élèves
+
+%----------- Initialisation -------------------
+        
+\fairemarges %Afficher les marges
+\fairepagedegarde %Créer la page de garde
+\tabledematieres %Créer la table de matières
+
+%------------ Corps du rapport ----------------
+
+
+\section{Présentation} 
+
+
+\subsection{Quelles sont nos origines ?}
+
+Qui oserait rogner les dépenses de ses\emph{ besoins primitifs} ? C’est la question qui a\textbf{ donné naissance} à Proodle. Offrir aux consommateurs \textbf{une simplicité d’utilisation en répondant au besoin le plus primitif : manger}.
+
+L’application est un réseau social de partage de recettes de cuisine, \textbf{facilitant le partage et la recherche en fonction de nos ingrédients}.
+
+L’application permet de trouver facilement de nouvelles recettes de cuisine, et peut s’adapter avec ce que vous avez dans votre Frigo grâce à une \textbf{technologie de reconnaissance IA !}
+
+
+\subsection{Qui visons-nous ?}
+
+Elle est destinée aux personnes voulant \emph{partager leur amour de la cuisine} mais aussi pour ceux qui \textbf{ne veulent pas s’embêter à encore trouver de nouvelles recettes}.
+
+Elle s'adresse surtout aux\emph{ personnes entre 16 et 40 ans} ayant le\textbf{ besoin de cuisiner} et étant\textbf{ familiarisées avec la technologie}. Néanmoins, d’autres publics \textbf{ne sont pas du tout inatteignables}, ce public constitue juste notre cible principale.
+
+\subsection{Qu’est-ce qui nous différencie ?}
+
+L’application sera composé d’une partie recette où il y aura des recettes ajouter par la modération et accessible pour tous, une partie réseaux sociaux où les utilisateur peuvent discuter entre eux et se partager des recettes, et une partie IA qui permet à un utilisateur de prendre en photo son frigo avec une recette trouvée en conséquence. Ce qu’il y a de plus, c’est pouvoir partager nos recettes, et se baser dessus pour la recherche faite par l’ia.
+
+\subsection{Quel est notre message ?}
+
+Notre slogan sera : Cooking Brings Us Together ! La cuisine nous rassemble !
+
+Le feu. Le foyer. C’est des mots qui résonnent avec nos vécus ancestraux ; la nourriture rassemblera éternellement les êtres humains. C’est, attaché à cela, que nous véhiculons, avec fierté, nos valeurs : L'Accessibilité, La Créativité, Le Partage. Notre évolution technologique ne signifie pas rompre avec notre passé. Mais elle permet de le faciliter. Plus confortablement. Dans l’air du temps.
+
+Telles sont nos valeurs. Proodle offrira un large choix culinaire en plus d’en faciliter l'accès. Elle permettra à tous les utilisateurs de faire profiter au monde entier leurs propres créations. Créativité alimentée par la passion culinaire partagée entre tous les utilisateurs.
+
+\subsection{Comment nous représentons-nous ?}
+
+Alliant savoir et cuisine, notre logo est :
+\insererfigure{img/logo.png}{10cm}{Logo de notre application}{Label de la figure}
+
+\section{Deuxième section}
+
+\lipsum[3-5] %Effacer cette ligne et écrire le texte souhaité
+
+%------------- Commandes utiles ----------------
+
+\section{Quelques commandes}
+
+Voici quelques commandes utiles :
+
+%------ Pour insérer et citer une image centralisée -----
+
+\insererfigure{logos/logo.png}{3cm}{Légende de la figure}{Label de la figure}
+% Le premier argument est le chemin pour la photo
+% Le deuxième est la hauteur de la photo
+% Le troisième la légende
+% Le quatrième le label
+Ici, je cite l'image \ref{fig: Label de la figure}
+
+
+%------- Pour insérer et citer une équation --------------
+
+\begin{equation} \label{eq: exemple}
+\rho + \Delta = 42
+\end{equation}
+
+L'équation \ref{eq: exemple} est cité ici. 
+
+% ------- Pour écrire des variables ----------------------
+
+Pour écrire des variables dans le texte, il suffit de mettre le symbole \$ entre le texte souhaité comme : constante $\rho$. 
+
+
+\end{document}

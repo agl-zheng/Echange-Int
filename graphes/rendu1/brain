@@ -1,0 +1,11 @@
+1. À partir d’un ensemble d’adolescents hôtes et un ensemble d’adolescents visiteurs, construire un
+graphe biparti complet valué. Les sommets du graphe sont les adolescents. Le poids d’une arête
+traduit la compatibilité et l’affinité entre deux adolescents.
+
+Sommet adolescents :::
+
+
+
+2. Exécuter un algorithme de calcul d’affectation à coût minimal sur ce graphe.
+
+3. Depuis le résultat de l’algorithme, déduire un appariement des adolescents.
