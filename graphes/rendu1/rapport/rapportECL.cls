@@ -14,6 +14,11 @@
 \RequirePackage{subcaption}
 \RequirePackage{wallpaper}
 \RequirePackage{nomencl}
+\RequirePackage{minted}
+\RequirePackage{xcolor}
+\RequirePackage{listings}
+\RequirePackage{tcolorbox}
+
 %\makenomenclature
 \RequirePackage{fancyhdr}
 %\pagestyle{fancy}
@@ -92,6 +97,4 @@
 \label{fig: #4}
 \end{figure}
 }
-
-
 
