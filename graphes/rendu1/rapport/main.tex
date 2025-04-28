@@ -1,20 +1,73 @@
 \documentclass{rapportECL}
-\usepackage{lipsum}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{babel}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, listings}
+\newtcblisting{boxPython}{
+  enhanced, 
+  colback=black!3!white, 
+  toprule=1pt, 
+  bottomrule=1pt,
+  leftrule=0pt, 
+  rightrule=0pt, 
+  arc=0mm, 
+  attach boxed title to top left={yshift=-9pt, xshift=4pt},
+  title =  \textcolor{blue!80!black}{\faPython}, 
+  coltitle= black, 
+  boxed title style={colback=white},
+  listing only,
+  listing options={
+	language=python,
+	breaklines,
+	keywordstyle = \color{green!60!black},
+	keywordstyle = {[2]\color{orange}},
+	commentstyle = \color{gray}\itshape,
+	stringstyle  = \color{blue},
+	showstringspaces=false,
+	numbers = left,
+	numberstyle = \tiny,
+	stepnumber=1,
+	numbersep = 20pt
+  },
+}
+% pour les accents
+\lstset{
+	literate=
+		{é}{{\'e}}1
+		{è}{{\`{e}}}1
+		{ê}{{\^{e}}}1
+		{ë}{{\¨{e}}}1
+		{É}{{\'{E}}}1
+		{Ê}{{\^{E}}}1
+		{û}{{\^{u}}}1
+		{ù}{{\`{u}}}1
+		{â}{{\^{a}}}1
+		{à}{{\`{a}}}1
+		{Â}{{\^{A}}}1
+		{ç}{{\c{c}}}1
+		{Ç}{{\c{C}}}1
+		{ô}{{\^{o}}}1
+		{Ô}{{\^{O}}}1
+		{î}{{\^{i}}}1
+		{Î}{{\^{I}}}1,
+}
+
 \title{Rapport ECL - Template} %Titre du fichier
 
 \begin{document}
 
 %----------- Informations du rapport ---------
 
-\titre{Création d'une application mobile} %Titre du fichier .pdf
-\UE{SAÉ 2.05} %Nom de la UE
-\sujet{Gestion de projet} %Nom du sujet
+\titre{Graphes - Version 1} %Titre du fichier .pdf
+\UE{SAÉ S2.02} %Nom de la UE
+\sujet{Théorie des graphes} %Nom du sujet
 
-\enseignant{Inès \textsc{Hammouche}} %Nom de l'enseignant
+\enseignant{Iovka \textsc{Boneva}} %Nom de l'enseignant
 
 \eleves{Baptiste \textsc{Lavogiez} \\
 		Mark \textsc{Zavadskiyi} \\ 
-		Alex \textsc{Dupuis-Lopez} \\ Thibaut \textsc{Demaret} \\ Angèl \textsc{Zheng}} %Nom des élèves
+		Angèl \textsc{Zheng}} %Nom des élèves
 
 %----------- Initialisation -------------------
         
@@ -24,73 +77,69 @@
 
 %------------ Corps du rapport ----------------
 
+\section{Version 1} 
 
-\section{Présentation} 
+\subsection {Introduction}
+Ce \textbf{rapport} présentera la version 1 du rapport de la partie \emph{Graphes} de la SAÉ S2.02. Il traitera de modélisation théorique d'appareillement, puis de la réalisation d'un pseudo-code.
 
+\subsection{Choix pour la modélisation}
 
-\subsection{Quelles sont nos origines ?}
+\textbf{Forte affinité}
+\newline
 
-Qui oserait rogner les dépenses de ses\emph{ besoins primitifs} ? C’est la question qui a\textbf{ donné naissance} à Proodle. Offrir aux consommateurs \textbf{une simplicité d’utilisation en répondant au besoin le plus primitif : manger}.
+La paire \emph{(H1,V1)} présente une \textbf{forte affinité} selon nos critères car :
+	- c
+	- d
 
-L’application est un réseau social de partage de recettes de cuisine, \textbf{facilitant le partage et la recherche en fonction de nos ingrédients}.
+\textbf{Faible affinité}
+\newline
 
-L’application permet de trouver facilement de nouvelles recettes de cuisine, et peut s’adapter avec ce que vous avez dans votre Frigo grâce à une \textbf{technologie de reconnaissance IA !}
+La paire \emph{(H2,V2)} présente une \textbf{faible affinité} selon nos critères car :
+	- e
+	- f
 
+\textbf{Arbitrage entre les critères d'affinité}
+\newline
 
-\subsection{Qui visons-nous ?}
+\subsection{Exemple complet}
 
-Elle est destinée aux personnes voulant \emph{partager leur amour de la cuisine} mais aussi pour ceux qui \textbf{ne veulent pas s’embêter à encore trouver de nouvelles recettes}.
+\subsection{Score d'affinité}
 
-Elle s'adresse surtout aux\emph{ personnes entre 16 et 40 ans} ayant le\textbf{ besoin de cuisiner} et étant\textbf{ familiarisées avec la technologie}. Néanmoins, d’autres publics \textbf{ne sont pas du tout inatteignables}, ce public constitue juste notre cible principale.
+Après avoir réfléchi sur un appareillement entre les hôtes et visiteurs, il est temps de mettre en place une logique d'importance sur chaque critère. Pour ce faire, un algorithme en pseudo-code nous permet de définir un score d'affinité entre chaque hôte et visiteur. Ce score varie en fonction des carastéristiques similaires constatées afin d'appareiller des hôtes et visiteurs les plus compatibles possible. Plus ce score est bas, plus les personnes sont jugées compatibles.
 
-\subsection{Qu’est-ce qui nous différencie ?}
+\begin{boxPython}
+score_affinité_1(hôte, visiteur):
+    score = 10
+    // valeur initiale du score
 
-L’application sera composé d’une partie recette où il y aura des recettes ajouter par la modération et accessible pour tous, une partie réseaux sociaux où les utilisateur peuvent discuter entre eux et se partager des recettes, et une partie IA qui permet à un utilisateur de prendre en photo son frigo avec une recette trouvée en conséquence. Ce qu’il y a de plus, c’est pouvoir partager nos recettes, et se baser dessus pour la recherche faite par l’ia.
+    hote.age=dateaujourdhui-hote.naiss
+    visiteur.age=dateaujourdhui-visiteur.naiss
 
-\subsection{Quel est notre message ?}
+    diff = valeurabsolue(hôte.naiss - visiteur.naiss) 
+    // la différence se compte à la précision du mois
 
-Notre slogan sera : Cooking Brings Us Together ! La cuisine nous rassemble !
+    si diff <= 18 mois
+        score += (diff / 12) * 0.9**age
+    sinon 
+        score += ((diff / 12) * 0.9**age)*1.5 // la différence est plus prononcée avec un facteur de 1.5 car ils sont assez éloignés en âge (+ de 18 mois)
 
-Le feu. Le foyer. C’est des mots qui résonnent avec nos vécus ancestraux ; la nourriture rassemblera éternellement les êtres humains. C’est, attaché à cela, que nous véhiculons, avec fierté, nos valeurs : L'Accessibilité, La Créativité, Le Partage. Notre évolution technologique ne signifie pas rompre avec notre passé. Mais elle permet de le faciliter. Plus confortablement. Dans l’air du temps.
+    // l'objectif est de calculer une différence qui est proportionnelle à l'âge des personnes.
+    // quand on a 10 ans, et l'autre 11 ans, l'autre est 10% plus âgé ;
+    // quand on a 20 ans, et l'autre 21 ans, l'autre est 5% plus âgé ;
+    // le but est de mettre la différence, et donc l'impact sur l'affinité, à l'échelle de l'âge de la personne.
 
-Telles sont nos valeurs. Proodle offrira un large choix culinaire en plus d’en faciliter l'accès. Elle permettra à tous les utilisateurs de faire profiter au monde entier leurs propres créations. Créativité alimentée par la passion culinaire partagée entre tous les utilisateurs.
+    si hôte.gender != visiteur.pair_gender
+        score = score * 1.5
+    // la séquence contraire de cet événement ne change pas le score, donc on cherche la négativité initiale de la comparaison
 
-\subsection{Comment nous représentons-nous ?}
+    si visiteur.gender != hôte.pair_gender
+        score = score * 1.5
+    N = nombre_hobbies_en_commun(hôte, visiteur)
+        score = score * 0.85**N
+retourner score
 
-Alliant savoir et cuisine, notre logo est :
-\insererfigure{img/logo.png}{10cm}{Logo de notre application}{Label de la figure}
+\end{boxPython}
 
-\section{Deuxième section}
-
-\lipsum[3-5] %Effacer cette ligne et écrire le texte souhaité
-
-%------------- Commandes utiles ----------------
-
-\section{Quelques commandes}
-
-Voici quelques commandes utiles :
-
-%------ Pour insérer et citer une image centralisée -----
-
-\insererfigure{logos/logo.png}{3cm}{Légende de la figure}{Label de la figure}
-% Le premier argument est le chemin pour la photo
-% Le deuxième est la hauteur de la photo
-% Le troisième la légende
-% Le quatrième le label
-Ici, je cite l'image \ref{fig: Label de la figure}
-
-
-%------- Pour insérer et citer une équation --------------
-
-\begin{equation} \label{eq: exemple}
-\rho + \Delta = 42
-\end{equation}
-
-L'équation \ref{eq: exemple} est cité ici. 
-
-% ------- Pour écrire des variables ----------------------
-
-Pour écrire des variables dans le texte, il suffit de mettre le symbole \$ entre le texte souhaité comme : constante $\rho$. 
-
+\subsection{Retour sur l'exemple}
 
 \end{document}
