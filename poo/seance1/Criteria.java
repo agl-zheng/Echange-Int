@@ -16,4 +16,5 @@ public enum Criteria {
     public char getType() {
         return type;
     }
+
 }
