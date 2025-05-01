@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.31)  30 APR 2025 11:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.31)  1 MAY 2025 10:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1062,7 +1062,14 @@ ode.tex
 Library (tcolorbox): 'tcbprocessing.code.tex' version '6.2.0'
 )
 \c@tcblisting=\count383
-)) (main.aux)
+)) (main.aux
+
+LaTeX Warning: Label `fig: Label de la figure' multiply defined.
+
+
+LaTeX Warning: Label `fig: Label de la figure' multiply defined.
+
+)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 59.
@@ -1189,7 +1196,7 @@ CL.jpg> <./logos/logo.png>] (main.toc)
 \tf@toc=\write7
 \openout7 = `main.toc'.
 
-<logos/logo_ECL.jpg, id=52, 1204.5pt x 232.87pt>
+<logos/logo_ECL.jpg, id=53, 1204.5pt x 232.87pt>
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 77.
@@ -1201,7 +1208,7 @@ been already used, duplicate ignored
                    \relax 
 l.77 \tabledematieres
                       %Créer la table de matières [1 <./logos/logo_ECL.jpg>]
-<img/hotes_visiteurs.png, id=61, 1028.643pt x 310.761pt>
+<img/hotes_visiteurs.png, id=62, 1028.643pt x 310.761pt>
 File: img/hotes_visiteurs.png Graphic file (type png)
 <use img/hotes_visiteurs.png>
 Package pdftex.def Info: img/hotes_visiteurs.png  used on input line 88.
@@ -1213,7 +1220,7 @@ Overfull \hbox (15.66153pt too wide) in paragraph at lines 88--88
 
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 116.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 114.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
 [2 <./img/hotes_visiteurs.png>]
 \g__tcobox_out_iow=\write8
@@ -1226,15 +1233,30 @@ File: lstlang1.sty 2023/02/27 1.9 listings language file
 (main.listing)
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 161.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 165.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [3]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 171.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 172.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [4]
-runsystem(latexminted cleantemp  --timestamp 20250430110414 FAD58DE7366495DB465
+<img/calcul_affinite.png, id=117, 495.65175pt x 140.32425pt>
+File: img/calcul_affinite.png Graphic file (type png)
+<use img/calcul_affinite.png>
+Package pdftex.def Info: img/calcul_affinite.png  used on input line 173.
+(pdftex.def)             Requested size: 402.00513pt x 113.81102pt.
+<img/calcul_affinite_csv.png, id=118, 308.95425pt x 119.84775pt>
+File: img/calcul_affinite_csv.png Graphic file (type png)
+<use img/calcul_affinite_csv.png>
+Package pdftex.def Info: img/calcul_affinite_csv.png  used on input line 177.
+(pdftex.def)             Requested size: 293.40115pt x 113.81102pt.
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 186.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [5 <./img/calcul_affinite.png> <./img/calcul_affinite_csv.png>]
+runsystem(latexminted cleantemp  --timestamp 20250501101032 FAD58DE7366495DB465
 0CFEFAC2FCD61)...disabled (restricted).
 
  (main.aux)
@@ -1242,36 +1264,42 @@ runsystem(latexminted cleantemp  --timestamp 20250430110414 FAD58DE7366495DB465
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
+
+
+LaTeX Warning: There were multiply-defined labels.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 4373BB65BE3C393690D72DA2FF04E38C;848.
  ) 
 Here is how much of TeX's memory you used:
- 42379 strings out of 474485
- 915629 string characters out of 5744678
- 2164542 words of memory out of 5000000
- 64060 multiletter control sequences out of 15000+600000
- 573907 words of font info for 66 fonts, out of 8000000 for 9000
+ 42411 strings out of 474485
+ 916350 string characters out of 5744678
+ 2188542 words of memory out of 5000000
+ 64084 multiletter control sequences out of 15000+600000
+ 575371 words of font info for 68 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 125i,16n,121p,521b,1787s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcti12
+ 125i,16n,121p,664b,1789s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi12
 00.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tc
-rm1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
-0\ecrm0600.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/d
-pi600\eccc1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
-ec/dpi600\ecti1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
-pen/ec/dpi600\ecbx1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/j
-knappen/ec/dpi600\ecbx1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfo
-ur/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/
-ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts
-/pk/ljfour/jknappen/ec/dpi600\eccc1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\f
-onts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\lab\AppData\Local\MiKT
-eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi1440.pk> <C:\Users\lab\AppData\Local\
-MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\lab\AppData\Lo
-cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1728.pk> <C:\Users\lab\AppDat
-a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc2074.pk>
-Output written on main.pdf (5 pages, 221546 bytes).
+ti1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
+0\tcrm1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/d
+pi600\ecrm0600.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
+ec/dpi600\eccc1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
+pen/ec/dpi600\ecti1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/j
+knappen/ec/dpi600\ecbx1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfo
+ur/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/
+ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts
+/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\f
+onts/pk/ljfour/jknappen/ec/dpi600\ecrm0900.pk> <C:\Users\lab\AppData\Local\MiKT
+eX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1440.pk> <C:\Users\lab\AppData\Local\
+MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\lab\AppData\Lo
+cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi1440.pk> <C:\Users\lab\AppDat
+a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\lab\Ap
+pData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1728.pk> <C:\Users\la
+b\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc2074.pk>
+Output written on main.pdf (6 pages, 268386 bytes).
 PDF statistics:
- 476 PDF objects out of 1000 (max. 8388607)
- 43 named destinations out of 1000 (max. 500000)
- 87 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 522 PDF objects out of 1000 (max. 8388607)
+ 49 named destinations out of 1000 (max. 500000)
+ 97 words of extra memory for PDF output out of 10000 (max. 10000000)
 

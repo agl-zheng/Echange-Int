@@ -7,11 +7,14 @@ score_affinité_1(hôte, visiteur):
 
     diff = valeurabsolue(hôte.naiss - visiteur.naiss)
     // la différence se compte à la précision du mois
+    age_moyen = (hote_age + visiteur_age) / 2
 
     si diff <= 18 mois
-        score += (diff / 12) * 0.9**age
+        score += (diff / 12) * 0.9**age_moyen
+	score = score * 0.9 // diminution de 10% car proches en âge
     sinon
-        score += ((diff / 12) * 0.9**age)*1.5 // la différence est plus prononcée avec un facteur de 1.5 car ils sont assez éloignés en âge (+ de 18 mois)
+        score += ((diff / 12) * 0.9**age_moyen)
+	score = score * 1.5 // la différence est plus prononcée avec un facteur de 1.5 car ils sont assez éloignés en âge (+ de 18 mois)
 
     // l'objectif est de calculer une différence qui est proportionnelle à l'âge des personnes.
     // quand on a 10 ans, et l'autre 11 ans, l'autre est 10% plus âgé ;
