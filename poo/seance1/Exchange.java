@@ -25,6 +25,13 @@ public class Exchange {
             return false;
         }
 
+        String hostPrefGender = host.getCriteriaValue(Criteria.PREFERENCE_GENDER);
+        String guestGender = guest.getCriteriaValue(Criteria.GENDER);
+
+        if (!hostPrefGender.equals(guestGender)) {
+            return false;
+        }
+
         // Ajouter d'autres règles de compatibilité ici
         return true;
     }
