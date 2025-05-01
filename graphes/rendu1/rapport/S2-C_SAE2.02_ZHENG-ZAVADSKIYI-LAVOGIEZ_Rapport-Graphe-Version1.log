@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.31)  1 MAY 2025 19:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.31)  1 MAY 2025 22:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1062,8 +1062,20 @@ ode.tex
 Library (tcolorbox): 'tcbprocessing.code.tex' version '6.2.0'
 )
 \c@tcblisting=\count383
-))
-No file S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.aux.
+)) (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.aux
+
+LaTeX Warning: Label `fig: Label de la figure' multiply defined.
+
+
+LaTeX Warning: Label `fig: Label de la figure' multiply defined.
+
+
+LaTeX Warning: Label `fig: Label de la figure' multiply defined.
+
+
+LaTeX Warning: Label `fig: Label de la figure' multiply defined.
+
+)
 \openout1 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.aux
 '.
 
@@ -1131,6 +1143,8 @@ Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count390
 Package hyperref Info: Link coloring OFF on input line 59.
+ (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.out)
+(S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.out)
 \@outlinefile=\write5
 \openout5 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.out
 '.
@@ -1176,12 +1190,12 @@ Package hyperref Info: Link coloring OFF on input line 59.
 
 Package nomencl Info: Writing nomenclature file S2-C_SAE2.02_ZHENG-ZAVADSKIYI-L
 AVOGIEZ_Rapport-Graphe-Version1.nlo on input line 75.
-<logos/logo.png, id=6, 1204.5pt x 232.87pt>
+<logos/logo.png, id=42, 1204.5pt x 232.87pt>
 File: logos/logo.png Graphic file (type png)
 <use logos/logo.png>
 Package pdftex.def Info: logos/logo.png  used on input line 76.
 (pdftex.def)             Requested size: 364.19667pt x 70.4123pt.
-<logos/SteinECL.jpg, id=8, 190.7125pt x 266.9975pt>
+<logos/SteinECL.jpg, id=44, 190.7125pt x 266.9975pt>
 File: logos/SteinECL.jpg Graphic file (type jpg)
 <use logos/SteinECL.jpg>
 Package pdftex.def Info: logos/SteinECL.jpg  used on input line 76.
@@ -1190,12 +1204,12 @@ Package pdftex.def Info: logos/SteinECL.jpg  used on input line 76.
 
 {C:/Users/lab/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./logos/SteinE
 CL.jpg> <./logos/logo.png>]
-No file S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.toc.
+(S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.toc)
 \tf@toc=\write7
 \openout7 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.toc
 '.
 
-<logos/logo_ECL.jpg, id=23, 1204.5pt x 232.87pt>
+<logos/logo_ECL.jpg, id=68, 1204.5pt x 232.87pt>
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 77.
@@ -1207,7 +1221,7 @@ been already used, duplicate ignored
                    \relax 
 l.77 \tabledematieres
                       %Créer la table de matières [1 <./logos/logo_ECL.jpg>]
-<img/hotes_visiteurs.png, id=32, 1028.643pt x 310.761pt>
+<img/hotes_visiteurs.png, id=77, 1028.643pt x 310.761pt>
 File: img/hotes_visiteurs.png Graphic file (type png)
 <use img/hotes_visiteurs.png>
 Package pdftex.def Info: img/hotes_visiteurs.png  used on input line 88.
@@ -1222,7 +1236,7 @@ File: logos/logo_ECL.jpg Graphic file (type jpg)
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 114.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
 [2 <./img/hotes_visiteurs.png>]
-<img/exemple_complet.png, id=46, 1027.4385pt x 296.90926pt>
+<img/exemple_complet.png, id=88, 1027.4385pt x 296.90926pt>
 File: img/exemple_complet.png Graphic file (type png)
 <use img/exemple_complet.png>
 Package pdftex.def Info: img/exemple_complet.png  used on input line 125.
@@ -1247,27 +1261,36 @@ File: logos/logo_ECL.jpg Graphic file (type jpg)
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 183.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [4]
-<img/calcul_affinite.png, id=94, 495.65175pt x 140.32425pt>
+<img/calcul_affinite.png, id=134, 495.65175pt x 140.32425pt>
 File: img/calcul_affinite.png Graphic file (type png)
 <use img/calcul_affinite.png>
 Package pdftex.def Info: img/calcul_affinite.png  used on input line 184.
 (pdftex.def)             Requested size: 402.00513pt x 113.81102pt.
-<img/calcul_affinite_csv.png, id=95, 308.95425pt x 119.84775pt>
+<img/calcul_affinite_csv.png, id=135, 308.95425pt x 119.84775pt>
 File: img/calcul_affinite_csv.png Graphic file (type png)
 <use img/calcul_affinite_csv.png>
 Package pdftex.def Info: img/calcul_affinite_csv.png  used on input line 188.
 (pdftex.def)             Requested size: 293.40115pt x 113.81102pt.
-<img/execution_jar.png, id=96, 394.47375pt x 176.45924pt>
+<img/execution_jar.png, id=136, 394.47375pt x 176.45924pt>
 File: img/execution_jar.png Graphic file (type png)
 <use img/execution_jar.png>
 Package pdftex.def Info: img/execution_jar.png  used on input line 195.
 (pdftex.def)             Requested size: 318.03525pt x 142.26378pt.
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 199.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 198.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [5 <./img/calcul_affinite.png> <./img/calcul_affinite_csv.png> <./img/executio
 n_jar.png>]
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 210.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [6]
+runsystem(latexminted cleantemp  --timestamp 20250501223157 FBABBFBF33CD0C54223
+231A2B7695C4C)...disabled (restricted).
+
+
 (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -1275,27 +1298,20 @@ L3 programming layer <2024-01-04>
  ***********
 
 
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+LaTeX Warning: There were multiply-defined labels.
 
-
-Package rerunfilecheck Warning: File `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Ra
-pport-Graphe-Version1.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOG
-IEZ_Rapport-Graphe-Version1.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  4373BB65BE3C393690D72DA2FF04E38C;848.
+Package rerunfilecheck Info: File `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rappo
+rt-Graphe-Version1.out' has not changed.
+(rerunfilecheck)             Checksum: 9E072056506C327120DC9E1E8B7529F8;1137.
  ) 
 Here is how much of TeX's memory you used:
- 42409 strings out of 474485
- 917356 string characters out of 5744678
+ 42434 strings out of 474485
+ 918602 string characters out of 5744678
  2188542 words of memory out of 5000000
- 64088 multiletter control sequences out of 15000+600000
+ 64101 multiletter control sequences out of 15000+600000
  575371 words of font info for 68 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 125i,16n,121p,722b,1789s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 125i,16n,121p,716b,1789s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi12
 00.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tc
 ti1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
@@ -1315,9 +1331,9 @@ a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\lab\Ap
 pData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1728.pk> <C:\Users\la
 b\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc2074.pk>
 Output written on S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version
-1.pdf (6 pages, 328328 bytes).
+1.pdf (7 pages, 339332 bytes).
 PDF statistics:
- 508 PDF objects out of 1000 (max. 8388607)
- 51 named destinations out of 1000 (max. 500000)
- 59 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 565 PDF objects out of 1000 (max. 8388607)
+ 55 named destinations out of 1000 (max. 500000)
+ 131 words of extra memory for PDF output out of 10000 (max. 10000000)
 

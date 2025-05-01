@@ -28,7 +28,7 @@ def score_affinite_1(hote, visiteur):
 
     # Calcul de la différence d'âge en mois
     diff_mois = abs((hote.naiss.year - visiteur.naiss.year) * 12 + (hote.naiss.month - visiteur.naiss.month))
-    print(hote.nom + " et " + visiteur.nom + " ont comme diff en mois : " + str(diff_mois))
+    #print(hote.nom + " et " + visiteur.nom + " ont comme diff en mois : " + str(diff_mois))
     # Ajustement du score en fonction de la différence d'âge
     if diff_mois <= 18:
         score += (diff_mois / 12) * (0.9 ** age_moyen)

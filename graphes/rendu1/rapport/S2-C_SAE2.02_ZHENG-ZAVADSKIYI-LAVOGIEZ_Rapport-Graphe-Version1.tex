@@ -81,7 +81,7 @@
 \section{Version 1} 
 
 \subsection {Introduction}
-Ce \textbf{rapport} présentera la version 1 du rapport de la partie \emph{Graphes} de la SAÉ S2.02. Il traitera de modélisation théorique d'appareillement, puis de la réalisation d'un pseudo-code. Le problème traité ici est de quantifier l'affinité entre un hôte et un visiteur donné présentant des caractéristiques propres (hobbies, préférence de genre, âge...). Nous devrons juger de leur compatibilité afin de présenter les appareillements les plus justes dans le cadre d'un échange scolaire. Tous les fichiers ou documents utilisés (scripts, archive...) sont disponibles dans l'archive de ce fichier.
+Ce \textbf{rapport} présentera la version 1 du rapport de la partie \emph{Graphes} de la SAÉ S2.02. Il traitera de modélisation théorique d'appariement, puis de la réalisation d'un pseudo-code. Le problème traité ici est de quantifier l'affinité entre un hôte et un visiteur donné présentant des caractéristiques propres (hobbies, préférence de genre, âge...). Nous devrons juger de leur compatibilité afin de présenter les appariements les plus justes dans le cadre d'un échange scolaire. Tous les fichiers ou documents utilisés (scripts, archive...) sont disponibles dans l'archive de ce fichier.
 
 \subsection{Choix pour la modélisation}
 
@@ -124,7 +124,7 @@ Après une introduction théorique à notre vision de ce problème, nous pouvons
 
 \insererfigure{img/exemple_complet.png}{4.5cm}{Tableau complet d'hôtes et de visiteurs}{Label de la figure}
 
-L'appareillement que nous pensons être le meilleur est :
+L'appariement que nous pensons être le meilleur est :
 
 \begin{itemize}
 	\item Alix et Xavier
@@ -135,7 +135,7 @@ L'appareillement que nous pensons être le meilleur est :
 
 \subsection{Score d'affinité}
 
-Après avoir réfléchi sur un appareillement entre les hôtes et visiteurs, il est temps de mettre en place une logique d'importance sur chaque critère. Pour ce faire, un algorithme en pseudo-code nous permet de définir un score d'affinité entre chaque hôte et visiteur. Ce score varie en fonction des carastéristiques similaires constatées afin d'appareiller des hôtes et visiteurs les plus compatibles possible. Plus ce score est bas, plus les personnes sont jugées compatibles.
+Après avoir réfléchi sur un appariement entre les hôtes et visiteurs, il est temps de mettre en place une logique d'importance sur chaque critère. Pour ce faire, un algorithme en pseudo-code nous permet de définir un score d'affinité entre chaque hôte et visiteur. Ce score varie en fonction des carastéristiques similaires constatées afin d'appareiller des hôtes et visiteurs les plus compatibles possible. Plus ce score est bas, plus les personnes sont jugées compatibles.
 Ces valeurs seront utilisées par la suite afin de construire les poids des arêtes d'un \textbf{graphe biparti}.
 
 \begin{codebox}
@@ -189,12 +189,21 @@ Représenté au \emph{format CSV}, on obtient le fichier suivant :
 
 Nous remarquons que les scores obtenus sont cohérents et qu'il n'y a pas d'énorme écart de valeur.
 
-Ensuite, nous n'avons plus qu'à calculer l'appareillement de poids minimal pour ce graphe en utilisant l'archive \emph{jar} \textbf{\emph{"calcul-affectation"}} prenant en entrée un fichier CSV.
-Nous obtenons alors l'appareillement suivant :
+Ensuite, nous n'avons plus qu'à calculer l'affectation de coût minimal pour ce graphe en utilisant l'archive \emph{jar} \textbf{\emph{"calcul-affectation"}} prenant en entrée un fichier CSV.
+Nous obtenons alors l'appariement suivant :
 
 \insererfigure{img/execution_jar.png}{5cm}{Exécution de l'archive sur le graphe}{Label de la figure}
 
-L'appareillement obtenu est celui que nous avions identifié comme le meilleur, et c'est fortement probable, car nous l'avons jugé selon nos critères.
+L'appariement obtenu n'est pas totalement celui que nous avions identifié comme le meilleur, car il y a plusieurs possibilités et nous pouvons remarquer que Alix a du "sacrifier" sa bonne entente avec Xavier au profit de celle entre Diego et Xavier, car le "second choix" de Alix est moins coûteux que celui de Diego.
+
+Ce genre de remarque est difficile à établir sans programme, ou alors elle est affirmée avec peu de certitudes. Le programme nous aide alors à voir plus loin que les simples affinités en réglant des conflits d'appariement.
+
+\subsection{Conclusion}
+Cette version 1 nous a permis d'établir les bases de notre solution d'appariement en prenant en main les outils utiles, qu'ils soient théoriques (pseudo-code) ou pratiques (affectation, génération CSV...).
+
+\section{Version 2}
+
+\section{Version 3}
 
 
 
