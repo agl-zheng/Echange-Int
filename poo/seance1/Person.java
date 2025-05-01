@@ -1,6 +1,8 @@
 import java.util.HashMap;
 import java.util.Map;
 
+// Qu'est-ce qu'une personne ?
+// Une personne est un hôte ou un invité dans un échange, qui peut être l'un ou l'autre.
 public class Person {
     private String firstName;
     private String lastName;

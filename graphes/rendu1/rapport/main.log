@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.31)  30 APR 2025 10:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.31)  30 APR 2025 11:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1213,7 +1213,7 @@ Overfull \hbox (15.66153pt too wide) in paragraph at lines 88--88
 
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 114.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 116.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
 [2 <./img/hotes_visiteurs.png>]
 \g__tcobox_out_iow=\write8
@@ -1234,7 +1234,7 @@ File: logos/logo_ECL.jpg Graphic file (type jpg)
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 171.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [4]
-runsystem(latexminted cleantemp  --timestamp 20250430104944 FAD58DE7366495DB465
+runsystem(latexminted cleantemp  --timestamp 20250430110414 FAD58DE7366495DB465
 0CFEFAC2FCD61)...disabled (restricted).
 
  (main.aux)
@@ -1269,7 +1269,7 @@ eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi1440.pk> <C:\Users\lab\AppData\Local\
 MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\lab\AppData\Lo
 cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1728.pk> <C:\Users\lab\AppDat
 a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc2074.pk>
-Output written on main.pdf (5 pages, 221542 bytes).
+Output written on main.pdf (5 pages, 221546 bytes).
 PDF statistics:
  476 PDF objects out of 1000 (max. 8388607)
  43 named destinations out of 1000 (max. 500000)
