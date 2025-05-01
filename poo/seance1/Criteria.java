@@ -1,8 +1,7 @@
 public enum Criteria {
     GUEST_ANIMAL_ALLERGY('B'),
     HOST_HAS_ANIMAL('B'),
-    FIRST_NAME('T'),
-    LAST_NAME('T'),
+    PREFERENCE_GENDER('T'),
     GENDER('T'),
     DATE_OF_BIRTH('D'),
     COUNTRY_OF_ORIGIN('T');

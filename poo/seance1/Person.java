@@ -41,11 +41,6 @@ public class Person {
         return res + "]"; 
     }
 
-    public boolean compatibleCriteria(String otherCriteria){
-        return true;
-    }
-
-
     @Override
     public String toString(){
         return "Person { " +

@@ -1,24 +1,24 @@
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 public class TestPerson {
     public static void main(String[] args) {
-        // Créer un étudiant
-        // LocalDateTime naiss = new LocalDateTime();
+        // Instanciation d'objets Personne
         Person alice = new Person("Alice", "Smith");
-
-        // Définir les critères pour Alice
-        alice.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "true"); // Alice est allergique aux animaux
-        alice.addCriteriaValue(Criteria.COUNTRY_OF_ORIGIN, "France");
-
-        // Afficher les informations d'Alice
-        System.out.println(alice + "");
-
-        // Vérifier si Alice est allergique aux animaux
-        // String isAllergic = alice.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
-        // String country = alice.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
-        // System.out.println("Alice est allergique aux animaux ? " + isAllergic);
-        // System.out.println("Alice est de quel pays ? " + country);
+        alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL,"true");
+        alice.addCriteriaValue(Criteria.PREFERENCE_GENDER,"Female");
+        alice.addCriteriaValue(Criteria.DATE_OF_BIRTH,"2006-04-12");
+        
+        Person bob = new Person("Alice", "Smith");
+        bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY,"fasle");
+        bob.addCriteriaValue(Criteria.GENDER,"Male");
+        bob.addCriteriaValue(Criteria.COUNTRY_OF_ORIGIN,"France");
+        
+        //Tests de la fonction permettant l'affichage de Person
+        assertEquals("Person {  firstName='Alice', lastName='Smith', criteriaValues =  [PREFERENCE_GENDER : Female ; HOST_HAS_ANIMAL : true ; DATE_OF_BIRTH : 2006-04-12 ; ]}",alice.toString());
+        assertEquals("Person {  firstName='Alice', lastName='Smith', criteriaValues =  [GUEST_ANIMAL_ALLERGY : fasle ; GENDER : Male ; COUNTRY_OF_ORIGIN : France ; ]}",bob.toString());    
     }
 }
