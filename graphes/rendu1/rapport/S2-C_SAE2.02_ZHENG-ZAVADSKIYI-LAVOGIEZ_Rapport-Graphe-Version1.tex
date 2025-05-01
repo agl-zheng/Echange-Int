@@ -81,7 +81,7 @@
 \section{Version 1} 
 
 \subsection {Introduction}
-Ce \textbf{rapport} présentera la version 1 du rapport de la partie \emph{Graphes} de la SAÉ S2.02. Il traitera de modélisation théorique d'appareillement, puis de la réalisation d'un pseudo-code. Le problème traité ici est l'affinité entre un hôte et un visiteur donné présentant des caractéristiques propres. Nous devrons juger de leur compatibilité afin de présenter les appareillements les plus justes.
+Ce \textbf{rapport} présentera la version 1 du rapport de la partie \emph{Graphes} de la SAÉ S2.02. Il traitera de modélisation théorique d'appareillement, puis de la réalisation d'un pseudo-code. Le problème traité ici est de quantifier l'affinité entre un hôte et un visiteur donné présentant des caractéristiques propres (hobbies, préférence de genre, âge...). Nous devrons juger de leur compatibilité afin de présenter les appareillements les plus justes dans le cadre d'un échange scolaire. Tous les fichiers ou documents utilisés (scripts, archive...) sont disponibles dans l'archive de ce fichier.
 
 \subsection{Choix pour la modélisation}
 
@@ -118,13 +118,25 @@ Ces étudiants sont plus ou moins compatibles, à un niveau tel qu'on ne peut di
 	\item \emph{(H5,V5)} \textbf{partagent un hobby : le volley}. Si ce n'est ce point, ils ne partagent pas beaucoup d'affinité, n'ayant pas de préférence de genre satisfaite, et ayant un an d'écart.
 \end{itemize}
 
-
-
 \subsection{Exemple complet}
+
+Après une introduction théorique à notre vision de ce problème, nous pouvons déterminer un \textbf{exemple complet et pratique}, ayant 4 hôtes et 4 visiteurs sobrement nommés par ordre alphabétique.
+
+\insererfigure{img/exemple_complet.png}{4.5cm}{Tableau complet d'hôtes et de visiteurs}{Label de la figure}
+
+L'appareillement que nous pensons être le meilleur est :
+
+\begin{itemize}
+	\item Alix et Xavier
+	\item Brune et Zorro
+	\item Charlie et Yvan
+	\item Diego et William (par élimination)
+\end{itemize}
 
 \subsection{Score d'affinité}
 
 Après avoir réfléchi sur un appareillement entre les hôtes et visiteurs, il est temps de mettre en place une logique d'importance sur chaque critère. Pour ce faire, un algorithme en pseudo-code nous permet de définir un score d'affinité entre chaque hôte et visiteur. Ce score varie en fonction des carastéristiques similaires constatées afin d'appareiller des hôtes et visiteurs les plus compatibles possible. Plus ce score est bas, plus les personnes sont jugées compatibles.
+Ces valeurs seront utilisées par la suite afin de construire les poids des arêtes d'un \textbf{graphe biparti}.
 
 \begin{codebox}
 score_affinité_1(hôte, visiteur):
@@ -136,11 +148,14 @@ score_affinité_1(hôte, visiteur):
 
     diff = valeurabsolue(hôte.naiss - visiteur.naiss) 
     // la différence se compte à la précision du mois
+    age_moyen = (hote_age + visiteur_age) / 2
 
     si diff <= 18 mois
-        score += (diff / 12) * 0.9**age
+        score += (diff / 12) * 0.9**age_moyen
+	score = score * 0.9 // diminution de 10% car proches en âge
     sinon 
-        score += ((diff / 12) * 0.9**age)*1.5 // la différence est plus prononcée avec un facteur de 1.5 car ils sont assez éloignés en âge (+ de 18 mois)
+        score += ((diff / 12) * 0.9**age_moyen) 
+	score = score * 1.5 // la différence est plus prononcée avec un facteur de 1.5 car ils sont assez éloignés en âge (+ de 18 mois)
 
     // l'objectif est de calculer une différence qui est proportionnelle à l'âge des personnes.
     // quand on a 10 ans, et l'autre 11 ans, l'autre est 10% plus âgé ;
@@ -159,12 +174,27 @@ retourner score
 
 \end{codebox}
 
+Cet algorithme a été \textbf{ testé plusieurs fois, puis rééquilibré afin qu'un critère satisfait ne soit pas trop important par rapport aux autres}.
+Nous avons toutefois décidé d'apporter une \textbf{bonne importance aux préférences de genre et à l'âge}.
+
 \subsection{Retour sur l'exemple}
 
 En appliquant la fonction définie ci-dessus entre chaque hôte et visiteur, nous pouvons en déduire une matrice d'adjacence du graphe biparti entre les hôtes et visiteurs, les poids des arêtes étant les scores d'affinité.
 
-Ensuite, nous n'avons plus qu'à calculer l'appariement de poids minimal pour ce graphe.
+\insererfigure{img/calcul_affinite.png}{4cm}{Matrice d'adjacence avec poids}{Label de la figure}
+
+Représenté au \emph{format CSV}, on obtient le fichier suivant :
+
+\insererfigure{img/calcul_affinite_csv.png}{4cm}{Fichier CSV généré}{Label de la figure}
+
+Nous remarquons que les scores obtenus sont cohérents et qu'il n'y a pas d'énorme écart de valeur.
+
+Ensuite, nous n'avons plus qu'à calculer l'appareillement de poids minimal pour ce graphe en utilisant l'archive \emph{jar} \textbf{\emph{"calcul-affectation"}} prenant en entrée un fichier CSV.
 Nous obtenons alors l'appareillement suivant :
+
+\insererfigure{img/execution_jar.png}{5cm}{Exécution de l'archive sur le graphe}{Label de la figure}
+
+L'appareillement obtenu est celui que nous avions identifié comme le meilleur, et c'est fortement probable, car nous l'avons jugé selon nos critères.
 
 
 
