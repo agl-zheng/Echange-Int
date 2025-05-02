@@ -7,7 +7,7 @@ score_affinité_1(hôte, visiteur):
 
     diff = valeurabsolue(hôte.naiss - visiteur.naiss)
     // la différence se compte à la précision du mois
-    age_moyen = (hote_age + visiteur_age) / 2
+    age_moyen = (hote.age + visiteur.age) / 2
 
     si diff <= 18 mois
         score += (diff / 12) * 0.9**age_moyen
@@ -21,13 +21,16 @@ score_affinité_1(hôte, visiteur):
     // quand on a 20 ans, et l'autre 21 ans, l'autre est 5% plus âgé ;
     // le but est de mettre la différence, et donc l'impact sur l'affinité, à l'échelle de l'âge de la personne.
 
-    si hôte.gender != visiteur.pair_gender
-        score = score * 1.5
+    si (visiteur.pair_gender existe) // préférence exprimée
+	    si hôte.gender != visiteur.pair_gender
+	        score = score * 1.5
     // la séquence contraire de cet événement ne change pas le score, donc on cherche la négativité initiale de la comparaison
+    si(hote.pair_gender existe)// préférence exprimée
+	    si visiteur.gender != hôte.pair_gender
+	        score = score * 1.5
 
-    si visiteur.gender != hôte.pair_gender
-        score = score * 1.5
     N = nombre_hobbies_en_commun(hôte, visiteur)
         score = score * 0.85**N
-retourner score
+    // le score est diminué d'un facteur proportionnel au nombre de hobbies (*0.85 si un en commun, *0.72 si deux...)
+retourner arrondir(score, 2)
 

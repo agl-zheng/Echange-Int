@@ -38,10 +38,12 @@ def score_affinite_1(hote, visiteur):
         score *= 1.5
 
     # Ajustement du score en fonction des préférences de genre
-    if hote.gender != visiteur.pair_gender:
-        score *= 1.5
-    if visiteur.gender != hote.pair_gender:
-        score *= 1.5
+    if (len(visiteur.pair_gender)!=0) :
+        if hote.gender != visiteur.pair_gender:
+            score *= 1.5
+    if (len(hote.pair_gender)!=0):
+        if visiteur.gender != hote.pair_gender:
+            score *= 1.5
 
     # Ajustement du score en fonction des hobbies en commun
     N = nombre_hobbies_en_commun(hote, visiteur)
