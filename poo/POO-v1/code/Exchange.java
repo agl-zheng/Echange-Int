@@ -8,25 +8,25 @@ public class Exchange {
     }
 
     public Person getHost() {
-        return host;
+        return this.host;
     }
 
     public Person getGuest() {
-        return guest;
+        return this.guest;
     }
 
     // Vérifie la compatibilité entre le host et le guest
     public boolean isCompatible() {
-        String hostHasAnimal = host.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
-        String guestAllergy = guest.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
+        String hostHasAnimal = this.host.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
+        String guestAllergy = this.guest.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
 
         // Exemple de règle : un guest allergique ne peut pas être hébergé par un host avec un animal
         if ("true".equals(guestAllergy) && "true".equals(hostHasAnimal)) {
             return false;
         }
 
-        String hostPrefGender = host.getCriteriaValue(Criteria.PREFERENCE_GENDER);
-        String guestGender = guest.getCriteriaValue(Criteria.GENDER);
+        String hostPrefGender = this.host.getCriteriaValue(Criteria.PREFERENCE_GENDER);
+        String guestGender = this.guest.getCriteriaValue(Criteria.GENDER);
 
         if (!hostPrefGender.equals(guestGender)) {
             return false;
@@ -39,8 +39,8 @@ public class Exchange {
     @Override
     public String toString() {
         return "Exchange{" +
-                "host=" + host +
-                ", guest=" + guest +
+                "host=" + this.host +
+                ", guest=" + this.guest +
                 '}';
     }
 }

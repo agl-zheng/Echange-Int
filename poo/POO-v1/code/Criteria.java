@@ -13,7 +13,7 @@ public enum Criteria {
     }
 
     public char getType() {
-        return type;
+        return this.type;
     }
 
 }

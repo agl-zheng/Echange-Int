@@ -5,16 +5,21 @@ import java.util.Set;
 
 // Qu'est-ce qu'une personne ?
 // Une personne est un hôte ou un invité dans un échange, qui peut être l'un ou l'autre.
+
 public class Person {
+    // Nom et prénom
     private String firstName;
     private String lastName;
-    private Map<Criteria, String> criteriaValues;
-    // private LocalDateTime birhtDate;
 
+    // La date de naissance est stockée dans les critères
+
+    // Dictionnaire de critères associés à leur valeur stockée en chaîne de caractère
+    private Map<Criteria, String> criteriaValues;
+
+    // Constructeur de Person avec nom et prénom
     public Person(String firstName, String lastName) {
         this.firstName = firstName;
         this.lastName = lastName;
-        // this.birhtDate = birhtDate;
         this.criteriaValues = new HashMap<>();
     }
 
@@ -23,15 +28,12 @@ public class Person {
         this.criteriaValues.put(criteria, value);
     }
 
-    public void setCriteriaValue(Map<Criteria, String> criteria) {
-        this.criteriaValues = criteria;
-    }
-
     // Récupérer la valeur d'un critère
     public String getCriteriaValue(Criteria criteria) {
         return this.criteriaValues.get(criteria);
     }
-
+    
+    // Renvoie sous la forme d'une chaine de caractères les critères et les valeurs de la Person
     public String criteriaToString(){
         String res = " [";
         Set<Criteria> criteriaKeys= this.criteriaValues.keySet();
@@ -41,12 +43,12 @@ public class Person {
         return res + "]"; 
     }
 
+    // Modélisation de la personne
     @Override
     public String toString(){
         return "Person { " +
                 " firstName='" + this.firstName + '\'' +
                 ", lastName='" + this.lastName + '\'' +
-                // ", birth date :" + this.birhtDate +  
                 ", criteriaValues = " + this.criteriaToString() +
                 '}';
     }
