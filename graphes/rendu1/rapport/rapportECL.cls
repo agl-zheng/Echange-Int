@@ -18,6 +18,7 @@
 \RequirePackage{xcolor}
 \RequirePackage{listings}
 \RequirePackage{tcolorbox}
+\RequirePackage{enumitem}
 
 %\makenomenclature
 \RequirePackage{fancyhdr}
@@ -98,3 +99,30 @@
 \end{figure}
 }
 
+\newcommand{\stylishcircle}{%
+  \tikz[baseline=-.6ex] {
+    \shade[ball color=gray!30, draw=gray!70]
+      (0,0) circle (0.8ex);
+  }%
+}
+
+
+\setlist[itemize]{
+  label=\stylishcircle,
+  labelsep=1.5em,
+  left=4em,              % indentation
+  itemsep=0.5\baselineskip,   % espace entre les items
+  parsep=0pt,            % pas d'espace supplémentaire entre paragraphes internes
+  topsep=0.5\baselineskip % espace avant et après la liste
+}
+
+\makeatletter
+\newcommand{\tsec}[1]{%
+  \par\vspace{1\baselineskip}%
+  \noindent
+  {\normalsize\bfseries #1\par}%
+  \vspace{1\baselineskip}%
+}
+\makeatother
+
+% Codebox ;;; paramétrage
