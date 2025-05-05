@@ -1,3 +1,5 @@
+package v1;
+
 public enum Criteria {
     GUEST_ANIMAL_ALLERGY('B'),
     HOST_HAS_ANIMAL('B'),
