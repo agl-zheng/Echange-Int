@@ -85,7 +85,7 @@ Ce \textbf{rapport} présentera la version 1 du rapport de la partie \emph{Graph
 
 \subsection{Choix pour la modélisation}
 
-\insererfigure{img/hotes_visiteurs.png}{5cm}{Tableau fictif d'hôtes et de visiteurs}{Label de la figure}
+\insererfigure{img/version1/hotes_visiteurs.png}{5cm}{Tableau fictif d'hôtes et de visiteurs}{Label de la figure}
 
 \tsec{Forte affinité}
 
@@ -122,7 +122,7 @@ Ces étudiants sont plus ou moins compatibles, à un niveau tel qu'on ne peut di
 
 Après une introduction théorique à notre vision de ce problème, nous pouvons déterminer un \textbf{exemple complet et pratique}, ayant 4 hôtes et 4 visiteurs sobrement nommés par ordre alphabétique.
 
-\insererfigure{img/exemple_complet.png}{4.5cm}{Tableau complet d'hôtes et de visiteurs}{Label de la figure}
+\insererfigure{img/version1/exemple_complet.png}{4.5cm}{Tableau complet d'hôtes et de visiteurs}{Label de la figure}
 
 L'appariement que nous pensons être le meilleur est :
 
@@ -184,11 +184,11 @@ Nous avons toutefois décidé d'apporter une \textbf{bonne importance aux préf�
 
 En appliquant la fonction définie ci-dessus entre chaque hôte et visiteur, nous pouvons en déduire une matrice d'adjacence du graphe biparti entre les hôtes et visiteurs, les poids des arêtes étant les scores d'affinité.
 
-\insererfigure{img/calcul_affinite.png}{4cm}{Matrice d'adjacence avec poids}{Label de la figure}
+\insererfigure{img/version1/calcul_affinite.png}{4cm}{Matrice d'adjacence avec poids}{Label de la figure}
 \vspace{4.5cm}%Espace de 1,5cm
 Représenté au \emph{format CSV}, on obtient le fichier suivant :
 
-\insererfigure{img/calcul_affinite_csv.png}{4cm}{Fichier CSV généré}{Label de la figure}
+\insererfigure{img/version1/calcul_affinite_csv.png}{4cm}{Fichier CSV généré}{Label de la figure}
 \vspace{8.5cm}%Espace de 1,5cm
 
 Nous remarquons que les scores obtenus sont cohérents et qu'il n'y a pas d'énorme écart de valeur.
@@ -196,7 +196,7 @@ Nous remarquons que les scores obtenus sont cohérents et qu'il n'y a pas d'éno
 Ensuite, nous n'avons plus qu'à calculer l'affectation de coût minimal pour ce graphe en utilisant l'archive \emph{jar} \textbf{\emph{"calcul-affectation"}} prenant en entrée un fichier CSV.
 Nous obtenons alors l'appariement suivant :
 
-\insererfigure{img/execution_jar.png}{5cm}{Exécution de l'archive sur le graphe}{Label de la figure}
+\insererfigure{img/version1/execution_jar.png}{5cm}{Exécution de l'archive sur le graphe}{Label de la figure}
 L'appariement obtenu n'est pas totalement celui que nous avions identifié comme le meilleur, car il y a plusieurs possibilités et nous pouvons remarquer que Alix a du "sacrifier" sa bonne entente avec Xavier au profit de celle entre Diego et Xavier, car le "second choix" de Alix est moins coûteux que celui de Diego.
 
 Ce genre de remarque est difficile à établir sans programme, ou alors elle est affirmée avec peu de certitudes. Le programme nous aide alors à voir plus loin que les simples affinités en réglant des conflits d'appariement.
@@ -204,7 +204,108 @@ Ce genre de remarque est difficile à établir sans programme, ou alors elle est
 \subsection{Conclusion}
 Cette version 1 nous a permis d'établir les bases de notre solution d'appariement en prenant en main les outils utiles, qu'ils soient théoriques (pseudo-code) ou pratiques (affectation, génération CSV...).
 
+\newline
+
 \section{Version 2}
+
+\subsection{Introduction}
+Cette version 2 du rapport de la partie \emph{Graphes} de la SAÉ S2.02 traitera de la modélisation d'un graphe biparti entre les hôtes et les visiteurs, ainsi que de l'implémentation d'un algorithme d'appariement.
+Cette partie traitera de l'implémentation de contraintes rédhibitoires, de la recherche d'appariement total et de l'optimisation de l'appariement.
+
+\subsection{Choix pour la modélisation}
+_Ci-dessous, vous définirez des hôtes ayant des noms A1, A2, B1, B2, etc., et des visiteurs ayant des noms W1, W2, X1, X2, etc. Pour chacun et chacune d'entre iels, vous devrez donner :_
+
+- _la valeur pour la coronne NAME parmi A1, A2, B1, ..., W1, W2, X1, ... ;_
+- _des valeurs pour les colonnes HOBBIES, GENDER, PAIR_GENDER, BIRTH_DATE pour tout le monde ;_
+- _des valeurs pour les colonnes HOST_HAS_ANIMAL, HOST_FOOD pour les hôtes ;_
+- _des valeurs pour les colonnes GUEST_ANIMAL_ALLERGY, GUEST_FOOD_CONSTRAINT pour les visiteurs._
+
+\tsec{Explication}
+
+Nous reprenons nos 8 personnes préférées mais cette fois nous les connaissons mieux. 
+En effet, nous les avons interrogées sur leurs préférences alimentaires, leurs allergies, leurs animaux de compagnie.
+
+Le fait de connaître plus d'informations sur les hôtes et les visiteurs nous permet de mieux les apparier et de faire une comparaison avec la version 1 par la suite.
+Les couples définis ne seront pas forcément les mêmes choix que ceux de la version 1, car nous avons plus d'informations sur les personnes.
+
+Nous remarquons que malgré son allergie aux chats, Xavier les apprécie beaucoup. Il doit juste en rester éloigné.	
+Brune et Charlie adorent les chiens, mais leurs parents leur ont toujours interdit d'en avoir un...
+Diego a des animaux mais il n'y éprouve pas beaucoup d'intérêt, préférant manger du melon au citron.
+
+Ainsi, les hobbies et la possession d'animaux sont des critères n'étant pas forcément reliés !
+
+En plus de ces 8 personnes, d'autres se sont également manifestées pour participer à l'échange scolaire (car au total, la suite des questions nous demande 16 personnes).
+
+\tsec{Note}
+
+Nous partons du principe que les visiteurs n'amènent pas de nourriture ni d'animaux avec eux (donc les allergies et les préférences alimentaires ne sont pas à prendre en compte pour eux).
+
+\subsection{Exemple avec appariement total}
+
+_Donnez un exemple de quatre hôtes A1, B1, C1, D1 et quatre visiteurs W1, X1, Y1, Z1 pour lesquels il existe des incompatibilités entre certains hôtes et certains visiteurs, mais il est possible de trouver un appariement qui respecte les contraintes rédhibitoires._
+
+_Donnez également l'appariement que vous considérez le meilleur pour cet exemple. Expliquez pourquoi._
+
+Pour cet exemple, nous devrons appareiller les hôtes et les visiteurs de manière à respecter les contraintes rédhibitoires.
+Il existe des incompatibilités dans cet ensemble, mais il est possible de trouver un appariement qui respecte les contraintes.
+
+Nous avons les incompatibilités suivantes :
+\begin{itemize}
+    \item Alix et Xavier | Zorro (allergie aux chats)
+    \item Alix et Yvan (allergie aux cacahuètes)
+    \item Brune et Zorro (Brune adore le lait, mais Zorro y est allergique)
+    \item Charlie et William (allergie au poisson)
+    \item Diego et Zorro (allergie aux chiens)
+\end{itemize}
+
+Ce qui nous donne l'appariement suivant possible :
+\begin{itemize}
+    \item Alix et William
+    \item Brune et Yvan
+    \item Charlie et Zorro
+    \item Diego et Xavier
+\end{itemize}
+
+Le calcul se fait à la main, en vérifiant hôte par hôte les visiteurs compatibles.
+Par la suite, un programme pourrait être mis en place pour faire ce calcul de manière automatique car des bases beaucoup plus grandes pourraient être utilisées.
+
+\subsection{Exemple sans appariement total}
+
+_Donnez un exemple de quatre hôtes A2, B2, C2, D2 et quatre visiteurs W2, X2, Y2, Z2 pour lesquels il n'est pas possible de former quatre paires hôte-visiteur à cause d'incompatibilités._
+
+_Pour cet exemple, quel est le plus grand nombre de paires qu'on peut former ?_
+
+_Donnez l'appariement que vous considérez le meilleur. Expliquez pourquoi._
+
+\subsection{Score d'affinité}
+
+\tsec{Implémentation}
+
+Dans la logique énoncée qu'un score le plus bas possible signifie une forte affinité, nous devons rendre un score très élevé en cas d'incompatibilité afin de le rendre impossible à emprunter dans le cadre d'un parcours de graphe.
+
+_Donner le pseudo-code de la fonction `score_affinité_2(hôte, visiteur)` qui retourne un nombre représentant le degré d'affinité entre un hôte et un visiteur. Vous pouvez réutiliser la fonction `score_affinité_1` (l'appeler ou copier du code)._
+
+```
+double score_affinité_2(hôte, visiteur) 
+  // compléter le code ici
+  // ...
+  // ...
+```
+
+\subsection{Retour sur l'exemple}
+_Donnez les matrices d'adjacence pour les deux exemples de la Version 2 (A1,B1,C1,D1/W1,X1,Y1,Z1 et A2,B2,C2,D2/W2,X2,Y2,Z2). Les poids des arêtes sont déterminés par la fonction `score_affinité_2`. Pensez à nommer les lignes et les colonnes._
+
+_Calculez l'appariement de poids minimal pour chacun des graphes. Obtenez-vous l'appariement que vous aviez identifié comme le meilleur ?_
+
+\subsection{Robustesse de la modélisation (question difficile)}
+
+_Est-ce que votre fonction `score_affinité_2` garantit que les contraintes rédhibitoires seront toujours respectées, quel que soit le jeu de données ? Justifiez votre réponse._
+
+_**Indications** : Cherchez un exemple de **grande taille** pour lequel la fonction `score_affinité_2` pourrait ne pas garantir le respect des contraintes. Dans cet exemple, vous auriez beaucoup d'adolescents compatibles sans affinité, et quelques adolescents incompatibles avec beaucoup d'affinité._
+
+_Il est possible que votre fonction garantisse le respect des contraintes quel que soit l'exemple. Si vous pensez que c'est le cas, donnez des arguments pour convaincre._ 
+
+\newline
 
 \section{Version 3}
 
