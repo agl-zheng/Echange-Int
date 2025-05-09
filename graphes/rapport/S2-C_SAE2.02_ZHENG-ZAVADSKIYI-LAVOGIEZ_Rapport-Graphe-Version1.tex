@@ -220,6 +220,10 @@ _Ci-dessous, vous définirez des hôtes ayant des noms A1, A2, B1, B2, etc., et 
 - _des valeurs pour les colonnes HOST_HAS_ANIMAL, HOST_FOOD pour les hôtes ;_
 - _des valeurs pour les colonnes GUEST_ANIMAL_ALLERGY, GUEST_FOOD_CONSTRAINT pour les visiteurs._
 
+\tsec{Note}
+
+Nous partons du principe que les visiteurs n'amènent pas de nourriture ni d'animaux avec eux (donc les allergies et les préférences alimentaires des hôtes ne sont pas à prendre en compte).
+
 \tsec{Explication}
 
 Nous reprenons nos 8 personnes préférées mais cette fois nous les connaissons mieux. 
@@ -235,10 +239,6 @@ Diego a des animaux mais il n'y éprouve pas beaucoup d'intérêt, préférant m
 Ainsi, les hobbies et la possession d'animaux sont des critères n'étant pas forcément reliés !
 
 En plus de ces 8 personnes, d'autres se sont également manifestées pour participer à l'échange scolaire (car au total, la suite des questions nous demande 16 personnes).
-
-\tsec{Note}
-
-Nous partons du principe que les visiteurs n'amènent pas de nourriture ni d'animaux avec eux (donc les allergies et les préférences alimentaires ne sont pas à prendre en compte pour eux).
 
 \subsection{Exemple avec appariement total}
 
@@ -277,6 +277,18 @@ _Pour cet exemple, quel est le plus grand nombre de paires qu'on peut former ?_
 
 _Donnez l'appariement que vous considérez le meilleur. Expliquez pourquoi._
 
+Nous avons ici nos 4 nouveaux hôtes et visiteurs.
+
+Toutefois, il n'est pas possible de former quatre paires hôte-visiteur à cause d'incompatibilités.
+
+Nous avons les incompatibilités suivantes :
+\begin{itemize}
+    \item Alix et Zorro (allergie aux chats)
+    \item Brune et Yvan (allergie au lait)
+    \item Charlie et William (allergie au poisson)
+    \item Diego et Zorro (allergie aux chiens)
+\end{itemize}
+
 \subsection{Score d'affinité}
 
 \tsec{Implémentation}
@@ -285,17 +297,55 @@ Dans la logique énoncée qu'un score le plus bas possible signifie une forte af
 
 _Donner le pseudo-code de la fonction `score_affinité_2(hôte, visiteur)` qui retourne un nombre représentant le degré d'affinité entre un hôte et un visiteur. Vous pouvez réutiliser la fonction `score_affinité_1` (l'appeler ou copier du code)._
 
-```
-double score_affinité_2(hôte, visiteur) 
-  // compléter le code ici
-  // ...
-  // ...
-```
+\begin{codebox}
+score_affinite_2(hôte, visiteur) :
+    score = 10
+    // valeur initiale du score
+
+    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) :
+        retourner ∞
+        // incompatibilité due à une allergie animale
+
+    si (un aliment dans hôte.host_food est dans visiteur.food_constraint) :
+        retourner ∞
+        // incompatibilité due à une contrainte alimentaire
+
+    hôte.age = dateaujourdhui - hôte.naiss
+    visiteur.age = dateaujourdhui - visiteur.naiss
+
+    diff = valeur absolue(hôte.naiss - visiteur.naiss)
+    // la différence se compte à la précision du mois
+    age_moyen = (hôte.age + visiteur.age) / 2
+
+    si diff <= 18 mois :
+        score += (diff / 12) * 0.9 ** age_moyen
+        score = score * 0.9
+
+    sinon :
+        score += (diff / 12) * 0.9 ** age_moyen
+        score = score * 1.5
+
+    si (visiteur.pair_gender existe) et (hôte.gender != visiteur.pair_gender) :
+        score = score * 1.5
+
+    si (hôte.pair_gender existe) et (visiteur.gender != hôte.pair_gender) :
+        score = score * 1.5
+
+    N = nombre_hobbies_en_commun(hôte, visiteur)
+    score = score * 0.85^N
+
+    retourner arrondi(score, 2)
+\end{codebox}
 
 \subsection{Retour sur l'exemple}
 _Donnez les matrices d'adjacence pour les deux exemples de la Version 2 (A1,B1,C1,D1/W1,X1,Y1,Z1 et A2,B2,C2,D2/W2,X2,Y2,Z2). Les poids des arêtes sont déterminés par la fonction `score_affinité_2`. Pensez à nommer les lignes et les colonnes._
 
 _Calculez l'appariement de poids minimal pour chacun des graphes. Obtenez-vous l'appariement que vous aviez identifié comme le meilleur ?_
+
+\subsection{Pour aller plus loin}
+Cette partie est supplémentaire.
+
+Nous pouvons également chercher un appariement entre les 16 personnes !
 
 \subsection{Robustesse de la modélisation (question difficile)}
 
