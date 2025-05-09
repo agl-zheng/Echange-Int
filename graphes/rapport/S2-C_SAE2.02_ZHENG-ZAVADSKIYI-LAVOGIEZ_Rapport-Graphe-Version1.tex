@@ -60,7 +60,7 @@
 
 %----------- Informations du rapport ---------
 
-\titre{Graphes - Version 1} %Titre du fichier .pdf
+\titre{Graphes - Version finale} %Titre du fichier .pdf
 \UE{SAÉ S2.02} %Nom de la UE
 \sujet{Théorie des graphes} %Nom du sujet
 
@@ -204,8 +204,6 @@ Ce genre de remarque est difficile à établir sans programme, ou alors elle est
 \subsection{Conclusion}
 Cette version 1 nous a permis d'établir les bases de notre solution d'appariement en prenant en main les outils utiles, qu'ils soient théoriques (pseudo-code) ou pratiques (affectation, génération CSV...).
 
-\newline
-
 \section{Version 2}
 
 \subsection{Introduction}
@@ -213,12 +211,9 @@ Cette version 2 du rapport de la partie \emph{Graphes} de la SAÉ S2.02 traitera
 Cette partie traitera de l'implémentation de contraintes rédhibitoires, de la recherche d'appariement total et de l'optimisation de l'appariement.
 
 \subsection{Choix pour la modélisation}
-_Ci-dessous, vous définirez des hôtes ayant des noms A1, A2, B1, B2, etc., et des visiteurs ayant des noms W1, W2, X1, X2, etc. Pour chacun et chacune d'entre iels, vous devrez donner :_
 
-- _la valeur pour la coronne NAME parmi A1, A2, B1, ..., W1, W2, X1, ... ;_
-- _des valeurs pour les colonnes HOBBIES, GENDER, PAIR_GENDER, BIRTH_DATE pour tout le monde ;_
-- _des valeurs pour les colonnes HOST_HAS_ANIMAL, HOST_FOOD pour les hôtes ;_
-- _des valeurs pour les colonnes GUEST_ANIMAL_ALLERGY, GUEST_FOOD_CONSTRAINT pour les visiteurs._
+Nous nous appuirons sur l'exemple suivant :
+\insererfigure{img/version2/exemple_appui.png}{5cm}{Tableau exemple}{Label de la figure}
 
 \tsec{Note}
 
@@ -242,10 +237,6 @@ En plus de ces 8 personnes, d'autres se sont également manifestées pour partic
 
 \subsection{Exemple avec appariement total}
 
-_Donnez un exemple de quatre hôtes A1, B1, C1, D1 et quatre visiteurs W1, X1, Y1, Z1 pour lesquels il existe des incompatibilités entre certains hôtes et certains visiteurs, mais il est possible de trouver un appariement qui respecte les contraintes rédhibitoires._
-
-_Donnez également l'appariement que vous considérez le meilleur pour cet exemple. Expliquez pourquoi._
-
 Pour cet exemple, nous devrons appareiller les hôtes et les visiteurs de manière à respecter les contraintes rédhibitoires.
 Il existe des incompatibilités dans cet ensemble, mais il est possible de trouver un appariement qui respecte les contraintes.
 
@@ -258,7 +249,7 @@ Nous avons les incompatibilités suivantes :
     \item Diego et Zorro (allergie aux chiens)
 \end{itemize}
 
-Ce qui nous donne l'appariement suivant possible :
+Ce qui nous donne l'appariement qui paraît comme le meilleur :
 \begin{itemize}
     \item Alix et William
     \item Brune et Yvan
@@ -271,22 +262,33 @@ Par la suite, un programme pourrait être mis en place pour faire ce calcul de m
 
 \subsection{Exemple sans appariement total}
 
-_Donnez un exemple de quatre hôtes A2, B2, C2, D2 et quatre visiteurs W2, X2, Y2, Z2 pour lesquels il n'est pas possible de former quatre paires hôte-visiteur à cause d'incompatibilités._
-
-_Pour cet exemple, quel est le plus grand nombre de paires qu'on peut former ?_
-
-_Donnez l'appariement que vous considérez le meilleur. Expliquez pourquoi._
-
 Nous avons ici nos 4 nouveaux hôtes et visiteurs.
+
+\tsec{La réunion impossible}
 
 Toutefois, il n'est pas possible de former quatre paires hôte-visiteur à cause d'incompatibilités.
 
-Nous avons les incompatibilités suivantes :
+La raison est simple :
+
 \begin{itemize}
-    \item Alix et Zorro (allergie aux chats)
-    \item Brune et Yvan (allergie au lait)
-    \item Charlie et William (allergie au poisson)
-    \item Diego et Zorro (allergie aux chiens)
+    \item Yaoundé est incompatible avec tous les hôtes 
+    \item Par conséquent, il n'est pas possible de former quatre paires hôte-visiteur sans incompatibilité.
+    \item Un hôte au moins devra alors rester seul.
+\end{itemize}
+
+En ce qui concerne les autres, aucune autre personne n'est incompatible avec tout le monde.
+
+Nous pouvons alors former 3 paires hôte-visiteur au maximum.
+
+\tsec{Le meilleur appariement}
+
+Le meilleur appariement que nous avons trouvé est :
+
+\begin{itemize}
+    \item Alix et William
+    \item Brune et Zorro
+    \item Charlie et Yvan
+    \item Diego et Xavier
 \end{itemize}
 
 \subsection{Score d'affinité}
@@ -294,53 +296,91 @@ Nous avons les incompatibilités suivantes :
 \tsec{Implémentation}
 
 Dans la logique énoncée qu'un score le plus bas possible signifie une forte affinité, nous devons rendre un score très élevé en cas d'incompatibilité afin de le rendre impossible à emprunter dans le cadre d'un parcours de graphe.
+Dans cette version, pour la sécurité des personnes, il est normalement impossible de faire un appariement entre deux personnes incompatibles et même la pire des affinités au monde doit primer sur une incroyable amitié mais incompatible.
 
-_Donner le pseudo-code de la fonction `score_affinité_2(hôte, visiteur)` qui retourne un nombre représentant le degré d'affinité entre un hôte et un visiteur. Vous pouvez réutiliser la fonction `score_affinité_1` (l'appeler ou copier du code)._
+Il est à noter que la version 3 regardera cela d'un autre angle en cherchant à compenser des incompatibilités par des affinités fortes. Notre logique sera donc revue d'une autre manière.
+Il n'existe pas de solution parfaite, mais juste des points de vue et solutions différentes et elles seront explorées.
 
 \begin{codebox}
-score_affinite_2(hôte, visiteur) :
+score_affinité_2(hôte, visiteur):
     score = 10
-    // valeur initiale du score
 
-    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) :
-        retourner ∞
-        // incompatibilité due à une allergie animale
+    hote.age=dateaujourdhui-hote.naiss
+    visiteur.age=dateaujourdhui-visiteur.naiss
 
-    si (un aliment dans hôte.host_food est dans visiteur.food_constraint) :
-        retourner ∞
-        // incompatibilité due à une contrainte alimentaire
+    diff = valeurabsolue(hôte.naiss - visiteur.naiss) 
+    age_moyen = (hote.age + visiteur.age) / 2
 
-    hôte.age = dateaujourdhui - hôte.naiss
-    visiteur.age = dateaujourdhui - visiteur.naiss
+    si diff <= 18 mois
+        score += (diff / 12) * 0.9**age_moyen
+	    score = score * 0.9
+    sinon 
+        score += ((diff / 12) * 0.9**age_moyen) 
+	    score = score * 1.5
 
-    diff = valeur absolue(hôte.naiss - visiteur.naiss)
-    // la différence se compte à la précision du mois
-    age_moyen = (hôte.age + visiteur.age) / 2
-
-    si diff <= 18 mois :
-        score += (diff / 12) * 0.9 ** age_moyen
-        score = score * 0.9
-
-    sinon :
-        score += (diff / 12) * 0.9 ** age_moyen
-        score = score * 1.5
-
-    si (visiteur.pair_gender existe) et (hôte.gender != visiteur.pair_gender) :
-        score = score * 1.5
-
-    si (hôte.pair_gender existe) et (visiteur.gender != hôte.pair_gender) :
-        score = score * 1.5
+    si ((visiteur.pair_gender existe) et (si hôte.gender != visiteur.pair_gender))
+	        score = score * 1.5
+    si ((hote.pair_gender existe) et (si visiteur.gender != hôte.pair_gender))
+	        score = score * 1.5
 
     N = nombre_hobbies_en_commun(hôte, visiteur)
-    score = score * 0.85^N
+        score = score * 0.85**N
+
+    // Gestion de l'incompatibilité
+    // On vérifie si l'hôte a un animal et si le visiteur est allergique ou si l'hôte a un aliment et si le visiteur a une contrainte alimentaire
+    // Si c'est le cas, on ajoute 1000 au score
+    // On ne fait pas de différence entre les deux cas, car on veut juste savoir si c'est incompatible ou pas
+
+    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) ou ((un aliment dans hôte.host_food est dans visiteur.food_constraint)) :
+        score += 1000
 
     retourner arrondi(score, 2)
 \end{codebox}
 
-\subsection{Retour sur l'exemple}
-_Donnez les matrices d'adjacence pour les deux exemples de la Version 2 (A1,B1,C1,D1/W1,X1,Y1,Z1 et A2,B2,C2,D2/W2,X2,Y2,Z2). Les poids des arêtes sont déterminés par la fonction `score_affinité_2`. Pensez à nommer les lignes et les colonnes._
+\tsec{Remarque}
 
-_Calculez l'appariement de poids minimal pour chacun des graphes. Obtenez-vous l'appariement que vous aviez identifié comme le meilleur ?_
+Nous ajoutons 1000 au score à la toute fin en cas d'incompatibilité. Pourquoi procéder ainsi ?
+
+Par exemple, l'hôte Xoxo et le visiteur Yoyo ont une affinité de 12, mais ils sont incompatibles car Xoxo possède un dragon et Yoyo est allergique aux dragons.
+Leur score sera donc de 1012.
+
+\begin{itemize}
+    \item Si nous ajoutons 1000 au score à la fin, cela ne changera pas le score d'affinité entre deux personnes compatibles.
+    \item Nous pourrons ainsi retrouver le score d'affinité entre deux personnes incompatibles en enlevant 1000 si la valeur est supérieure à 1000.
+    \item Nous pouvons ainsi analyser les scores d'affinité par la suite !
+\end{itemize}
+
+\tsec{Remarque 2}
+Le pseudo-code utilité se base sur la version 1 et il a été optimisé en termes d'écriture et de lisibilité.
+Par conséquent, les commentaires du pseudo-code de la version 1 ont été supprimés mais sont toujours présents dans la version 1.
+
+D'autres indications seront apportées par la suite (notamment sur pourquoi la valeur 1000 a été choisie).
+
+\subsection{Retour sur l'exemple}
+
+\tsec{Ensemble 1}
+Nous obtenons les matrices d'adjacence suivantes :
+
+\insererfigure{img/version2/matrice_ens1.png}{5cm}{Matrice d'adjacence de l'ensemble 1}{Label de la figure}
+
+\tsec{Ensemble 1, le meilleur appariement}
+
+Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
+
+\insererfigure{img/version2/jar_ens1.png}{5cm}{Meilleur appariement pour l'ensemble 1}{Label de la figure}
+
+\tsec{Ensemble 2}
+
+Nous obtenons les matrices d'adjacence suivantes : 
+
+\insererfigure{img/version2/matrice_ens2.png}{5cm}{Matrice d'adjacence de l'ensemble 2}{Label de la figure}
+
+\tsec{Ensemble 2, le meilleur appariement}
+
+Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
+
+\insererfigure{img/version2/jar_ens2.png}{5cm}{Meilleur appariement pour l'ensemble 2}{Label de la figure}
+
 
 \subsection{Pour aller plus loin}
 Cette partie est supplémentaire.
@@ -349,16 +389,6 @@ Nous pouvons également chercher un appariement entre les 16 personnes !
 
 \subsection{Robustesse de la modélisation (question difficile)}
 
-_Est-ce que votre fonction `score_affinité_2` garantit que les contraintes rédhibitoires seront toujours respectées, quel que soit le jeu de données ? Justifiez votre réponse._
-
-_**Indications** : Cherchez un exemple de **grande taille** pour lequel la fonction `score_affinité_2` pourrait ne pas garantir le respect des contraintes. Dans cet exemple, vous auriez beaucoup d'adolescents compatibles sans affinité, et quelques adolescents incompatibles avec beaucoup d'affinité._
-
-_Il est possible que votre fonction garantisse le respect des contraintes quel que soit l'exemple. Si vous pensez que c'est le cas, donnez des arguments pour convaincre._ 
-
-\newline
-
 \section{Version 3}
-
-
 
 \end{document}

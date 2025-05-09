@@ -1,36 +1,33 @@
-score_affinité_1(hôte, visiteur):
+score_affinité_2(hôte, visiteur):
     score = 10
-    // valeur initiale du score
 
     hote.age=dateaujourdhui-hote.naiss
     visiteur.age=dateaujourdhui-visiteur.naiss
 
     diff = valeurabsolue(hôte.naiss - visiteur.naiss)
-    // la différence se compte à la précision du mois
     age_moyen = (hote.age + visiteur.age) / 2
 
     si diff <= 18 mois
         score += (diff / 12) * 0.9**age_moyen
-	score = score * 0.9 // diminution de 10% car proches en âge
+	    score = score * 0.9
     sinon
         score += ((diff / 12) * 0.9**age_moyen)
-	score = score * 1.5 // la différence est plus prononcée avec un facteur de 1.5 car ils sont assez éloignés en âge (+ de 18 mois)
+	    score = score * 1.5
 
-    // l'objectif est de calculer une différence qui est proportionnelle à l'âge des personnes.
-    // quand on a 10 ans, et l'autre 11 ans, l'autre est 10% plus âgé ;
-    // quand on a 20 ans, et l'autre 21 ans, l'autre est 5% plus âgé ;
-    // le but est de mettre la différence, et donc l'impact sur l'affinité, à l'échelle de l'âge de la personne.
-
-    si (visiteur.pair_gender existe) // préférence exprimée
-	    si hôte.gender != visiteur.pair_gender
+    si ((visiteur.pair_gender existe) et (si hôte.gender != visiteur.pair_gender))
 	        score = score * 1.5
-    // la séquence contraire de cet événement ne change pas le score, donc on cherche la négativité initiale de la comparaison
-    si(hote.pair_gender existe)// préférence exprimée
-	    si visiteur.gender != hôte.pair_gender
+    si ((hote.pair_gender existe) et (si visiteur.gender != hôte.pair_gender))
 	        score = score * 1.5
 
     N = nombre_hobbies_en_commun(hôte, visiteur)
         score = score * 0.85**N
-    // le score est diminué d'un facteur proportionnel au nombre de hobbies (*0.85 si un en commun, *0.72 si deux...)
-retourner arrondir(score, 2)
 
+    // Gestion de l'incompatibilité
+    // On vérifie si l'hôte a un animal et si le visiteur est allergique ou si l'hôte a un aliment et si le visiteur a une contrainte alimentaire
+    // Si c'est le cas, on ajoute 1000 au score
+    // On ne fait pas de différence entre les deux cas, car on veut juste savoir si c'est incompatible ou pas
+
+    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) ou ((un aliment dans hôte.host_food est dans visiteur.food_constraint)) :
+        score += 1000
+
+    retourner arrondi(score, 2)

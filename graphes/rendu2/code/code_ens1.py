@@ -27,16 +27,6 @@ def score_affinite_2(hote, visiteur):
     score = 10
     today = date.today()
 
-    # Allergies aux animaux présents chez l'hôte
-    if any(animal in hote.has_animals for animal in visiteur.animal_allergy if animal.lower() != "no"):
-        return float('inf')
-
-
-    # Contraintes alimentaires non respectées
-    if any(food in hote.host_food for food in visiteur.food_constraint if food.lower() != "no"):
-        return float('inf')
-
-
     # Âge
     hote_age = relativedelta(today, hote.naiss).years
     visiteur_age = relativedelta(today, visiteur.naiss).years
@@ -59,6 +49,10 @@ def score_affinite_2(hote, visiteur):
     # Hobbies
     N = nombre_hobbies_en_commun(hote, visiteur)
     score *= 0.85 ** N
+    
+        # incompatibilité detectee (allergie nourriture || animaux)
+    if any(animal in hote.has_animals for animal in visiteur.animal_allergy if animal.lower() != "no") or any(food in hote.host_food for food in visiteur.food_constraint if food.lower() != "no"):
+        score += 1000
 
     return round(score, 2)
 

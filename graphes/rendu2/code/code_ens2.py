@@ -26,17 +26,6 @@ def nombre_hobbies_en_commun(hote, visiteur):
 def score_affinite_2(hote, visiteur):
     score = 10
     today = date.today()
-
-    # Allergies aux animaux présents chez l'hôte
-    if any(animal in hote.has_animals for animal in visiteur.animal_allergy if animal.lower() != "no"):
-        return float('inf')
-
-
-    # Contraintes alimentaires non respectées
-    if any(food in hote.host_food for food in visiteur.food_constraint if food.lower() != "no"):
-        return float('inf')
-
-
     # Âge
     hote_age = relativedelta(today, hote.naiss).years
     visiteur_age = relativedelta(today, visiteur.naiss).years
@@ -59,6 +48,10 @@ def score_affinite_2(hote, visiteur):
     # Hobbies
     N = nombre_hobbies_en_commun(hote, visiteur)
     score *= 0.85 ** N
+    
+            # incompatibilité detectee (allergie nourriture || animaux)
+    if any(animal in hote.has_animals for animal in visiteur.animal_allergy if animal.lower() != "no") or any(food in hote.host_food for food in visiteur.food_constraint if food.lower() != "no"):
+        score += 1000
 
     return round(score, 2)
 
@@ -67,13 +60,13 @@ hotes = [
     Personne("Ardente", "cycling, music, dogs, tea", "female", "female", "10/10/11", "dogs", "kiwi"),
     Personne("Bosphore", "reading, chess, cats, piano", "male", "female", "25/03/12", "cats", "milk"),
     Personne("Carmen", "swimming, drawing, rabbits, cinema", "other", "other", "18/06/10", "rabbits", "peanuts"),
-    Personne("Douala", "basketball, hiking, reptiles, science", "male", "male", "01/12/11", "snakes", "fish")
+    Personne("Douala", "basketball, hiking, reptiles, science", "male", "male", "01/12/11", "cats, snakes", "fish")
 ]
 
 visiteurs = [
     Personne("Williamelle", "cinema, running, cats, tech", "female", "female", "30/11/13", animal_allergy="dogs", food_constraint="kiwi, watermelon"),
     Personne("Xanthane", "reading, reptiles, football", "male", "female", "09/05/12", animal_allergy="rabbits, horse", food_constraint="peanuts, milk"),
-    Personne("Yaoundé", "swimming, music, birds, trees", "other", "other", "15/07/13", animal_allergy="cats", food_constraint="milk, chocolate"),
+    Personne("Yaoundé", "swimming, music, birds, trees", "other", "other", "15/07/13", animal_allergy="cats, rabbits", food_constraint="milk, chocolate, kiwi"),
     Personne("Zoroark", "hiking, science, computers, piano", "male", "female", "02/08/12", animal_allergy="snakes, bears", food_constraint="fish, citrus")
 ]
 
