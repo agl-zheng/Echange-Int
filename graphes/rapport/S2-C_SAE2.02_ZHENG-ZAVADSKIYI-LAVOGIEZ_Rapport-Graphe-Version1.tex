@@ -1,0 +1,394 @@
+\documentclass{rapportECL}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{babel}
+\usepackage{tcolorbox}
+
+\tcbuselibrary{skins, listings}
+\newtcblisting{codebox}{
+  enhanced, 
+  colback=black!3!white, 
+  toprule=1pt, 
+  bottomrule=1pt,
+  leftrule=0pt, 
+  rightrule=0pt, 
+  arc=0mm, 
+  attach boxed title to top left={yshift=-9pt, xshift=4pt},
+  title = Pseudo-code utilisé,
+  coltitle= black, 
+  boxed title style={colback=white},
+  listing only,
+  listing options={
+	language=java,
+	breaklines,
+	keywordstyle = \color{green!60!black},
+	keywordstyle = {[2]\color{orange}},
+	commentstyle = \color{gray}\itshape,
+	stringstyle  = \color{blue},
+	showstringspaces=false,
+	numbers = left,
+	numberstyle = \tiny,
+	stepnumber=1,
+	numbersep = 20pt
+  },
+}
+% pour les accents
+\lstset{
+	literate=
+		{é}{{\'e}}1
+		{è}{{\`{e}}}1
+		{ê}{{\^{e}}}1
+		{ë}{{\¨{e}}}1
+		{É}{{\'{E}}}1
+		{Ê}{{\^{E}}}1
+		{û}{{\^{u}}}1
+		{ù}{{\`{u}}}1
+		{â}{{\^{a}}}1
+		{à}{{\`{a}}}1
+		{Â}{{\^{A}}}1
+		{ç}{{\c{c}}}1
+		{Ç}{{\c{C}}}1
+		{ô}{{\^{o}}}1
+		{Ô}{{\^{O}}}1
+		{î}{{\^{i}}}1
+		{Î}{{\^{I}}}1,
+}
+
+\title{Rapport ECL - Template} %Titre du fichier
+
+\begin{document}
+
+%----------- Informations du rapport ---------
+
+\titre{Graphes - Version finale} %Titre du fichier .pdf
+\UE{SAÉ S2.02} %Nom de la UE
+\sujet{Théorie des graphes} %Nom du sujet
+
+\enseignant{Iovka \textsc{Boneva}} %Nom de l'enseignant
+
+\eleves{Baptiste \textsc{Lavogiez} \\
+		Mark \textsc{Zavadskiyi} \\ 
+		Angèl \textsc{Zheng}} %Nom des élèves
+
+%----------- Initialisation -------------------
+        
+\fairemarges %Afficher les marges
+\fairepagedegarde %Créer la page de garde
+\tabledematieres %Créer la table de matières
+
+%------------ Corps du rapport ----------------
+
+\section{Version 1} 
+
+\subsection {Introduction}
+Ce \textbf{rapport} présentera la version 1 du rapport de la partie \emph{Graphes} de la SAÉ S2.02. Il traitera de modélisation théorique d'appariement, puis de la réalisation d'un pseudo-code. Le problème traité ici est de quantifier l'affinité entre un hôte et un visiteur donné présentant des caractéristiques propres (hobbies, préférence de genre, âge...). Nous devrons juger de leur compatibilité afin de présenter les appariements les plus justes dans le cadre d'un échange scolaire. Tous les fichiers ou documents utilisés (scripts, archive...) sont disponibles dans l'archive de ce fichier.
+
+\subsection{Choix pour la modélisation}
+
+\insererfigure{img/version1/hotes_visiteurs.png}{5cm}{Tableau fictif d'hôtes et de visiteurs}{Label de la figure}
+
+\tsec{Forte affinité}
+
+La paire \emph{(H1,V1)} présente une \textbf{forte affinité} selon nos critères car :
+
+\begin{itemize}
+    \item Ils aiment tous deux le \textbf{football}.
+    \item Ils ont seulement \textbf{un mois d'écart d'âge}.
+    \item \emph{H1} préfère avoir un visiteur \textbf{male} et V1 est un \textbf{male}..
+\end{itemize}
+
+\tsec{Faible affinité}
+
+La paire \emph{(H2,V2)} présente une \textbf{faible affinité} selon nos critères car :
+
+\begin{itemize}
+    \item Ils n'ont \textbf{pas de hobbies en commun}.
+    \item Ils ont \textbf{un an d'écart}.
+    \item Leurs \textbf{préférences de genre} ne sont pas satisfaites.
+\end{itemize}
+
+\tsec{Arbitrage entre les critères d'affinité}
+
+Les trois autres paires  \emph{(H3, V3), (H4, V4), (H5, V5)} présentent une affinité relativement équivalente.
+Ces étudiants sont plus ou moins compatibles, à un niveau tel qu'on ne peut distinguer une faible ou forte affinité claire.
+
+\begin{itemize}
+	\item \emph{(H3,V3)} ont pour seul critère satisfait \textbf{la préférence de genre} de \emph{H3} envers \emph{V3}. La préfence de genre de \emph{V3} n'est, elle, pas satisfaite.
+	\item \emph{(H4,V4)} ont pour seul critère satisfait \textbf{la préférence de genre} de \emph{H4} envers \emph{V4}. \emph{V4} n'a pas de préférence de genre définie. Néanmoins, leur âge est très proche.
+	\item \emph{(H5,V5)} \textbf{partagent un hobby : le volley}. Si ce n'est ce point, ils ne partagent pas beaucoup d'affinité, n'ayant pas de préférence de genre satisfaite, et ayant un an d'écart.
+\end{itemize}
+
+\subsection{Exemple complet}
+
+Après une introduction théorique à notre vision de ce problème, nous pouvons déterminer un \textbf{exemple complet et pratique}, ayant 4 hôtes et 4 visiteurs sobrement nommés par ordre alphabétique.
+
+\insererfigure{img/version1/exemple_complet.png}{4.5cm}{Tableau complet d'hôtes et de visiteurs}{Label de la figure}
+
+L'appariement que nous pensons être le meilleur est :
+
+\begin{itemize}
+	\item Alix et Xavier (cats, préférence de genre, âge proche)
+	\item Brune et Zorro (music, préférence de genre, âge très proche)
+	\item Charlie et Yvan (dogs, préférence de genre 2x, malgré un âge éloigné)
+	\item Diego et William (par élimination)
+\end{itemize}
+
+\subsection{Score d'affinité}
+
+Après avoir réfléchi sur un appariement entre les hôtes et visiteurs, il est temps de mettre en place une logique d'importance sur chaque critère. Pour ce faire, un algorithme en pseudo-code nous permet de définir un score d'affinité entre chaque hôte et visiteur. Ce score varie en fonction des carastéristiques similaires constatées afin d'appareiller des hôtes et visiteurs les plus compatibles possible. Plus ce score est bas, plus les personnes sont jugées compatibles.
+Ces valeurs seront utilisées par la suite afin de construire les poids des arêtes d'un \textbf{graphe biparti}.
+
+\begin{codebox}
+score_affinité_1(hôte, visiteur):
+    score = 10
+    // valeur initiale du score
+
+    hote.age=dateaujourdhui-hote.naiss
+    visiteur.age=dateaujourdhui-visiteur.naiss
+
+    diff = valeurabsolue(hôte.naiss - visiteur.naiss) 
+    // la différence se compte à la précision du mois
+    age_moyen = (hote.age + visiteur.age) / 2
+
+    si diff <= 18 mois
+        score += (diff / 12) * 0.9**age_moyen
+	score = score * 0.9 // diminution de 10% car proches en âge
+    sinon 
+        score += ((diff / 12) * 0.9**age_moyen) 
+	score = score * 1.5 // la différence est plus prononcée avec un facteur de 1.5 car ils sont assez éloignés en âge (+ de 18 mois)
+
+    // l'objectif est de calculer une différence qui est proportionnelle à l'âge des personnes.
+    // quand on a 10 ans, et l'autre 11 ans, l'autre est 10% plus âgé ;
+    // quand on a 20 ans, et l'autre 21 ans, l'autre est 5% plus âgé ;
+    // le but est de mettre la différence, et donc l'impact sur l'affinité, à l'échelle de l'âge de la personne.
+
+    si (visiteur.pair_gender existe) // préférence exprimée
+	    si hôte.gender != visiteur.pair_gender
+	        score = score * 1.5
+    // la séquence contraire de cet événement ne change pas le score, donc on cherche la négativité initiale de la comparaison
+    si(hote.pair_gender existe)// préférence exprimée
+	    si visiteur.gender != hôte.pair_gender
+	        score = score * 1.5
+
+    N = nombre_hobbies_en_commun(hôte, visiteur)
+        score = score * 0.85**N
+    // le score est diminué d'un facteur proportionnel au nombre de hobbies (*0.85 si un en commun, *0.72 si deux...)
+retourner arrondir(score, 2) 
+
+\end{codebox}
+
+Cet algorithme a été \textbf{ testé plusieurs fois, puis rééquilibré afin qu'un critère satisfait ne soit pas trop important par rapport aux autres}.
+Nous avons toutefois décidé d'apporter une \textbf{bonne importance aux préférences de genre et à l'âge}.
+
+\subsection{Retour sur l'exemple}
+
+En appliquant la fonction définie ci-dessus entre chaque hôte et visiteur, nous pouvons en déduire une matrice d'adjacence du graphe biparti entre les hôtes et visiteurs, les poids des arêtes étant les scores d'affinité.
+
+\insererfigure{img/version1/calcul_affinite.png}{4cm}{Matrice d'adjacence avec poids}{Label de la figure}
+\vspace{4.5cm}%Espace de 1,5cm
+Représenté au \emph{format CSV}, on obtient le fichier suivant :
+
+\insererfigure{img/version1/calcul_affinite_csv.png}{4cm}{Fichier CSV généré}{Label de la figure}
+\vspace{8.5cm}%Espace de 1,5cm
+
+Nous remarquons que les scores obtenus sont cohérents et qu'il n'y a pas d'énorme écart de valeur.
+
+Ensuite, nous n'avons plus qu'à calculer l'affectation de coût minimal pour ce graphe en utilisant l'archive \emph{jar} \textbf{\emph{"calcul-affectation"}} prenant en entrée un fichier CSV.
+Nous obtenons alors l'appariement suivant :
+
+\insererfigure{img/version1/execution_jar.png}{5cm}{Exécution de l'archive sur le graphe}{Label de la figure}
+L'appariement obtenu n'est pas totalement celui que nous avions identifié comme le meilleur, car il y a plusieurs possibilités et nous pouvons remarquer que Alix a du "sacrifier" sa bonne entente avec Xavier au profit de celle entre Diego et Xavier, car le "second choix" de Alix est moins coûteux que celui de Diego.
+
+Ce genre de remarque est difficile à établir sans programme, ou alors elle est affirmée avec peu de certitudes. Le programme nous aide alors à voir plus loin que les simples affinités en réglant des conflits d'appariement.
+
+\subsection{Conclusion}
+Cette version 1 nous a permis d'établir les bases de notre solution d'appariement en prenant en main les outils utiles, qu'ils soient théoriques (pseudo-code) ou pratiques (affectation, génération CSV...).
+
+\section{Version 2}
+
+\subsection{Introduction}
+Cette version 2 du rapport de la partie \emph{Graphes} de la SAÉ S2.02 traitera de la modélisation d'un graphe biparti entre les hôtes et les visiteurs, ainsi que de l'implémentation d'un algorithme d'appariement.
+Cette partie traitera de l'implémentation de contraintes rédhibitoires, de la recherche d'appariement total et de l'optimisation de l'appariement.
+
+\subsection{Choix pour la modélisation}
+
+Nous nous appuirons sur l'exemple suivant :
+\insererfigure{img/version2/exemple_appui.png}{5cm}{Tableau exemple}{Label de la figure}
+
+\tsec{Note}
+
+Nous partons du principe que les visiteurs n'amènent pas de nourriture ni d'animaux avec eux (donc les allergies et les préférences alimentaires des hôtes ne sont pas à prendre en compte).
+
+\tsec{Explication}
+
+Nous reprenons nos 8 personnes préférées mais cette fois nous les connaissons mieux. 
+En effet, nous les avons interrogées sur leurs préférences alimentaires, leurs allergies, leurs animaux de compagnie.
+
+Le fait de connaître plus d'informations sur les hôtes et les visiteurs nous permet de mieux les apparier et de faire une comparaison avec la version 1 par la suite.
+Les couples définis ne seront pas forcément les mêmes choix que ceux de la version 1, car nous avons plus d'informations sur les personnes.
+
+Nous remarquons que malgré son allergie aux chats, Xavier les apprécie beaucoup. Il doit juste en rester éloigné.	
+Brune et Charlie adorent les chiens, mais leurs parents leur ont toujours interdit d'en avoir un...
+Diego a des animaux mais il n'y éprouve pas beaucoup d'intérêt, préférant manger du melon au citron.
+
+Ainsi, les hobbies et la possession d'animaux sont des critères n'étant pas forcément reliés !
+
+En plus de ces 8 personnes, d'autres se sont également manifestées pour participer à l'échange scolaire (car au total, la suite des questions nous demande 16 personnes).
+
+\subsection{Exemple avec appariement total}
+
+Pour cet exemple, nous devrons appareiller les hôtes et les visiteurs de manière à respecter les contraintes rédhibitoires.
+Il existe des incompatibilités dans cet ensemble, mais il est possible de trouver un appariement qui respecte les contraintes.
+
+Nous avons les incompatibilités suivantes :
+\begin{itemize}
+    \item Alix et Xavier | Zorro (allergie aux chats)
+    \item Alix et Yvan (allergie aux cacahuètes)
+    \item Brune et Zorro (Brune adore le lait, mais Zorro y est allergique)
+    \item Charlie et William (allergie au poisson)
+    \item Diego et Zorro (allergie aux chiens)
+\end{itemize}
+
+Ce qui nous donne l'appariement qui paraît comme le meilleur :
+\begin{itemize}
+    \item Alix et William
+    \item Brune et Yvan
+    \item Charlie et Zorro
+    \item Diego et Xavier
+\end{itemize}
+
+Le calcul se fait à la main, en vérifiant hôte par hôte les visiteurs compatibles.
+Par la suite, un programme pourrait être mis en place pour faire ce calcul de manière automatique car des bases beaucoup plus grandes pourraient être utilisées.
+
+\subsection{Exemple sans appariement total}
+
+Nous avons ici nos 4 nouveaux hôtes et visiteurs.
+
+\tsec{La réunion impossible}
+
+Toutefois, il n'est pas possible de former quatre paires hôte-visiteur à cause d'incompatibilités.
+
+La raison est simple :
+
+\begin{itemize}
+    \item Yaoundé est incompatible avec tous les hôtes 
+    \item Par conséquent, il n'est pas possible de former quatre paires hôte-visiteur sans incompatibilité.
+    \item Un hôte au moins devra alors rester seul.
+\end{itemize}
+
+En ce qui concerne les autres, aucune autre personne n'est incompatible avec tout le monde.
+
+Nous pouvons alors former 3 paires hôte-visiteur au maximum.
+
+\tsec{Le meilleur appariement}
+
+Le meilleur appariement que nous avons trouvé est :
+
+\begin{itemize}
+    \item Alix et William
+    \item Brune et Zorro
+    \item Charlie et Yvan
+    \item Diego et Xavier
+\end{itemize}
+
+\subsection{Score d'affinité}
+
+\tsec{Implémentation}
+
+Dans la logique énoncée qu'un score le plus bas possible signifie une forte affinité, nous devons rendre un score très élevé en cas d'incompatibilité afin de le rendre impossible à emprunter dans le cadre d'un parcours de graphe.
+Dans cette version, pour la sécurité des personnes, il est normalement impossible de faire un appariement entre deux personnes incompatibles et même la pire des affinités au monde doit primer sur une incroyable amitié mais incompatible.
+
+Il est à noter que la version 3 regardera cela d'un autre angle en cherchant à compenser des incompatibilités par des affinités fortes. Notre logique sera donc revue d'une autre manière.
+Il n'existe pas de solution parfaite, mais juste des points de vue et solutions différentes et elles seront explorées.
+
+\begin{codebox}
+score_affinité_2(hôte, visiteur):
+    score = 10
+
+    hote.age=dateaujourdhui-hote.naiss
+    visiteur.age=dateaujourdhui-visiteur.naiss
+
+    diff = valeurabsolue(hôte.naiss - visiteur.naiss) 
+    age_moyen = (hote.age + visiteur.age) / 2
+
+    si diff <= 18 mois
+        score += (diff / 12) * 0.9**age_moyen
+	    score = score * 0.9
+    sinon 
+        score += ((diff / 12) * 0.9**age_moyen) 
+	    score = score * 1.5
+
+    si ((visiteur.pair_gender existe) et (si hôte.gender != visiteur.pair_gender))
+	        score = score * 1.5
+    si ((hote.pair_gender existe) et (si visiteur.gender != hôte.pair_gender))
+	        score = score * 1.5
+
+    N = nombre_hobbies_en_commun(hôte, visiteur)
+        score = score * 0.85**N
+
+    // Gestion de l'incompatibilité
+    // On vérifie si l'hôte a un animal et si le visiteur est allergique ou si l'hôte a un aliment et si le visiteur a une contrainte alimentaire
+    // Si c'est le cas, on ajoute 1000 au score
+    // On ne fait pas de différence entre les deux cas, car on veut juste savoir si c'est incompatible ou pas
+
+    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) ou ((un aliment dans hôte.host_food est dans visiteur.food_constraint)) :
+        score += 1000
+
+    retourner arrondi(score, 2)
+\end{codebox}
+
+\tsec{Remarque}
+
+Nous ajoutons 1000 au score à la toute fin en cas d'incompatibilité. Pourquoi procéder ainsi ?
+
+Par exemple, l'hôte Xoxo et le visiteur Yoyo ont une affinité de 12, mais ils sont incompatibles car Xoxo possède un dragon et Yoyo est allergique aux dragons.
+Leur score sera donc de 1012.
+
+\begin{itemize}
+    \item Si nous ajoutons 1000 au score à la fin, cela ne changera pas le score d'affinité entre deux personnes compatibles.
+    \item Nous pourrons ainsi retrouver le score d'affinité entre deux personnes incompatibles en enlevant 1000 si la valeur est supérieure à 1000.
+    \item Nous pouvons ainsi analyser les scores d'affinité par la suite !
+\end{itemize}
+
+\tsec{Remarque 2}
+Le pseudo-code utilité se base sur la version 1 et il a été optimisé en termes d'écriture et de lisibilité.
+Par conséquent, les commentaires du pseudo-code de la version 1 ont été supprimés mais sont toujours présents dans la version 1.
+
+D'autres indications seront apportées par la suite (notamment sur pourquoi la valeur 1000 a été choisie).
+
+\subsection{Retour sur l'exemple}
+
+\tsec{Ensemble 1}
+Nous obtenons les matrices d'adjacence suivantes :
+
+\insererfigure{img/version2/matrice_ens1.png}{5cm}{Matrice d'adjacence de l'ensemble 1}{Label de la figure}
+
+\tsec{Ensemble 1, le meilleur appariement}
+
+Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
+
+\insererfigure{img/version2/jar_ens1.png}{5cm}{Meilleur appariement pour l'ensemble 1}{Label de la figure}
+
+\tsec{Ensemble 2}
+
+Nous obtenons les matrices d'adjacence suivantes : 
+
+\insererfigure{img/version2/matrice_ens2.png}{5cm}{Matrice d'adjacence de l'ensemble 2}{Label de la figure}
+
+\tsec{Ensemble 2, le meilleur appariement}
+
+Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
+
+\insererfigure{img/version2/jar_ens2.png}{5cm}{Meilleur appariement pour l'ensemble 2}{Label de la figure}
+
+
+\subsection{Pour aller plus loin}
+Cette partie est supplémentaire.
+
+Nous pouvons également chercher un appariement entre les 16 personnes !
+
+\subsection{Robustesse de la modélisation (question difficile)}
+
+\section{Version 3}
+
+\end{document}
