@@ -56,6 +56,10 @@ public class Person {
 
     // GESTION VALIDITE des criteres avec exception
 
+    // On cherche ::
+    // validites ::
+    // incoherences :: (allergique mais j'ai un animal)
+    // 
     // Cette fonction vérifie si le type de la valeur associée au critère est valide.
 
     public boolean isCriteriaTypeValid(Criteria criteria, String value) {
@@ -92,4 +96,17 @@ public class Person {
         }
         return true ;
     }
+
+    public boolean isThereIncoherence() {
+        // On vérifie si la personne a un animal et est allergique
+        String hostHasAnimal = this.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
+        String guestAllergy = this.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
+
+        if ("true".equals(guestAllergy) && "true".equals(hostHasAnimal)) {
+            return true;
+        }
+        return false;
+    }
+
+
 }

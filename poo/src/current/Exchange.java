@@ -46,6 +46,17 @@ public class Exchange {
         return true;
     }
 
+    // Certains pays ont des règles spécifiques
+    // Par exemple, un étudiant français doit avoir au moins un critère satisfait avec 
+    // son pair car sinon le risque de cassure ets trop important.
+    public boolean meetingSpecificCountryRules() {
+        String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
+        if (country != null) {
+            switch (country) {
+            }
+        }
+    }
+
     @Override
     public String toString() {
         if (this.libelle != null && !this.libelle.isEmpty()) {
