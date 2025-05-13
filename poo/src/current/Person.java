@@ -54,48 +54,7 @@ public class Person {
                 '}';
     }
 
-    // GESTION VALIDITE des criteres avec exception
-
-    // On cherche ::
-    // validites ::
-    // incoherences :: (allergique mais j'ai un animal)
-    // 
-    // Cette fonction vérifie si le type de la valeur associée au critère est valide.
-
-    public boolean isCriteriaTypeValid(Criteria criteria, String value) {
-        char type = criteria.getType();
-        switch(type) {
-            case 'B':
-                value = value.toLowerCase(); // on met tout en minuscule
-                // On vérifie si la valeur est "true" ou "false"
-                return value.equals("true") || value.equals("false");
-            case 'T':
-                return (value.length()>0); // TODO: Add validation for text criteria
-            case 'N':
-                try {
-                    Integer.parseInt(value);
-                    return true;
-                } catch (NumberFormatException e) {
-                    System.out.println("Invalid number format: " + value);
-                    System.out.println("Exception: " + e.getMessage());
-                    return false;
-                }
-            case 'D':
-        }
-        return false;
-    }
-
-    //
-    public boolean isCriteriaValueValid(Criteria criteria, String value) {
-        value = value.toLowerCase(); // on met tout en minuscule
-        switch(criteria) {
-            case PREFERENCE_GENDER:
-                return value.equals("male") || value.equals("female") || value.equals("other");
-            case GENDER:
-                return value.equals("male") || value.equals("female") || value.equals("other");
-        }
-        return true ;
-    }
+    // La gestion de la validité se trouve dans l'enum Criteria
 
     public boolean isThereIncoherence() {
         // On vérifie si la personne a un animal et est allergique
@@ -108,5 +67,14 @@ public class Person {
         return false;
     }
 
+    public String meetingSpecificCountryRules() {
+        String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN).toUpperCase();
 
+        try {
+            SpecificCountryRule rule = SpecificCountryRule.valueOf(country);
+            return rule.getRule();
+        } catch (IllegalArgumentException e) {
+            return "noRule"; // Aucun critère spécifique pour ce pays
+        }
+    }
 }

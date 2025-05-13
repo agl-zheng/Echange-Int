@@ -78,6 +78,11 @@
 
 %------------ Corps du rapport ----------------
 
+\section{Contexte}
+
+\section{Explication du rapport}
+
+
 \section{Version 1} 
 
 \subsection {Introduction}
@@ -234,6 +239,20 @@ Diego a des animaux mais il n'y éprouve pas beaucoup d'intérêt, préférant m
 Ainsi, les hobbies et la possession d'animaux sont des critères n'étant pas forcément reliés !
 
 En plus de ces 8 personnes, d'autres se sont également manifestées pour participer à l'échange scolaire (car au total, la suite des questions nous demande 16 personnes).
+
+\tsec{L'historique}
+
+En plus de ça, nous avons implémenté la notion d'historique. Dans la représentation d'un tableau, cela est considéré comme :
+
+\begin{itemize}
+    \item soit il souhaite \textit{other}, un autre correspondant que le précédent
+    \item soit il n'a pas renseigné, donc il peut aussi bien être avec son précédent correspondant qu'un nouveau, cela dépendra du score.
+\end{itemize}
+
+Ainsi, si \textit{other} est renseigné, cela sera traité comme une contrainte.
+
+Pour ce qui est de qui est le précédent correspondant, cela sera stocké dans le code et non dans le tableau.
+Pour ne pas comple
 
 \subsection{Exemple avec appariement total}
 
@@ -409,7 +428,7 @@ La réponse est :
 
 \section{Version 3}
 
-\section{Introduction}
+\subsection{Introduction}
 
 Cette version traitera des éléments de la version 2 sous un autre angle, en suivant ce paradigme :
 
@@ -445,5 +464,44 @@ Lors de la modélisation, nous ferons alors attention à bien définir les score
 
 En somme, cela dépend de la vision que l'on donne à notre modélisation, et en \textit{Graphes}, c'est toute l'essence de la modélisation ; appliquer plusieurs points de vue, sans forcément en chercher un seul unique et parfait.
 Il est donc important pour nous d'explorer plusieurs versions et possibilités d'appariement !
+
+\subsection{Equilibrage entre affinité | incompatibilité}
+
+\subsection{Score d'affinité}
+
+Ici, la contrainte est gérée comme une préférence. Ainsi, le but est que le score d'affinité ne soit pas extrêmement élevé afin que le chemin puisse être emprunté dans un graphe, en cas de fortes affinités.
+
+\begin{codebox}
+score_affinité_3(hôte, visiteur):
+    score = 10
+    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) ou ((un aliment dans hôte.host_food est dans visiteur.food_constraint)) :
+        score += 15 
+        // le score initial passe à 25 en cas de contrainte
+
+    hote.age=dateaujourdhui-hote.naiss
+    visiteur.age=dateaujourdhui-visiteur.naiss
+
+    diff = valeurabsolue(hôte.naiss - visiteur.naiss) 
+    age_moyen = (hote.age + visiteur.age) / 2
+
+    si diff <= 18 mois
+        score += (diff / 12) * 0.9**age_moyen
+	    score = score * 0.9
+    sinon 
+        score += ((diff / 12) * 0.9**age_moyen) 
+	    score = score * 1.5
+
+    si ((visiteur.pair_gender existe) et (si hôte.gender != visiteur.pair_gender))
+	        score = score * 1.5
+    si ((hote.pair_gender existe) et (si visiteur.gender != hôte.pair_gender))
+	        score = score * 1.5
+
+    N = nombre_hobbies_en_commun(hôte, visiteur)
+        score = score * 0.85**N
+
+    retourner arrondi(score, 2)
+\end{codebox}
+
+\subsection{Retour sur l'exemple}
 
 \end{document}

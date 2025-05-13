@@ -4,7 +4,9 @@ public class Exchange {
     private Person host;
     private Person guest;
     private String libelle;
+    private ArrayList<String> rules = new ArrayList<String>();
 
+    // Constructeurs surchargés
     public Exchange(Person host, Person guest) {
         this(host,guest,"");
     }
@@ -14,6 +16,13 @@ public class Exchange {
         this.guest = guest;
         this.libelle = libelle;
     }
+
+    public Exchange(Person host, Person guest, String libelle, ArrayList<String> rules) {
+        this(host,guest,libelle);
+        this.rules = rules;
+    }
+
+    // Getters
 
     public Person getHost() {
         return this.host;
@@ -49,12 +58,11 @@ public class Exchange {
     // Certains pays ont des règles spécifiques
     // Par exemple, un étudiant français doit avoir au moins un critère satisfait avec 
     // son pair car sinon le risque de cassure ets trop important.
-    public boolean meetingSpecificCountryRules() {
-        String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
-        if (country != null) {
-            switch (country) {
-            }
-        }
+
+    //
+    public String isThereSpecificCountryRules() {
+        this.rules.add(this.host.meetingSpecificCountryRules());
+        this.rules.add(this.guest.meetingSpecificCountryRules());
     }
 
     @Override
