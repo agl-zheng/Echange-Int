@@ -351,7 +351,7 @@ Leur score sera donc de 1012.
 \end{itemize}
 
 \tsec{Remarque 2}
-Le pseudo-code utilité se base sur la version 1 et il a été optimisé en termes d'écriture et de lisibilité.
+Le pseudo-code utilisé se base sur la version 1 et il a été optimisé en termes d'écriture et de lisibilité.
 Par conséquent, les commentaires du pseudo-code de la version 1 ont été supprimés mais sont toujours présents dans la version 1.
 
 D'autres indications seront apportées par la suite (notamment sur pourquoi la valeur 1000 a été choisie).
@@ -369,6 +369,11 @@ Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
 
 \insererfigure{img/version2/jar_ens1.png}{5cm}{Meilleur appariement pour l'ensemble 1}{Label de la figure}
 
+\tsec{Ensemble 1, Remarque}
+
+Nous remarquons que Alix et Xavier avaient la meilleure affinité si l'on enlève l'incompatibilité (1007.91 - 1000 = 7.91).
+C'est donc l'utilité d'avoir ajouté une valeur fixe.
+
 \tsec{Ensemble 2}
 
 Nous obtenons les matrices d'adjacence suivantes : 
@@ -379,7 +384,7 @@ Nous obtenons les matrices d'adjacence suivantes :
 
 Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
 
-\insererfigure{img/version2/jar_ens2.png}{5cm}{Meilleur appariement pour l'ensemble 2}{Label de la figure}
+\insererfigure{img/version2/jar_ens2.png}{3.5cm}{Meilleur appariement pour l'ensemble 2}{Label de la figure}
 
 
 \subsection{Pour aller plus loin}
@@ -389,6 +394,56 @@ Nous pouvons également chercher un appariement entre les 16 personnes !
 
 \subsection{Robustesse de la modélisation (question difficile)}
 
+Cette partie consiste à analyser la capacité de notre modèle à faire respecter les contraintes avec des paramètres flexibles.
+
+La question est la suivante :
+
+\tsec{Notre modélisation respecte-elle les contraintes, peu importe l'ensemble défini ?}
+
+La réponse est :
+
+\begin{itemize}
+    \item{Oui, dans le sens où une relation incompatible a un score qu'il est impossible de dépasser avec la pire affinité non incompatible possible}
+    \item{Concrètement, comme dans le meilleur appariement pour l'ensemble 2, si le meilleur appariement comprend une incompatibilité, au vu du grand écart entre une mauvaise affinité (environ un score de 30) et une affinité quelconque incompatible (1000+)
+\end{itemize}
+
 \section{Version 3}
+
+\section{Introduction}
+
+Cette version traitera des éléments de la version 2 sous un autre angle, en suivant ce paradigme :
+
+\tsec{Est-ce qu'une incompatibilité peut être surpassée par une énorme affinité ?}
+
+Nous nous demandons si, des personnes avec une forte affinité, partageant beaucoup de critères satisfaits, peuvent "passer au dessus" de certaines incompatibilités.
+La version 2 voyait ces contraintes comme rédhibitoires et comme impossibles à surpasser.
+
+\tsec{Les allergies : impossible à surmonter ?}
+
+On peut traiter les critères alimentaires autant comme des allergies (version 2) que par de simples préférences très souhaitables (version 3).
+
+On peut aussi traiter les allergies animales comme regrettables, mais aussi évitables.
+
+Voici l'exemple suivant de comment pourrait-on faire en sorte d'appareiller deux personnes avec une forte affinité mais ayant des incompatibilités :
+
+\begin{itemize}
+
+\item{Toto et Zozo sont de véritables âmes soeur. Ils adorent le football, le paintball, l'accrobranche, la plage, la science-fiction. En plus, ils sont nés le même jour et la même année !}
+\item{Malheureusement, Toto a un chat chez lui car son frère, Dodo, adore les chats.}
+\item{Zozo est allergique aux chats. Si il est dans la même pièce qu'un chat pendant plus de cinq minutes, il est très probable qu'il doive aller aux urgences.}
+\item{Toto et Zozo sont très embêtés. Ils s'apprêtent à avoir l'échange parfait mais à cause d'un chat, Zozo serait mis en danger.}
+\item{Toto décide, avec ses parents Nono et Vovo, de faire garder le chat de Dodo, Wowo, chez son cousin Gogo, qui adore les chats également.}
+\item{Dodo est assez embêté et il demande, en compensation, que Toto fasse la vaisselle pendant un mois. Les deux acceptent.}
+
+\end{itemize}
+
+Nous retenons de cet exemple qu'il est possible, dans la vraie vie, de s'arranger pour que des incompatibilités ne soient plus un obstacle, si l'affinité au bout du compte vaut le coup.
+
+\tsec{Par conséquent, de tels sacrifices nécessitent une forte affinité. On ne prend pas des dispositions spéciales pour n'importe quelle raison.}
+
+Lors de la modélisation, nous ferons alors attention à bien définir les scores d'affinité des relations parfaites mais incompatibles afin qu'elles soient parfois préférées à des relations moyennes.
+
+En somme, cela dépend de la vision que l'on donne à notre modélisation, et en \textit{Graphes}, c'est toute l'essence de la modélisation ; appliquer plusieurs points de vue, sans forcément en chercher un seul unique et parfait.
+Il est donc important pour nous d'explorer plusieurs versions et possibilités d'appariement !
 
 \end{document}
