@@ -3,6 +3,9 @@
 \usepackage{fontawesome5}
 \usepackage{babel}
 \usepackage{tcolorbox}
+\usepackage{setspace}
+\usepackage{hyperref}
+\linespread{1.45} % 1.0 = simple, 1.3 ≈ une fois et demie, 1.6 = double
 
 \tcbuselibrary{skins, listings}
 \newtcblisting{codebox}{
@@ -252,7 +255,7 @@ En plus de ça, nous avons implémenté la notion d'historique. Dans la représe
 Ainsi, si \textit{other} est renseigné, cela sera traité comme une contrainte.
 
 Pour ce qui est de qui est le précédent correspondant, cela sera stocké dans le code et non dans le tableau.
-Pour ne pas comple
+L'attribut \textit{past\_people} présente les anciens correspondants de la personne. Il est \textit{caché} dans le pseudo-code.
 
 \subsection{Exemple avec appariement total}
 
@@ -347,10 +350,13 @@ score_affinité_2(hôte, visiteur):
 
     // Gestion de l'incompatibilité
     // On vérifie si l'hôte a un animal et si le visiteur est allergique ou si l'hôte a un aliment et si le visiteur a une contrainte alimentaire
-    // Si c'est le cas, on ajoute 1000 au score
-    // On ne fait pas de différence entre les deux cas, car on veut juste savoir si c'est incompatible ou pas
+    // Si c'est le cas, on ajoute 1000 au score, car on veut juste savoir si c'est incompatible ou pas.
 
-    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) ou ((un aliment dans hôte.host_food est dans visiteur.food_constraint)) :
+    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) 
+    ou ((un aliment dans hôte.host_food est dans visiteur.food_constraint)) 
+    // on regarde l'historique
+    ou (hote.history == "other" et visiteur.nom est dans hote.past_people)
+    ou (visiteur.history == "other" et hote.nom est dans visiteur.past_people)
         score += 1000
 
     retourner arrondi(score, 2)
@@ -422,8 +428,8 @@ La question est la suivante :
 La réponse est :
 
 \begin{itemize}
-    \item{Oui, dans le sens où une relation incompatible a un score qu'il est impossible de dépasser avec la pire affinité non incompatible possible}
-    \item{Concrètement, comme dans le meilleur appariement pour l'ensemble 2, si le meilleur appariement comprend une incompatibilité, au vu du grand écart entre une mauvaise affinité (environ un score de 30) et une affinité quelconque incompatible (1000+)
+    \item Oui, dans le sens où une relation incompatible a un score qu'il est impossible de dépasser avec la pire affinité non incompatible possible
+    \item Concrètement, comme dans le meilleur appariement pour l'ensemble 2, si le meilleur appariement comprend une incompatibilité, au vu du grand écart entre une mauvaise affinité (environ un score de 30) et une affinité quelconque incompatible (1000+)
 \end{itemize}
 
 \section{Version 3}
@@ -473,11 +479,13 @@ Ici, la contrainte est gérée comme une préférence. Ainsi, le but est que le 
 
 \begin{codebox}
 score_affinité_3(hôte, visiteur):
-    score = 10
-    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) ou ((un aliment dans hôte.host_food est dans visiteur.food_constraint)) :
-        score += 15 
-        // le score initial passe à 25 en cas de contrainte
 
+    score = 10
+    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) score+= 15
+    si (un aliment dans hôte.host_food est dans visiteur.food_constraint) score+= 15
+    si (hote.history == "other" et visiteur.nom est dans hote.past_people) score+= 15
+    si (visiteur.history == "other" et hote.nom est dans visiteur.past_people) score+= 15
+    
     hote.age=dateaujourdhui-hote.naiss
     visiteur.age=dateaujourdhui-visiteur.naiss
 
