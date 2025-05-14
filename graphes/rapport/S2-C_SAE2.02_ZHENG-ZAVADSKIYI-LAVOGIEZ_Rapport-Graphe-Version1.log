@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.31)  13 MAY 2025 20:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.31)  14 MAY 2025 16:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1065,64 +1065,36 @@ ode.tex
 Library (tcolorbox): 'tcbprocessing.code.tex' version '6.2.0'
 )
 \c@tcblisting=\count383
-)) (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.aux
-
-LaTeX Warning: Label `fig: Label de la figure' multiply defined.
-
-
-LaTeX Warning: Label `fig: Label de la figure' multiply defined.
-
-
-LaTeX Warning: Label `fig: Label de la figure' multiply defined.
-
-
-LaTeX Warning: Label `fig: Label de la figure' multiply defined.
-
-
-LaTeX Warning: Label `fig: Label de la figure' multiply defined.
-
-
-LaTeX Warning: Label `fig: Label de la figure' multiply defined.
-
-
-LaTeX Warning: Label `fig: Label de la figure' multiply defined.
-
-
-LaTeX Warning: Label `fig: Label de la figure' multiply defined.
-
-
-LaTeX Warning: Label `fig: Label de la figure' multiply defined.
-
-)
+)) (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.aux)
 \openout1 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.aux
 '.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Info: Redefining \degres on input line 62.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Info: Redefining \degres on input line 61.
 Package french.ldf Info: Setting StandardItemizeEnv=true for
 (french.ldf)             compatibility with enumitem package,
-(french.ldf)             reported on input line 62.
+(french.ldf)             reported on input line 61.
 Package french.ldf Info: Setting StandardEnumerateEnv=true for
 (french.ldf)             compatibility with enumitem package,
-(french.ldf)             reported on input line 62.
-LaTeX Info: Redefining \up on input line 62.
+(french.ldf)             reported on input line 61.
+LaTeX Info: Redefining \up on input line 61.
 
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\transl
 ations-basic-dictionary-french.trsl
@@ -1130,7 +1102,7 @@ File: translations-basic-dictionary-french.trsl (french translation file `trans
 lations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `french'. on input line 62.
+or `french'. on input line 61.
 
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -1160,7 +1132,7 @@ Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count390
-Package hyperref Info: Link coloring OFF on input line 62.
+Package hyperref Info: Link coloring OFF on input line 61.
  (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.out)
 (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.out)
 \@outlinefile=\write5
@@ -1207,76 +1179,72 @@ Package hyperref Info: Link coloring OFF on input line 62.
 '.
 
 Package nomencl Info: Writing nomenclature file S2-C_SAE2.02_ZHENG-ZAVADSKIYI-L
-AVOGIEZ_Rapport-Graphe-Version1.nlo on input line 78.
-<logos/logo.png, id=98, 1204.5pt x 232.87pt>
+AVOGIEZ_Rapport-Graphe-Version1.nlo on input line 77.
+<logos/logo.png, id=94, 1204.5pt x 232.87pt>
 File: logos/logo.png Graphic file (type png)
 <use logos/logo.png>
-Package pdftex.def Info: logos/logo.png  used on input line 79.
+Package pdftex.def Info: logos/logo.png  used on input line 78.
 (pdftex.def)             Requested size: 364.19667pt x 70.4123pt.
-<logos/SteinECL.jpg, id=100, 190.7125pt x 266.9975pt>
-File: logos/SteinECL.jpg Graphic file (type jpg)
-<use logos/SteinECL.jpg>
-Package pdftex.def Info: logos/SteinECL.jpg  used on input line 79.
-(pdftex.def)             Requested size: 239.00986pt x 334.6138pt.
+<logos/Stein4.jpg, id=96, 377.0085pt x 377.0085pt>
+File: logos/Stein4.jpg Graphic file (type jpg)
+<use logos/Stein4.jpg>
+Package pdftex.def Info: logos/Stein4.jpg  used on input line 78.
+(pdftex.def)             Requested size: 239.0008pt x 239.0008pt.
 [1
 
-{C:/Users/lab/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./logos/SteinE
-CL.jpg> <./logos/logo.png>]
-<logos/logo_ECL.jpg, id=114, 1204.5pt x 232.87pt>
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 79.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [2 <./logos/logo_ECL.jpg>]
+{C:/Users/lab/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./logos/Stein4
+.jpg> <./logos/logo.png>]
 (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.toc)
 \tf@toc=\write7
 \openout7 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.toc
 '.
 
+<logos/logo_ECL.jpg, id=132, 1204.5pt x 232.87pt>
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 80.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 79.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.80 \tabledematieres
-                      %Créer la table de matières [1]
-<img/version1/hotes_visiteurs.png, id=150, 1028.643pt x 310.761pt>
+l.79 \tabledematieres
+                      %Créer la table de matières [1
+
+ <./logos/logo_ECL.jpg>]
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 89.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+
+[2
+
+]
+<img/version1/hotes_visiteurs.png, id=146, 1028.643pt x 310.761pt>
 File: img/version1/hotes_visiteurs.png Graphic file (type png)
 <use img/version1/hotes_visiteurs.png>
 Package pdftex.def Info: img/version1/hotes_visiteurs.png  used on input line 9
-6.
+7.
 (pdftex.def)             Requested size: 470.90564pt x 142.26378pt.
 
-Overfull \hbox (15.66153pt too wide) in paragraph at lines 96--96
+Overfull \hbox (15.66153pt too wide) in paragraph at lines 97--97
  [][] 
  []
 
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 106.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 125.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+[3
 
-pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
-been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.106 \end{itemize}
-                    [2 <./img/version1/hotes_visiteurs.png>]
-<img/version1/exemple_complet.png, id=160, 1027.4385pt x 296.90926pt>
+ <./img/version1/hotes_visiteurs.png>]
+<img/version1/exemple_complet.png, id=156, 1027.4385pt x 296.90926pt>
 File: img/version1/exemple_complet.png Graphic file (type png)
 <use img/version1/exemple_complet.png>
 Package pdftex.def Info: img/version1/exemple_complet.png  used on input line 1
-33.
+34.
 (pdftex.def)             Requested size: 443.05981pt x 128.0374pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 139.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [3]
 \g__tcobox_out_iow=\write8
 \openout8 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.lis
 ting'.
@@ -1288,135 +1256,170 @@ File: lstlang1.sty 2023/02/27 1.9 listings language file
 (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.listing)
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 187.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 188.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
 
 [4 <./img/version1/exemple_complet.png>]
-Overfull \vbox (318.31645pt too high) has occurred while \output is active []
+Overfull \vbox (18.16884pt too high) has occurred while \output is active []
 
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 187.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 188.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
 
 [5]
-<img/version1/calcul_affinite.png, id=214, 331.2375pt x 123.46124pt>
+<img/version1/calcul_affinite.png, id=205, 331.2375pt x 123.46124pt>
 File: img/version1/calcul_affinite.png Graphic file (type png)
 <use img/version1/calcul_affinite.png>
 Package pdftex.def Info: img/version1/calcul_affinite.png  used on input line 1
-95.
+96.
 (pdftex.def)             Requested size: 305.36386pt x 113.81102pt.
-<img/version1/calcul_affinite_csv.png, id=215, 432.4155pt x 175.25475pt>
+<img/version1/calcul_affinite_csv.png, id=206, 432.4155pt x 175.25475pt>
 File: img/version1/calcul_affinite_csv.png Graphic file (type png)
 <use img/version1/calcul_affinite_csv.png>
 Package pdftex.def Info: img/version1/calcul_affinite_csv.png  used on input li
-ne 199.
+ne 200.
 (pdftex.def)             Requested size: 280.81601pt x 113.81102pt.
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 203.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 204.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [6 <./img/version1/calcul_affinite.png> <./img/version1/calcul_affinite_csv.pn
 g>]
-<img/version1/execution_jar.png, id=222, 392.667pt x 177.0615pt>
+<img/version1/execution_jar.png, id=214, 392.667pt x 177.0615pt>
 File: img/version1/execution_jar.png Graphic file (type png)
 <use img/version1/execution_jar.png>
-Package pdftex.def Info: img/version1/execution_jar.png  used on input line 207
+Package pdftex.def Info: img/version1/execution_jar.png  used on input line 208
 .
 (pdftex.def)             Requested size: 315.51808pt x 142.26378pt.
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 220.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 216.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [7 <./img/version1/execution_jar.png>]
-<img/version2/exemple_appui.png, id=229, 872.50969pt x 199.49532pt>
+<img/version2/exemple_appui.png, id=221, 872.50969pt x 199.49532pt>
 File: img/version2/exemple_appui.png Graphic file (type png)
 <use img/version2/exemple_appui.png>
-Package pdftex.def Info: img/version2/exemple_appui.png  used on input line 224
+Package pdftex.def Info: img/version2/exemple_appui.png  used on input line 225
 .
-(pdftex.def)             Requested size: 622.22879pt x 142.26378pt.
+(pdftex.def)             Requested size: 373.32129pt x 85.35826pt.
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 250.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [8
 
-Overfull \hbox (166.98468pt too wide) in paragraph at lines 224--224
+ <./img/version2/exemple_appui.png>]
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 299.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [9]
+\openout8 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.lis
+ting'.
+
+
+(S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.listing)
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 365.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+
+[10]
+Overfull \vbox (3.66884pt too high) has occurred while \output is active []
+
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 365.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+
+[11]
+<img/version2/matrice_ens1.png, id=276, 316.18124pt x 127.97812pt>
+File: img/version2/matrice_ens1.png Graphic file (type png)
+<use img/version2/matrice_ens1.png>
+Package pdftex.def Info: img/version2/matrice_ens1.png  used on input line 390.
+
+(pdftex.def)             Requested size: 351.49603pt x 142.26378pt.
+<img/version2/jar_ens1.png, id=277, 233.37187pt x 126.4725pt>
+File: img/version2/jar_ens1.png Graphic file (type png)
+<use img/version2/jar_ens1.png>
+Package pdftex.def Info: img/version2/jar_ens1.png  used on input line 396.
+(pdftex.def)             Requested size: 262.5142pt x 142.26378pt.
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 397.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [12 <./img/version2/matrice_ens1.png>]
+<img/version2/matrice_ens2.png, id=284, 350.05782pt x 124.96687pt>
+File: img/version2/matrice_ens2.png Graphic file (type png)
+<use img/version2/matrice_ens2.png>
+Package pdftex.def Info: img/version2/matrice_ens2.png  used on input line 407.
+
+(pdftex.def)             Requested size: 398.55193pt x 142.26378pt.
+<img/version2/jar_ens2.png, id=285, 235.63031pt x 125.71968pt>
+File: img/version2/jar_ens2.png Graphic file (type png)
+<use img/version2/jar_ens2.png>
+Package pdftex.def Info: img/version2/jar_ens2.png  used on input line 413.
+(pdftex.def)             Requested size: 186.64566pt x 99.58464pt.
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 414.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [13 <./img/version2/jar_ens1.png> <./img/version2/matrice_ens2.png>]
+<img/version2/matrice_ens1ens2.png, id=292, 590.95781pt x 188.20313pt>
+File: img/version2/matrice_ens1ens2.png Graphic file (type png)
+<use img/version2/matrice_ens1ens2.png>
+Package pdftex.def Info: img/version2/matrice_ens1ens2.png  used on input line 
+425.
+(pdftex.def)             Requested size: 312.70117pt x 99.58464pt.
+<img/version2/jar_ens1ens2.png, id=293, 424.58624pt x 214.55156pt>
+File: img/version2/jar_ens1ens2.png Graphic file (type png)
+<use img/version2/jar_ens1ens2.png>
+Package pdftex.def Info: img/version2/jar_ens1ens2.png  used on input line 427.
+
+(pdftex.def)             Requested size: 506.79935pt x 256.0748pt.
+
+Overfull \hbox (51.55524pt too wide) in paragraph at lines 427--427
  [][] 
  []
 
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 241.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 428.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-[8 <./img/version2/exemple_appui.png>]
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 272.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [9]
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 310.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [10]
-\openout8 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.lis
-ting'.
+[14 <./img/version2/jar_ens2.png> <./img/version2/matrice_ens1ens2.png>]
+File: img/version2/jar_ens1ens2.png Graphic file (type png)
+<use img/version2/jar_ens1ens2.png>
+Package pdftex.def Info: img/version2/jar_ens1ens2.png  used on input line 448.
 
+(pdftex.def)             Requested size: 506.79935pt x 256.0748pt.
 
-(S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.listing)
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 364.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-
-[11]
-Overfull \vbox (297.2915pt too high) has occurred while \output is active []
+Overfull \hbox (51.55524pt too wide) in paragraph at lines 448--448
+ [][] 
+ []
 
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 364.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 449.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-
-[12]
-<img/version2/matrice_ens1.png, id=289, 316.18124pt x 127.97812pt>
-File: img/version2/matrice_ens1.png Graphic file (type png)
-<use img/version2/matrice_ens1.png>
-Package pdftex.def Info: img/version2/matrice_ens1.png  used on input line 389.
-
-(pdftex.def)             Requested size: 351.49603pt x 142.26378pt.
-<img/version2/jar_ens1.png, id=290, 233.37187pt x 126.4725pt>
-File: img/version2/jar_ens1.png Graphic file (type png)
-<use img/version2/jar_ens1.png>
-Package pdftex.def Info: img/version2/jar_ens1.png  used on input line 395.
-(pdftex.def)             Requested size: 262.5142pt x 142.26378pt.
+[15 <./img/version2/jar_ens1ens2.png>]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 398.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [13]
-<img/version2/matrice_ens2.png, id=295, 350.05782pt x 124.96687pt>
-File: img/version2/matrice_ens2.png Graphic file (type png)
-<use img/version2/matrice_ens2.png>
-Package pdftex.def Info: img/version2/matrice_ens2.png  used on input line 406.
-
-(pdftex.def)             Requested size: 398.55193pt x 142.26378pt.
-<img/version2/jar_ens2.png, id=296, 235.63031pt x 125.71968pt>
-File: img/version2/jar_ens2.png Graphic file (type png)
-<use img/version2/jar_ens2.png>
-Package pdftex.def Info: img/version2/jar_ens2.png  used on input line 412.
-(pdftex.def)             Requested size: 186.64566pt x 99.58464pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 420.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [14 <./img/version2/matrice_ens1.png> <./img/version2/jar_ens1.png>]
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 433.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-
-[15 <./img/version2/matrice_ens2.png> <./img/version2/jar_ens2.png>]
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 460.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 467.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [16]
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 474.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [17]
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 510.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [18
+
+]
 \openout8 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.lis
 ting'.
 
@@ -1424,24 +1427,16 @@ ting'.
 (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.listing)
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 512.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 549.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
 
-[17]
-Overfull \vbox (108.06697pt too high) has occurred while \output is active []
-
+[19]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 512.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 552.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-
-[18]
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 515.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [19]
-runsystem(latexminted cleantemp  --timestamp 20250513201743 FBABBFBF33CD0C54223
+ [20]
+runsystem(latexminted cleantemp  --timestamp 20250514164451 FBABBFBF33CD0C54223
 231A2B7695C4C)...disabled (restricted).
 
  (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.aux)
@@ -1449,32 +1444,28 @@ runsystem(latexminted cleantemp  --timestamp 20250513201743 FBABBFBF33CD0C54223
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
-
-
-LaTeX Warning: There were multiply-defined labels.
-
 Package rerunfilecheck Info: File `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rappo
 rt-Graphe-Version1.out' has not changed.
-(rerunfilecheck)             Checksum: 1CF85A814484C017A9DD911D9A76A8C9;3662.
+(rerunfilecheck)             Checksum: 0F2BE377EE779D79378591934FCE6038;3502.
  ) 
 Here is how much of TeX's memory you used:
- 42653 strings out of 474485
- 923258 string characters out of 5744678
+ 42683 strings out of 474485
+ 924113 string characters out of 5744678
  2232542 words of memory out of 5000000
- 64210 multiletter control sequences out of 15000+600000
+ 64237 multiletter control sequences out of 15000+600000
  574606 words of font info for 67 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 125i,16n,121p,716b,1789s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 125i,16n,121p,804b,1789s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi12
 00.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tc
 ti1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
 0\tcrm1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/d
 pi600\ecrm0600.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
 ec/dpi600\eccc1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
-pen/ec/dpi600\ecti1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/j
-knappen/ec/dpi600\ecbx1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfo
-ur/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/
-ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts
+pen/ec/dpi600\ecbx1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/j
+knappen/ec/dpi600\ecti1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfo
+ur/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/
+ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts
 /pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\f
 onts/pk/ljfour/jknappen/ec/dpi600\eccc1440.pk> <C:\Users\lab\AppData\Local\MiKT
 eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\lab\AppData\Local\
@@ -1483,9 +1474,9 @@ cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\lab\AppDat
 a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1728.pk> <C:\Users\lab\Ap
 pData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc2074.pk>
 Output written on S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version
-1.pdf (21 pages, 477049 bytes).
+1.pdf (21 pages, 561086 bytes).
 PDF statistics:
- 844 PDF objects out of 1000 (max. 8388607)
- 158 named destinations out of 1000 (max. 500000)
- 268 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 845 PDF objects out of 1000 (max. 8388607)
+ 161 named destinations out of 1000 (max. 500000)
+ 270 words of extra memory for PDF output out of 10000 (max. 10000000)
 
