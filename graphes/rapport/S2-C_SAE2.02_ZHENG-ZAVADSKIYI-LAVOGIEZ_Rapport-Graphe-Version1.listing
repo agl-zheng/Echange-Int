@@ -1,10 +1,10 @@
 score_affinité_3(hôte, visiteur):
 
     score = 10
-    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) score+= 15
-    si (un aliment dans hôte.host_food est dans visiteur.food_constraint) score+= 15
-    si (hote.history == "other" et visiteur.nom est dans hote.past_people) score+= 15
-    si (visiteur.history == "other" et hote.nom est dans visiteur.past_people) score+= 15
+    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) score+= 10
+    si (un aliment dans hôte.host_food est dans visiteur.food_constraint) score+= 10
+    si (hote.history == "other" et visiteur.nom est dans hote.past_people) score+= 10
+    si (visiteur.history == "other" et hote.nom est dans visiteur.past_people) score+= 10
 
     hote.age=dateaujourdhui-hote.naiss
     visiteur.age=dateaujourdhui-visiteur.naiss

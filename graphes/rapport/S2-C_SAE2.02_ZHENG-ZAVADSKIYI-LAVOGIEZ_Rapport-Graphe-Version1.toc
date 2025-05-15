@@ -16,8 +16,10 @@
 \contentsline {subsection}{\numberline {3.6}Retour sur l'exemple}{12}{subsection.3.6}%
 \contentsline {subsection}{\numberline {3.7}Pour aller plus loin}{14}{subsection.3.7}%
 \contentsline {subsection}{\numberline {3.8}Robustesse de la modélisation (question difficile)}{15}{subsection.3.8}%
+\contentsline {subsection}{\numberline {3.9}Conclusion}{17}{subsection.3.9}%
 \contentsline {section}{\numberline {4}Version 3}{18}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Introduction}{18}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Equilibrage entre affinité | incompatibilité}{19}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Score d'affinité}{19}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Retour sur l'exemple}{20}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.2}Équilibrage entre affinité | incompatibilité}{19}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Score d'affinité}{20}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Retour sur l'exemple}{22}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Conclusion}{24}{subsection.4.5}%

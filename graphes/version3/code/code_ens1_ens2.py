@@ -27,8 +27,14 @@ def nombre_hobbies_en_commun(hote, visiteur):
     return len(set(hote.hobbies) & set(visiteur.hobbies))
 
 # Fonction principale de score
-def score_affinite_2(hote, visiteur):
+def score_affinite_3(hote, visiteur):
     score = 10
+        # incompatibilité detectee (allergie nourriture || animaux)
+    if any(animal in hote.has_animals for animal in visiteur.animal_allergy if animal.lower() != "no"): score += 10
+    if any(food in hote.host_food for food in visiteur.food_constraint if food.lower() != "no"): score += 10
+    if (hote.history == "other" and visiteur.nom in hote.past_people): score += 10
+    if (visiteur.history == "other" and hote.nom in visiteur.past_people): score += 10
+        
     today = date.today()
 
     # Âge
@@ -53,13 +59,6 @@ def score_affinite_2(hote, visiteur):
     # Hobbies
     N = nombre_hobbies_en_commun(hote, visiteur)
     score *= 0.85 ** N
-    
-            # incompatibilité detectee (allergie nourriture || animaux)
-    if any(animal in hote.has_animals for animal in visiteur.animal_allergy if animal.lower() != "no")\
-    or any(food in hote.host_food for food in visiteur.food_constraint if food.lower() != "no")\
-    or (hote.history == "other" and visiteur.nom in hote.past_people)\
-    or (visiteur.history == "other" and hote.nom in visiteur.past_people):
-        score += 1000
 
     return round(score, 2)
 
@@ -134,7 +133,7 @@ rows = []
 for h in hotes:
     row = [h.nom]
     for v in visiteurs:
-        score = score_affinite_2(h, v)
+        score = score_affinite_3(h, v)
         row.append("INF" if score == float('inf') else score)
     rows.append(row)
 

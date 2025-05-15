@@ -1,4 +1,4 @@
-\documentclass{rapportECL}
+\documentclass{mytex}
 \usepackage{xcolor}
 \usepackage{fontawesome5}
 \usepackage{babel}
@@ -275,12 +275,13 @@ Nous avons les incompatibilités suivantes :
     \item Diego et Zorro (allergie aux chiens)
 \end{itemize}
 
-Ce qui nous donne l'appariement qui paraît comme le meilleur :
+Ce qui nous donne l'appariement qui apparaît comme le meilleur :
+
 \begin{itemize}
-    \item Alix et William
-    \item Brune et Yvan
-    \item Charlie et Zorro
-    \item Diego et Xavier
+    \item Alix et William (par élimination, et ils n'ont pas d'incompatibilité)
+    \item Brune et Yvan (dans la version 1, Brune était avec Zorro, mais ils sont maintenant incompatibles. La deuxième meilleure affinité est avec Yvan).
+    \item Charlie et Zorro (car Zorro est incompatible avec tout le monde sauf Charlie)
+    \item Diego et Xavier (ils s'entendaient très bien dans la première version et n'ont pas d'incompatibilité)
 \end{itemize}
 
 Le calcul se fait à la main, en vérifiant hôte par hôte les visiteurs compatibles.
@@ -303,18 +304,17 @@ La raison est simple :
 \end{itemize}
 
 En ce qui concerne les autres, aucune autre personne n'est incompatible avec tout le monde.
-
-Nous pouvons alors former 3 paires hôte-visiteur au maximum.
+Nous pouvons alors former 3 paires hôte-visiteur au maximum (voir exemple ci-dessous).
 
 \tsec{Le meilleur appariement}
 
 Le meilleur appariement que nous avons trouvé est :
 
 \begin{itemize}
-    \item Alix et William
-    \item Brune et Zorro
-    \item Charlie et Yvan
-    \item Diego et Xavier
+    \item L'hôte restant et Yaoundé (ici, Yaoundé)
+    \item Bosphore et Williamelle (pas d'incompatibilité)
+    \item Douala et Xanthane (beaucoup de points en commun, et pas d'incompatibilité)
+    \item Ardente et Zoroark (points en commun, et pas d'incompatibilité)
 \end{itemize}
 
 \subsection{Score d'affinité}
@@ -470,12 +470,12 @@ Comment le prouver ? Prenons l'exemple de la pire affinité possible sans incomp
     \item Les deux préférences de genre ne sont pas respectées. On augmente donc le score de 1.5 deux fois, soit par 2.25
     \item 77.76 * 2.25 = 174.96
     \item Ensuite, il n'y a pas de hobbies en commun donc le score est multiplié par 0.85 puissance 0, soit 1. Le score ne change donc pas.
-    \item Enfin, l n'y a pas d'incompatibilité, donc le score ne change pas.
+    \item Enfin, il n'y a pas d'incompatibilité, donc le score ne change pas.
 \end{itemize}
 
 En résumé, on parle d'une situation déjà très improbable en terme de différence d'âge et qui a la pire affinité possible. On obtient 175 de score d'affinité, soit le maximum de toute relation sans incompatibilité,  ce qui reste assez éloigné de 1000, soit le minimum de toute relation avec incompatibilité.
 
-\tsec{Nous pouvons donc affirmer qu'il est sûr que n'importe quelle relation non incompatible sera toujours préférée à n'importe quelle relation incompatible, peu importe les affinités dans les deux cas.}
+\tsec{Nous pouvons donc affirmer que n'importe quelle relation non incompatible sera toujours préférée à n'importe quelle relation incompatible, peu importe les affinités dans les deux cas.}
 
 \subsection{Conclusion}
 Cette deuxième version nous a permis d'étendre les capacités de notre solution d'appariement en implémentant la gestion de contraintes rédhibitoires, en utilisant un algorithme donnant des scores élevés résultant en arêtes impossibles à emprunter dans le graphe biparti.
@@ -517,20 +517,27 @@ Lors de la modélisation, nous ferons alors attention à bien définir les score
 En somme, cela dépend de la vision que l'on donne à notre modélisation, et en \textit{Graphes}, c'est toute l'essence de la modélisation ; appliquer plusieurs points de vue, sans forcément en chercher un seul unique et parfait.
 Il est donc important pour nous d'explorer plusieurs versions et possibilités d'appariement !
 
-\subsection{Equilibrage entre affinité | incompatibilité}
+\subsection{Équilibrage entre affinité | incompatibilité}
 
-Nous reprenons notre ensemble 1 précédemment énoncé car il répond à tous nos besoins pour cette version.
+Nous reprenons notre ensemble 1 et 2 précédemment énoncé car il répond à tous nos besoins pour cette version.
 L'objectif de cet exemple est de démontrer \textbf{combien et quel type d'affinité permet de compenser combien et quel type d'incompatibilité.}
 
+\insererfigure{img/version3/ensemble_1_et_2.png}{5cm}{Ensemble 1 et 2}{fig_show_ens1ens2}
 
 \tsec{Exemple d'appariement}
 
 \begin{itemize}
-    \item A B :
-    \item A B :
-    \item A B :
-    \item A B :
+    \item Brune et Zorro : ils ont une contrainte mais ont toutefois démontré une très grande affinité. Avec ce modèle, elles devraient être appareillables sous de bonnes conditions.
+    \item Carmen et Yaoundé : leurs préférences de genre sont respectées et ils partagent un hobby. Ils devraient bien s'attendre malgré l'allergie aux lapins.
+    \item Diego et Zorro : ils partagent un hobby et une seule préférence de genre est respectée. Avec l'allergie aux chiens, leur score est considéré comme moyen ; d'autres paires seront normalement préférées. Ce n'est pas assez pour compenser.
+    \item Carmen et Xanthane : ils n'ont pas de hobby en commun, les préférences de genre ne sont pas respectées, et ils ont deux allergies (cacahuètes, lapins). Leur affinité sera parmi les pires car ici aucun critère ne peut rattraper ces deux allergies.
+    \item Globalement, nous pourrons observer la matrice d'adjacence des deux ensembles dans la deuxième version en comparaison à la troisième version pour donner à voir les différences concrètes.
 \end{itemize}
+
+En somme, et toujours selon l'algorithme, le score peut surtout baisser grâce aux hobbies en commun, qui peuvent donc compenser une incompatibilité.
+De plus, la préférence de genre, si satisfaite, n'engendre pas la multiplication du score par 1.5.
+
+Pour ce qui est de combien, la réponse est mathématique car le partage se fait surtout dans l'algorithme et traduit au mieux notre pensée.
 
 \subsection{Score d'affinité}
 
@@ -542,10 +549,10 @@ Ici, la contrainte est gérée comme une préférence. Ainsi, le but est que le 
 score_affinité_3(hôte, visiteur):
 
     score = 10
-    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) score+= 15
-    si (un aliment dans hôte.host_food est dans visiteur.food_constraint) score+= 15
-    si (hote.history == "other" et visiteur.nom est dans hote.past_people) score+= 15
-    si (visiteur.history == "other" et hote.nom est dans visiteur.past_people) score+= 15
+    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) score+= 10
+    si (un aliment dans hôte.host_food est dans visiteur.food_constraint) score+= 10
+    si (hote.history == "other" et visiteur.nom est dans hote.past_people) score+= 10
+    si (visiteur.history == "other" et hote.nom est dans visiteur.past_people) score+= 10
     
     hote.age=dateaujourdhui-hote.naiss
     visiteur.age=dateaujourdhui-visiteur.naiss
@@ -571,6 +578,13 @@ score_affinité_3(hôte, visiteur):
     retourner arrondi(score, 2)
 \end{codebox}
 
+\tsec{Remarque}
+
+Nous choississons d'incrémenter le score au début, car il peut par la suite être baissé par le nombre de hobbies partagé, mais aussi réaugmenté si les contraintes ne suffisent pas. Nous trouvons que cette logique est une des plus équilibrées afin de réutiliser notre algorithme pour le plus de clarté.
+La valeur de 10, choisie comme incrémentation du score pour chaque contrainte, a été choisie après plusieurs essais. Après avoir essayé 15, la contrainte était trop difficile à surmonter dans l'algorithme.
+
+\tsec{En utilisant la valeur 10 à chaque contrainte, nous ouvrons la porte, pas de beaucoup, mais d'assez pour que les paires les plus courageuses puissent s'y faufiler grâce à leur affinité dite compensatoire.}
+
 \subsection{Retour sur l'exemple}
 
 \tsec{Données utilisées}
@@ -591,8 +605,9 @@ Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
 
 \tsec{Ensemble 1, Remarque}
 
-Nous remarquons que Alix et Xavier avaient la meilleure affinité si l'on enlève l'incompatibilité (1007.91 - 1000 = 7.91).
-C'est donc l'utilité d'avoir ajouté une valeur fixe.
+Nous remarquons que Brune et Zorro figurent comme paire dans l'affectation de coût minimal malgré leur contrainte.
+L'algorithme a permis de passer au dessus de cette contrainte car nous avons observé une forte affinité entre les deux. La contrainte a augmenté le score, certes, mais le reste a permis de rattraper.
+C'est là l'utilisé de cette troisième version.
 
 \tsec{Ensemble 2}
 
@@ -604,9 +619,9 @@ Nous obtenons les matrices d'adjacence suivantes :
 
 Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
 
-\insererfigure{img/version3/jar_ens2.png}{3.5cm}{Meilleur appariement pour l'ensemble 2}{fig_jar_ens2}
+\insererfigure{img/version3/jar_ens2.png}{5cm}{Meilleur appariement pour l'ensemble 2}{fig_jar_ens2}
 
-Nous pouvons remarquer qu'effectivement, il y a 3 paires possibles au maximum dans cet ensemble. Carmen a du être appareillé avec Yaoundé. Cette arête pesant plus de 1000, et représentant donc une incompatibilité, n'est pas à prendre en compte.
+Nous pouvons remarquer que le coût total de l'affectation de cet ensemble 2 est plus élevé que celui de l'ensemble 1 (72 > 54.5) car cet ensemble a été créé pour que des contraintes y figurent. La différence entre les deux ensembles reste à notre sens assez équilibrée compte tenu d'une création distincte.
 
 \textbf{Ainsi, Carmen et Yaoundé, sont, dans cette version, seuls.}
 

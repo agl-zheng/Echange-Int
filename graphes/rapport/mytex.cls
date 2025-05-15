@@ -53,7 +53,7 @@
 \newcommand{\fairepagedegarde}{
 \begin{titlepage}
 
-\ThisLRCornerWallPaper{0.4}{logos/Stein4.jpg}
+\ThisLRCornerWallPaper{0.4}{logos/Stein6.jpg}
 	\centering %Centraliser le contenu
 	\includegraphics[width=0.8\textwidth]{logos/logo.png}\par\vspace{1cm} %Insertion du logo
 	{\scshape\LARGE Université de Lille \par} %Nom de l'université
