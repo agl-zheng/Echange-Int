@@ -3,6 +3,8 @@
 \usepackage{fontawesome5}
 \usepackage{babel}
 \usepackage{tcolorbox}
+\usepackage{setspace}
+\usepackage{hyperref}
 
 \tcbuselibrary{skins, listings}
 \newtcblisting{codebox}{
@@ -80,17 +82,19 @@
 
 \section{Contexte}
 
-\section{Explication du rapport}
+Ce \textbf{rapport} présentera les trois versions de la partie \emph{Graphes} de la SAÉ S2.02. Il traitera de modélisation théorique d'appariement, puis de la réalisation d'un pseudo-code. Le problème traité ici est de quantifier l'affinité entre un hôte et un visiteur donné présentant des caractéristiques propres (hobbies, préférence de genre, âge...) pour ensuite l'implémenter sous forme de graphe biparti en utilisant la matrice d'adjacence. Nous devrons juger de leur compatibilité afin de présenter les appariements les plus justes dans le cadre d'un échange scolaire. Tous les fichiers ou documents utilisés (scripts, archive...) sont disponibles dans l'archive de ce fichier.
 
+Les trois versions traiteront chacune d'une modélisation différente, en posant un autre regard sur les critères importants qui composeront les paires hôte-visiteur jugées comme les plus adaptées.
 
 \section{Version 1} 
 
 \subsection {Introduction}
-Ce \textbf{rapport} présentera la version 1 du rapport de la partie \emph{Graphes} de la SAÉ S2.02. Il traitera de modélisation théorique d'appariement, puis de la réalisation d'un pseudo-code. Le problème traité ici est de quantifier l'affinité entre un hôte et un visiteur donné présentant des caractéristiques propres (hobbies, préférence de genre, âge...). Nous devrons juger de leur compatibilité afin de présenter les appariements les plus justes dans le cadre d'un échange scolaire. Tous les fichiers ou documents utilisés (scripts, archive...) sont disponibles dans l'archive de ce fichier.
+
+Cette version sert à poser les premières briques de notre modèle et de notre façon de fonctionner. Elle utilise seulement les composantes de base, telles que la différence d'âge, les hobbies en commun et les préférences de genre. Il n'y a pas de contrainte à proprement parler.
 
 \subsection{Choix pour la modélisation}
 
-\insererfigure{img/version1/hotes_visiteurs.png}{5cm}{Tableau fictif d'hôtes et de visiteurs}{Label de la figure}
+\insererfigure{img/version1/hotes_visiteurs.png}{5cm}{Tableau fictif d'hôtes et de visiteurs}{fig_hotes_visiteurs}
 
 \tsec{Forte affinité}
 
@@ -127,7 +131,7 @@ Ces étudiants sont plus ou moins compatibles, à un niveau tel qu'on ne peut di
 
 Après une introduction théorique à notre vision de ce problème, nous pouvons déterminer un \textbf{exemple complet et pratique}, ayant 4 hôtes et 4 visiteurs sobrement nommés par ordre alphabétique.
 
-\insererfigure{img/version1/exemple_complet.png}{4.5cm}{Tableau complet d'hôtes et de visiteurs}{Label de la figure}
+\insererfigure{img/version1/exemple_complet.png}{4.5cm}{Tableau complet d'hôtes et de visiteurs}{fig_exemple_complet}
 
 L'appariement que nous pensons être le meilleur est :
 
@@ -189,11 +193,11 @@ Nous avons toutefois décidé d'apporter une \textbf{bonne importance aux préf�
 
 En appliquant la fonction définie ci-dessus entre chaque hôte et visiteur, nous pouvons en déduire une matrice d'adjacence du graphe biparti entre les hôtes et visiteurs, les poids des arêtes étant les scores d'affinité.
 
-\insererfigure{img/version1/calcul_affinite.png}{4cm}{Matrice d'adjacence avec poids}{Label de la figure}
+\insererfigure{img/version1/calcul_affinite.png}{4cm}{Matrice d'adjacence avec poids}{fig_matrice_adjacence}
 \vspace{4.5cm}%Espace de 1,5cm
 Représenté au \emph{format CSV}, on obtient le fichier suivant :
 
-\insererfigure{img/version1/calcul_affinite_csv.png}{4cm}{Fichier CSV généré}{Label de la figure}
+\insererfigure{img/version1/calcul_affinite_csv.png}{4cm}{Fichier CSV généré}{fig_csv}
 \vspace{8.5cm}%Espace de 1,5cm
 
 Nous remarquons que les scores obtenus sont cohérents et qu'il n'y a pas d'énorme écart de valeur.
@@ -201,7 +205,7 @@ Nous remarquons que les scores obtenus sont cohérents et qu'il n'y a pas d'éno
 Ensuite, nous n'avons plus qu'à calculer l'affectation de coût minimal pour ce graphe en utilisant l'archive \emph{jar} \textbf{\emph{"calcul-affectation"}} prenant en entrée un fichier CSV.
 Nous obtenons alors l'appariement suivant :
 
-\insererfigure{img/version1/execution_jar.png}{5cm}{Exécution de l'archive sur le graphe}{Label de la figure}
+\insererfigure{img/version1/execution_jar.png}{5cm}{Exécution de l'archive sur le graphe}{fig_jar_execution}
 L'appariement obtenu n'est pas totalement celui que nous avions identifié comme le meilleur, car il y a plusieurs possibilités et nous pouvons remarquer que Alix a du "sacrifier" sa bonne entente avec Xavier au profit de celle entre Diego et Xavier, car le "second choix" de Alix est moins coûteux que celui de Diego.
 
 Ce genre de remarque est difficile à établir sans programme, ou alors elle est affirmée avec peu de certitudes. Le programme nous aide alors à voir plus loin que les simples affinités en réglant des conflits d'appariement.
@@ -218,7 +222,7 @@ Cette partie traitera de l'implémentation de contraintes rédhibitoires, de la 
 \subsection{Choix pour la modélisation}
 
 Nous nous appuirons sur l'exemple suivant :
-\insererfigure{img/version2/exemple_appui.png}{5cm}{Tableau exemple}{Label de la figure}
+\insererfigure{img/version2/exemple_appui.png}{3cm}{Tableau exemple}{fig_exemple_appui}
 
 \tsec{Note}
 
@@ -252,7 +256,7 @@ En plus de ça, nous avons implémenté la notion d'historique. Dans la représe
 Ainsi, si \textit{other} est renseigné, cela sera traité comme une contrainte.
 
 Pour ce qui est de qui est le précédent correspondant, cela sera stocké dans le code et non dans le tableau.
-Pour ne pas comple
+L'attribut \textit{past\_people} présente les anciens correspondants de la personne. Il est \textit{caché} dans le pseudo-code.
 
 \subsection{Exemple avec appariement total}
 
@@ -347,10 +351,13 @@ score_affinité_2(hôte, visiteur):
 
     // Gestion de l'incompatibilité
     // On vérifie si l'hôte a un animal et si le visiteur est allergique ou si l'hôte a un aliment et si le visiteur a une contrainte alimentaire
-    // Si c'est le cas, on ajoute 1000 au score
-    // On ne fait pas de différence entre les deux cas, car on veut juste savoir si c'est incompatible ou pas
+    // Si c'est le cas, on ajoute 1000 au score, car on veut juste savoir si c'est incompatible ou pas.
 
-    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) ou ((un aliment dans hôte.host_food est dans visiteur.food_constraint)) :
+    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) 
+    ou ((un aliment dans hôte.host_food est dans visiteur.food_constraint)) 
+    // on regarde l'historique
+    ou (hote.history == "other" et visiteur.nom est dans hote.past_people)
+    ou (visiteur.history == "other" et hote.nom est dans visiteur.past_people)
         score += 1000
 
     retourner arrondi(score, 2)
@@ -380,13 +387,13 @@ D'autres indications seront apportées par la suite (notamment sur pourquoi la v
 \tsec{Ensemble 1}
 Nous obtenons les matrices d'adjacence suivantes :
 
-\insererfigure{img/version2/matrice_ens1.png}{5cm}{Matrice d'adjacence de l'ensemble 1}{Label de la figure}
+\insererfigure{img/version2/matrice_ens1.png}{5cm}{Matrice d'adjacence de l'ensemble 1}{fig_matrice_ens1}
 
 \tsec{Ensemble 1, le meilleur appariement}
 
 Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
 
-\insererfigure{img/version2/jar_ens1.png}{5cm}{Meilleur appariement pour l'ensemble 1}{Label de la figure}
+\insererfigure{img/version2/jar_ens1.png}{5cm}{Meilleur appariement pour l'ensemble 1}{fig_jar_ens1}
 
 \tsec{Ensemble 1, Remarque}
 
@@ -397,19 +404,27 @@ C'est donc l'utilité d'avoir ajouté une valeur fixe.
 
 Nous obtenons les matrices d'adjacence suivantes : 
 
-\insererfigure{img/version2/matrice_ens2.png}{5cm}{Matrice d'adjacence de l'ensemble 2}{Label de la figure}
+\insererfigure{img/version2/matrice_ens2.png}{5cm}{Matrice d'adjacence de l'ensemble 2}{fig_matrice_ens2}
 
 \tsec{Ensemble 2, le meilleur appariement}
 
 Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
 
-\insererfigure{img/version2/jar_ens2.png}{3.5cm}{Meilleur appariement pour l'ensemble 2}{Label de la figure}
+\insererfigure{img/version2/jar_ens2.png}{3.5cm}{Meilleur appariement pour l'ensemble 2}{fig_jar_ens2}
 
+Nous pouvons remarquer qu'effectivement, il y a 3 paires possibles au maximum dans cet ensemble. Carmen a du être appareillé avec Yaoundé. Cette arête pesant plus de 1000, et représentant donc une incompatibilité, n'est pas à prendre en compte.
+
+\textbf{Ainsi, Carmen et Yaoundé, sont, dans cette version, seuls.}
 
 \subsection{Pour aller plus loin}
+
 Cette partie est supplémentaire.
 
 Nous pouvons également chercher un appariement entre les 16 personnes !
+
+\insererfigure{img/version2/matrice_ens1ens2.png}{3.5cm}{Matrice d'adjacence de l'ensemble 1 et 2}{fig_matrice_ens1ens2}
+
+\insererfigure{img/version2/jar_ens1ens2.png}{9cm}{Meilleur appariement pour l'ensemble 1 et 2}{fig_jar_ens1ens2}
 
 \subsection{Robustesse de la modélisation (question difficile)}
 
@@ -422,9 +437,39 @@ La question est la suivante :
 La réponse est :
 
 \begin{itemize}
-    \item{Oui, dans le sens où une relation incompatible a un score qu'il est impossible de dépasser avec la pire affinité non incompatible possible}
-    \item{Concrètement, comme dans le meilleur appariement pour l'ensemble 2, si le meilleur appariement comprend une incompatibilité, au vu du grand écart entre une mauvaise affinité (environ un score de 30) et une affinité quelconque incompatible (1000+)
+    \item Oui, dans le sens où une relation incompatible a un score qu'il est impossible de dépasser avec la pire affinité non incompatible possible
+    \item Concrètement, comme dans le meilleur appariement pour l'ensemble 2, si le meilleur appariement comprend une incompatibilité, au vu du grand écart entre une mauvaise affinité (environ un score de 30) et une affinité quelconque incompatible (1000+).
 \end{itemize}
+
+Dans le cas d'un grand exemple, tel que l'ensemble 1 et 2 réuni (16 personnes, donc 64 affinités calculées).
+
+\tsec{Rappel}
+
+\insererfigure{img/version2/jar_ens1ens2.png}{9cm}{Meilleur appariement pour l'ensemble 1 et 2}{fig_jar_ens1ens2_recall}
+
+Nous voyons qu'il y a beaucoup de relations incompatibles (score à plus de 1000) mais lors de l'appariement elles sont toujours respectées.
+
+\tsec{Justification}
+
+Nous disons que notre modèle garantit que les contraintes soient respectées, c'est à dire qu'il est impossible de dépasser un score de 1000 (le minimum pour une relation incompatible quelconque) avec une relation n'ayant pas d'incompatibilité. 
+
+\tsec{Ce qui revient à dire que n'importe quelle relation non incompatible sera toujours préférée à n'importe quelle relation incompatible, peu importe les affinités dans les deux cas.}
+
+Comment le prouver ? Prenons l'exemple de la pire affinité possible sans incompatibilité selon le pseudo-code.
+
+\begin{itemize}
+    \item On démarre avec un score de 10.
+    \item On a une différence d'âge de 10 ans (ce qui est déjà quasiment impossible en pratique) et un age moyen de 10 pour exemple (5 et 15 ans).
+    \item Soit score += (120 mois de différence * 0.9**10) --> on ajoute 41.84 au score et on le multiplie par 1.5. Soit 77.76
+    \item Les deux préférences de genre ne sont pas respectées. On augmente donc le score de 1.5 deux fois, soit par 2.25
+    \item 77.76 * 2.25 = 174.96
+    \item Ensuite, il n'y a pas de hobbies en commun donc le score est multiplié par 0.85 puissance 0, soit 1. Le score ne change donc pas.
+    \item Enfin, l n'y a pas d'incompatibilité, donc le score ne change pas.
+\end{itemize}
+
+En résumé, on parle d'une situation déjà très improbable en terme de différence d'âge et qui a la pire affinité possible. On obtient 175 de score d'affinité, soit le maximum de toute relation sans incompatibilité,  ce qui reste assez éloigné de 1000, soit le minimum de toute relation avec incompatibilité.
+
+\tsec{Nous pouvons donc affirmer qu'il est sûr que n'importe quelle relation non incompatible sera toujours préférée à n'importe quelle relation incompatible, peu importe les affinités dans les deux cas.}
 
 \section{Version 3}
 
@@ -446,14 +491,12 @@ On peut aussi traiter les allergies animales comme regrettables, mais aussi évi
 Voici l'exemple suivant de comment pourrait-on faire en sorte d'appareiller deux personnes avec une forte affinité mais ayant des incompatibilités :
 
 \begin{itemize}
-
-\item{Toto et Zozo sont de véritables âmes soeur. Ils adorent le football, le paintball, l'accrobranche, la plage, la science-fiction. En plus, ils sont nés le même jour et la même année !}
-\item{Malheureusement, Toto a un chat chez lui car son frère, Dodo, adore les chats.}
-\item{Zozo est allergique aux chats. Si il est dans la même pièce qu'un chat pendant plus de cinq minutes, il est très probable qu'il doive aller aux urgences.}
-\item{Toto et Zozo sont très embêtés. Ils s'apprêtent à avoir l'échange parfait mais à cause d'un chat, Zozo serait mis en danger.}
-\item{Toto décide, avec ses parents Nono et Vovo, de faire garder le chat de Dodo, Wowo, chez son cousin Gogo, qui adore les chats également.}
-\item{Dodo est assez embêté et il demande, en compensation, que Toto fasse la vaisselle pendant un mois. Les deux acceptent.}
-
+    \item Toto et Zozo sont de véritables âmes soeur. Ils adorent le football, le paintball, l'accrobranche, la plage, la science-fiction. En plus, ils sont nés le même jour et la même année !
+    \item alheureusement, Toto a un chat chez lui car son frère, Dodo, adore les chats.
+    \item Zozo est allergique aux chats. Si il est dans la même pièce qu'un chat pendant plus de cinq minutes, il est très probable qu'il doive aller aux urgences.
+    \item Toto et Zozo sont très embêtés. Ils s'apprêtent à avoir l'échange parfait mais à cause d'un chat, Zozo serait mis en danger.
+    \item Toto décide, avec ses parents Nono et Vovo, de faire garder le chat de Dodo, Wowo, chez son cousin Gogo, qui adore les chats également.
+    \item Dodo est assez embêté et il demande, en compensation, que Toto fasse la vaisselle pendant un mois. Les deux acceptent.
 \end{itemize}
 
 Nous retenons de cet exemple qu'il est possible, dans la vraie vie, de s'arranger pour que des incompatibilités ne soient plus un obstacle, si l'affinité au bout du compte vaut le coup.
@@ -473,11 +516,13 @@ Ici, la contrainte est gérée comme une préférence. Ainsi, le but est que le 
 
 \begin{codebox}
 score_affinité_3(hôte, visiteur):
-    score = 10
-    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) ou ((un aliment dans hôte.host_food est dans visiteur.food_constraint)) :
-        score += 15 
-        // le score initial passe à 25 en cas de contrainte
 
+    score = 10
+    si (un animal dans hôte.has_animals est dans visiteur.animal_allergy) score+= 15
+    si (un aliment dans hôte.host_food est dans visiteur.food_constraint) score+= 15
+    si (hote.history == "other" et visiteur.nom est dans hote.past_people) score+= 15
+    si (visiteur.history == "other" et hote.nom est dans visiteur.past_people) score+= 15
+    
     hote.age=dateaujourdhui-hote.naiss
     visiteur.age=dateaujourdhui-visiteur.naiss
 

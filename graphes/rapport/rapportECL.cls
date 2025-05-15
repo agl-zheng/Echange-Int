@@ -53,7 +53,7 @@
 \newcommand{\fairepagedegarde}{
 \begin{titlepage}
 
-\ThisLRCornerWallPaper{0.4}{logos/SteinECL.jpg}
+\ThisLRCornerWallPaper{0.4}{logos/Stein4.jpg}
 	\centering %Centraliser le contenu
 	\includegraphics[width=0.8\textwidth]{logos/logo.png}\par\vspace{1cm} %Insertion du logo
 	{\scshape\LARGE Université de Lille \par} %Nom de l'université
@@ -91,7 +91,7 @@
 }
 
 \newcommand{\insererfigure}[4]{
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[height=#2]{#1}
 \caption{#3}
@@ -125,4 +125,9 @@
 }
 \makeatother
 
-% Codebox ;;; paramétrage
+% saut de page à chaque section
+
+\let\oldsection\section
+\renewcommand\section{%
+  \clearpage% ou \newpage
+  \oldsection}
