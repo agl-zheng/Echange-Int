@@ -86,6 +86,9 @@ Ce \textbf{rapport} présentera les trois versions de la partie \emph{Graphes} d
 
 Les trois versions traiteront chacune d'une modélisation différente, en posant un autre regard sur les critères importants qui composeront les paires hôte-visiteur jugées comme les plus adaptées.
 
+\tsec{Précision}
+
+La notation se fait suivant un plan avec des sections précises et nécessaires. Ce document comporte toutes ces sections, mais inclut également des sections supplémentaires souhaitées à l'écriture pour plus de clarté (Introduction, Conclusion, Pour aller plus loin...).
 \section{Version 1} 
 
 \subsection {Introduction}
@@ -211,12 +214,12 @@ L'appariement obtenu n'est pas totalement celui que nous avions identifié comme
 Ce genre de remarque est difficile à établir sans programme, ou alors elle est affirmée avec peu de certitudes. Le programme nous aide alors à voir plus loin que les simples affinités en réglant des conflits d'appariement.
 
 \subsection{Conclusion}
-Cette version 1 nous a permis d'établir les bases de notre solution d'appariement en prenant en main les outils utiles, qu'ils soient théoriques (pseudo-code) ou pratiques (affectation, génération CSV...).
+Cette première version nous a permis d'établir les bases de notre solution d'appariement en prenant en main les outils utiles, qu'ils soient théoriques (pseudo-code) ou pratiques (affectation, génération CSV...).
 
 \section{Version 2}
 
 \subsection{Introduction}
-Cette version 2 du rapport de la partie \emph{Graphes} de la SAÉ S2.02 traitera de la modélisation d'un graphe biparti entre les hôtes et les visiteurs, ainsi que de l'implémentation d'un algorithme d'appariement.
+Cette deuxième version du rapport de la partie \emph{Graphes} de la SAÉ S2.02 traitera de la modélisation d'un graphe biparti entre les hôtes et les visiteurs, ainsi que de l'implémentation d'un algorithme d'appariement.
 Cette partie traitera de l'implémentation de contraintes rédhibitoires, de la recherche d'appariement total et de l'optimisation de l'appariement.
 
 \subsection{Choix pour la modélisation}
@@ -233,8 +236,8 @@ Nous partons du principe que les visiteurs n'amènent pas de nourriture ni d'ani
 Nous reprenons nos 8 personnes préférées mais cette fois nous les connaissons mieux. 
 En effet, nous les avons interrogées sur leurs préférences alimentaires, leurs allergies, leurs animaux de compagnie.
 
-Le fait de connaître plus d'informations sur les hôtes et les visiteurs nous permet de mieux les apparier et de faire une comparaison avec la version 1 par la suite.
-Les couples définis ne seront pas forcément les mêmes choix que ceux de la version 1, car nous avons plus d'informations sur les personnes.
+Le fait de connaître plus d'informations sur les hôtes et les visiteurs nous permet de mieux les apparier et de faire une comparaison avec la première version par la suite.
+Les paires définies comme les meilleures ne seront pas forcément les mêmes que celles de la première version, car nous avons plus d'informations sur les personnes.
 
 Nous remarquons que malgré son allergie aux chats, Xavier les apprécie beaucoup. Il doit juste en rester éloigné.	
 Brune et Charlie adorent les chiens, mais leurs parents leur ont toujours interdit d'en avoir un...
@@ -321,7 +324,7 @@ Le meilleur appariement que nous avons trouvé est :
 Dans la logique énoncée qu'un score le plus bas possible signifie une forte affinité, nous devons rendre un score très élevé en cas d'incompatibilité afin de le rendre impossible à emprunter dans le cadre d'un parcours de graphe.
 Dans cette version, pour la sécurité des personnes, il est normalement impossible de faire un appariement entre deux personnes incompatibles et même la pire des affinités au monde doit primer sur une incroyable amitié mais incompatible.
 
-Il est à noter que la version 3 regardera cela d'un autre angle en cherchant à compenser des incompatibilités par des affinités fortes. Notre logique sera donc revue d'une autre manière.
+Il est à noter que la troisième version regardera cela d'un autre angle en cherchant à compenser des incompatibilités par des affinités fortes. Notre logique sera donc revue d'une autre manière.
 Il n'existe pas de solution parfaite, mais juste des points de vue et solutions différentes et elles seront explorées.
 
 \begin{codebox}
@@ -376,13 +379,16 @@ Leur score sera donc de 1012.
     \item Nous pouvons ainsi analyser les scores d'affinité par la suite !
 \end{itemize}
 
-\tsec{Remarque 2}
-Le pseudo-code utilisé se base sur la version 1 et il a été optimisé en termes d'écriture et de lisibilité.
-Par conséquent, les commentaires du pseudo-code de la version 1 ont été supprimés mais sont toujours présents dans la version 1.
+\tsec{Deuxième remarque}
+Le pseudo-code utilisé se base sur la première version et il a été optimisé en termes d'écriture et de lisibilité.
+Par conséquent, les commentaires du pseudo-code de la première version ont été supprimés mais sont toujours présents dans la première version.
 
 D'autres indications seront apportées par la suite (notamment sur pourquoi la valeur 1000 a été choisie).
 
 \subsection{Retour sur l'exemple}
+
+\tsec{Données utilisées}
+Les personnes utilisées lors du calcul seront celles de l'ensemble 1 et 2, d'abord séparément, puis ensuite réunifiées (partie supplémentaire à la notation).
 
 \tsec{Ensemble 1}
 Nous obtenons les matrices d'adjacence suivantes :
@@ -418,7 +424,7 @@ Nous pouvons remarquer qu'effectivement, il y a 3 paires possibles au maximum da
 
 \subsection{Pour aller plus loin}
 
-Cette partie est supplémentaire.
+Cette partie est supplémentaire à la notation et sert d'argument pour la suite.
 
 Nous pouvons également chercher un appariement entre les 16 personnes !
 
@@ -447,7 +453,7 @@ Dans le cas d'un grand exemple, tel que l'ensemble 1 et 2 réuni (16 personnes, 
 
 \insererfigure{img/version2/jar_ens1ens2.png}{9cm}{Meilleur appariement pour l'ensemble 1 et 2}{fig_jar_ens1ens2_recall}
 
-Nous voyons qu'il y a beaucoup de relations incompatibles (score à plus de 1000) mais lors de l'appariement elles sont toujours respectées.
+Nous voyons qu'il y a beaucoup de relations incompatibles (score à plus de 1000), or, lors de l'appariement elles sont toujours respectées.
 
 \tsec{Justification}
 
@@ -471,20 +477,23 @@ En résumé, on parle d'une situation déjà très improbable en terme de diffé
 
 \tsec{Nous pouvons donc affirmer qu'il est sûr que n'importe quelle relation non incompatible sera toujours préférée à n'importe quelle relation incompatible, peu importe les affinités dans les deux cas.}
 
+\subsection{Conclusion}
+Cette deuxième version nous a permis d'étendre les capacités de notre solution d'appariement en implémentant la gestion de contraintes rédhibitoires, en utilisant un algorithme donnant des scores élevés résultant en arêtes impossibles à emprunter dans le graphe biparti.
+
 \section{Version 3}
 
 \subsection{Introduction}
 
-Cette version traitera des éléments de la version 2 sous un autre angle, en suivant ce paradigme :
+Cette version traitera des éléments de la deuxième version sous un autre angle, en suivant ce paradigme :
 
 \tsec{Est-ce qu'une incompatibilité peut être surpassée par une énorme affinité ?}
 
 Nous nous demandons si, des personnes avec une forte affinité, partageant beaucoup de critères satisfaits, peuvent "passer au dessus" de certaines incompatibilités.
-La version 2 voyait ces contraintes comme rédhibitoires et comme impossibles à surpasser.
+La deuxième version voyait ces contraintes comme rédhibitoires et comme impossibles à surpasser.
 
-\tsec{Les allergies : impossible à surmonter ?}
+\tsec{Une allergie insurmontable ?}
 
-On peut traiter les critères alimentaires autant comme des allergies (version 2) que par de simples préférences très souhaitables (version 3).
+On peut traiter les critères alimentaires autant comme des allergies (deuxième version) que par de simples préférences très souhaitables (troisième version).
 
 On peut aussi traiter les allergies animales comme regrettables, mais aussi évitables.
 
@@ -510,9 +519,24 @@ Il est donc important pour nous d'explorer plusieurs versions et possibilités d
 
 \subsection{Equilibrage entre affinité | incompatibilité}
 
+Nous reprenons notre ensemble 1 précédemment énoncé car il répond à tous nos besoins pour cette version.
+L'objectif de cet exemple est de démontrer \textbf{combien et quel type d'affinité permet de compenser combien et quel type d'incompatibilité.}
+
+
+\tsec{Exemple d'appariement}
+
+\begin{itemize}
+    \item A B :
+    \item A B :
+    \item A B :
+    \item A B :
+\end{itemize}
+
 \subsection{Score d'affinité}
 
-Ici, la contrainte est gérée comme une préférence. Ainsi, le but est que le score d'affinité ne soit pas extrêmement élevé afin que le chemin puisse être emprunté dans un graphe, en cas de fortes affinités.
+\tsec{Implémentation}
+
+Ici, la contrainte est gérée comme une préférence. Ainsi, le but est que le score d'affinité ne soit pas extrêmement élevé dans ces cas (d'une façon opposée à la version 2) afin que le chemin puisse être emprunté dans un graphe, en cas de fortes affinités.
 
 \begin{codebox}
 score_affinité_3(hôte, visiteur):
@@ -548,5 +572,55 @@ score_affinité_3(hôte, visiteur):
 \end{codebox}
 
 \subsection{Retour sur l'exemple}
+
+\tsec{Données utilisées}
+FAIRE A183
+Afin de permettre une comparaison avec les résultats obtenus lors de la deuxième version, les mêmes ensembles seront utilisés.
+Cela permettra de voir quelles paires peuvent être nouvellement formés selon ce nouveau paradigme !
+
+\tsec{Ensemble 1}
+Nous obtenons les matrices d'adjacence suivantes :
+
+\insererfigure{img/version3/matrice_ens1.png}{5cm}{Matrice d'adjacence de l'ensemble 1}{fig_matrice_ens1}
+
+\tsec{Ensemble 1, le meilleur appariement}
+
+Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
+
+\insererfigure{img/version3/jar_ens1.png}{5cm}{Meilleur appariement pour l'ensemble 1}{fig_jar_ens1}
+
+\tsec{Ensemble 1, Remarque}
+
+Nous remarquons que Alix et Xavier avaient la meilleure affinité si l'on enlève l'incompatibilité (1007.91 - 1000 = 7.91).
+C'est donc l'utilité d'avoir ajouté une valeur fixe.
+
+\tsec{Ensemble 2}
+
+Nous obtenons les matrices d'adjacence suivantes : 
+
+\insererfigure{img/version3/matrice_ens2.png}{5cm}{Matrice d'adjacence de l'ensemble 2}{fig_matrice_ens2}
+
+\tsec{Ensemble 2, le meilleur appariement}
+
+Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
+
+\insererfigure{img/version3/jar_ens2.png}{3.5cm}{Meilleur appariement pour l'ensemble 2}{fig_jar_ens2}
+
+Nous pouvons remarquer qu'effectivement, il y a 3 paires possibles au maximum dans cet ensemble. Carmen a du être appareillé avec Yaoundé. Cette arête pesant plus de 1000, et représentant donc une incompatibilité, n'est pas à prendre en compte.
+
+\textbf{Ainsi, Carmen et Yaoundé, sont, dans cette version, seuls.}
+
+\tsec{Avons-nous obtenu des scores proches ?}
+
+En somme, en analysant les résultats, nous pouvons déterminer à quel point les scores obtenus sont proches ou non.
+
+\tsec{Variance}
+
+\tsec{Ecart-type}
+
+Avec ces éléments, nous pouvons affirmer, que \textbf{nous avons obtenu des scores proches avec cet algorithme flexible et équilibré}.
+
+\subsection{Conclusion}
+Cette troisième version nous a permis de voir sous un autre angle la gestion de contraintes rédhibitoires en les interprétant comme des préférences, en utilisant un algorithme donnant des scores équilibrés aux contraintes et affinités, résultant en arêtes possibles à emprunter dans le graphe biparti si une affinité suffisante a permis de compenser les contraintes.
 
 \end{document}

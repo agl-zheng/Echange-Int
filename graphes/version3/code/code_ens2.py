@@ -92,7 +92,7 @@ for h in hotes:
         row.append("INF" if score == float('inf') else score)
     rows.append(row)
 
-with open('scores_affinite_ens1.csv', 'w', newline='', encoding='utf-8') as f:
+with open('scores_affinite_ens2.csv', 'w', newline='', encoding='utf-8') as f:
     writer = csv.writer(f, delimiter=';')
     writer.writerow(header)
     writer.writerows(rows)
