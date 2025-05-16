@@ -29,7 +29,6 @@
 \RequirePackage[hidelinks]{hyperref}%Paquet pour insérer légendes dans des sous-figures comme Figure 1a, 1b
 \RequirePackage[left=2.5cm,right=2.5cm,top=2cm,bottom=3.5cm]{geometry} %Configuration de la page
 
-
 %-------------------- Informations sur le rapport ----------------------
 
 \newcommand{\UE}[1]{\renewcommand{\UE}{#1}}
@@ -46,44 +45,44 @@
 \lhead{\includegraphics[scale=0.1]{logos/logo_ECL.jpg}} %Affichage de l'image au top de la page
 \rhead{\nouppercase{\leftmark}}
 \rfoot{\thepage}
-\cfoot{Rapport - \textbf{\titre}}
+\cfoot{\textcolor{blue}{\textbf{\titre}}}
 \lfoot{\UE}
 }
-
 \newcommand{\fairepagedegarde}{
 \begin{titlepage}
+ % date complète avec jour
 
-\ThisLRCornerWallPaper{0.4}{logos/Stein6.jpg}
+% \ThisLRCornerWallPaper{0.9}{logos/Stein7.jpg} % Réduire l'opacité de l'image de fond
 	\centering %Centraliser le contenu
 	\includegraphics[width=0.8\textwidth]{logos/logo.png}\par\vspace{1cm} %Insertion du logo
-	{\scshape\LARGE Université de Lille \par} %Nom de l'université
+	{\scshape\LARGE \textcolor{black}{Université de Lille} \par} %Nom de l'université en noir
 	\vspace{1.5cm}%Espace de 1,5cm
-	{\scshape\Large \UE \\ \sujet \\ \vspace{0.3cm}  Rapport\par} %sous-titre
+	{\scshape\Large \textcolor{black}{\UE \\ \sujet \\ \vspace{0.3cm}  Rapport}\par} %sous-titre en noir
 	\vspace{1cm}%Espace de 1cm
     \rule{\linewidth}{0.2 mm} \\[0.4 cm]
-	{\huge\bfseries \titre \par} \
+	{\huge\bfseries \textcolor{blue}{\titre} \par} \
     \rule{\linewidth}{0.2 mm} \\[1.5 cm]
 	\vspace{1cm}%Espace de 3cm
-    
+
 	\begin{minipage}{0.5\textwidth} %Minipage pour faire deux colonnes
 		\begin{flushleft} \large %Envoyer à gauche
 		\emph{\textbf{Élèves :}}\\ %Pour le titre au dessus des noms à gauche
-        \eleves\\ %Remplacer pour chacun
+        \textcolor{black}{\eleves}\\ %Remplacer pour chacun en noir
 		\end{flushleft}
 	\end{minipage}
 	~
 	\begin{minipage}{0.4\textwidth}
 		\begin{flushright} \large
 		\emph{\textbf{Enseignant :}} \\
-		 \enseignant \\
+		 \textcolor{black}{\enseignant} \\ %Enseignant en noir
 		\end{flushright}
 	\end{minipage}\\[4cm]
-    
-	\vfill
-	{\large \today\par} %Affichage de la date
 
-\end{titlepage}
+	\vfill
+	{\large \today\par}
+	\end{titlepage}
 }
+
 
 \newcommand{\tabledematieres}{
 \tableofcontents
@@ -104,6 +103,14 @@
     \shade[ball color=gray!30, draw=gray!70]
       (0,0) circle (0.8ex);
   }%
+}
+
+\newcommand{\merci}{
+  \vspace*{\fill}
+  \begin{center}
+    {\bfseries\LARGE Merci d'avoir consulté cette présentation}
+  \end{center}
+  \vspace*{\fill}
 }
 
 

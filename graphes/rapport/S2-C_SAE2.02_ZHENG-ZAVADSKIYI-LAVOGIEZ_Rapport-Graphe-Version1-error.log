@@ -1,0 +1,11 @@
+return {
+ ["errortype"]=0,
+ ["filename"]="./S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.tex",
+ ["lastcontext"]="\n<line 3.1> \n    \\documentclass\n    {prof}\n\n",
+ ["lastluaerror"]="",
+ ["lasttexerror"]="Undefined control sequence",
+ ["lasttexhelp"]="The control sequence at the end of the top line of your error message was never\n\\def'ed. You can just continue as I'll forget about whatever was undefined.",
+ ["linenumber"]=1,
+ ["offset"]=10,
+ ["skiplinenumber"]=0,
+}

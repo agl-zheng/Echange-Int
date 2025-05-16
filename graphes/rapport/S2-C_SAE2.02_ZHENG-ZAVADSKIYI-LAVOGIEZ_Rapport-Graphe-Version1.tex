@@ -16,7 +16,7 @@
   rightrule=0pt, 
   arc=0mm, 
   attach boxed title to top left={yshift=-9pt, xshift=4pt},
-  title = Pseudo-code utilisé,
+  title = Algorithme,
   coltitle= black, 
   boxed title style={colback=white},
   listing only,
@@ -89,6 +89,7 @@ Les trois versions traiteront chacune d'une modélisation différente, en posant
 \tsec{Précision}
 
 La notation se fait suivant un plan avec des sections précises et nécessaires. Ce document comporte toutes ces sections, mais inclut également des sections supplémentaires souhaitées à l'écriture pour plus de clarté (Introduction, Conclusion, Pour aller plus loin...).
+
 \section{Version 1} 
 
 \subsection {Introduction}
@@ -311,7 +312,7 @@ Nous pouvons alors former 3 paires hôte-visiteur au maximum (voir exemple ci-de
 Le meilleur appariement que nous avons trouvé est :
 
 \begin{itemize}
-    \item L'hôte restant et Yaoundé (ici, Yaoundé)
+    \item L'hôte restant et Yaoundé (ici, Carmen)
     \item Bosphore et Williamelle (pas d'incompatibilité)
     \item Douala et Xanthane (beaucoup de points en commun, et pas d'incompatibilité)
     \item Ardente et Zoroark (points en commun, et pas d'incompatibilité)
@@ -430,7 +431,7 @@ Nous pouvons également chercher un appariement entre les 16 personnes !
 
 \insererfigure{img/version2/matrice_ens1ens2.png}{3.5cm}{Matrice d'adjacence de l'ensemble 1 et 2}{fig_matrice_ens1ens2}
 
-\insererfigure{img/version2/jar_ens1ens2.png}{9cm}{Meilleur appariement pour l'ensemble 1 et 2}{fig_jar_ens1ens2}
+\insererfigure{img/version2/jar_ens1ens2.png}{7cm}{Meilleur appariement pour l'ensemble 1 et 2}{fig_jar_ens1ens2}
 
 \subsection{Robustesse de la modélisation (question difficile)}
 
@@ -451,7 +452,7 @@ Dans le cas d'un grand exemple, tel que l'ensemble 1 et 2 réuni (16 personnes, 
 
 \tsec{Rappel}
 
-\insererfigure{img/version2/jar_ens1ens2.png}{9cm}{Meilleur appariement pour l'ensemble 1 et 2}{fig_jar_ens1ens2_recall}
+\insererfigure{img/version2/jar_ens1ens2.png}{7cm}{Meilleur appariement pour l'ensemble 1 et 2}{fig_jar_ens1ens2_recall}
 
 Nous voyons qu'il y a beaucoup de relations incompatibles (score à plus de 1000), or, lors de l'appariement elles sont toujours respectées.
 
@@ -588,7 +589,6 @@ La valeur de 10, choisie comme incrémentation du score pour chaque contrainte, 
 \subsection{Retour sur l'exemple}
 
 \tsec{Données utilisées}
-FAIRE A183
 Afin de permettre une comparaison avec les résultats obtenus lors de la deuxième version, les mêmes ensembles seront utilisés.
 Cela permettra de voir quelles paires peuvent être nouvellement formés selon ce nouveau paradigme !
 
@@ -623,19 +623,41 @@ Nous avons trouvé le meilleur appariement entre les hôtes et les visiteurs.
 
 Nous pouvons remarquer que le coût total de l'affectation de cet ensemble 2 est plus élevé que celui de l'ensemble 1 (72 > 54.5) car cet ensemble a été créé pour que des contraintes y figurent. La différence entre les deux ensembles reste à notre sens assez équilibrée compte tenu d'une création distincte.
 
-\textbf{Ainsi, Carmen et Yaoundé, sont, dans cette version, seuls.}
+\textbf{Ainsi, Carmen et Yaoundé, sont, dans cette version, appareillés malgré une contrainte car ils ont une affinité que l'on peut qualifier de moyennement bonne.}
+
+\tsec{Ensemble 1 et 2}
+
+Ces ensembles sont réunifiés afin d'obtenir un exemple aux données plus larges.
+
+Nous pouvons également chercher un appariement entre les 16 personnes !
+
+\insererfigure{img/version3/matrice_ens1ens2.png}{3.5cm}{Matrice d'adjacence de l'ensemble 1 et 2}{fig_matrice_ens1ens2ff}
+
+\insererfigure{img/version3/jar_ens1ens2.png}{7cm}{Meilleur appariement pour l'ensemble 1 et 2}{fig_jar_ens1ens2dd}
 
 \tsec{Avons-nous obtenu des scores proches ?}
 
-En somme, en analysant les résultats, nous pouvons déterminer à quel point les scores obtenus sont proches ou non.
+En somme, en analysant les résultats (matrice d'adjacence CSV pour l'ensemble 1 et 2), nous pouvons déterminer à quel point les scores obtenus sont proches ou non.
 
-\tsec{Variance}
+\tsec{Appréciation directe}
 
-\tsec{Ecart-type}
+En jetant un oeil rapidement aux résultats, nous voyons que les résultats sont assez proches, s'étendant de 11 à 102 au plus.
 
-Avec ces éléments, nous pouvons affirmer, que \textbf{nous avons obtenu des scores proches avec cet algorithme flexible et équilibré}.
+\tsec{Variance et écart-type}
+\insererfigure{img/version3/group_by_scans.png}{7cm}{Tableau de variance et d'écart-type}{v3::fig-gbs}
+
+Il n'y a pas d'écart trop impressionnant compte tenu du fait que l'ensemble 2 a été créé pour qu'il y ait plus de contraintes, cela expliquant l'écart. Néanmoins il reste normal au vu de l'objectif de l'algorithme d'implémenter les contraintes comme des préférences. Certaines paires n'ont donc pas pu compenser avec l'affinité qu'elles avaient, les points communs étant trop peu nombreux.
+
+\tsec{Moyenne et médiane}
+\insererfigure{img/version3/global_stats.png}{2cm}{Moyenne et médiane}{v3::fig-moymed}
+
+La moyenne et la médiane sont assez proches, donc on ne peut pas dire que certaines affinités "tirent" vers le bas ou le haut les autres, car les scores sont assez équilibrés.
+
+Avec ces éléments, nous pouvons affirmer que \textbf{nous avons obtenu des scores proches avec cet algorithme flexible et équilibré}.
 
 \subsection{Conclusion}
-Cette troisième version nous a permis de voir sous un autre angle la gestion de contraintes rédhibitoires en les interprétant comme des préférences, en utilisant un algorithme donnant des scores équilibrés aux contraintes et affinités, résultant en arêtes possibles à emprunter dans le graphe biparti si une affinité suffisante a permis de compenser les contraintes.
+Cette troisième version nous a permis de voir sous un autre angle la gestion de contraintes rédhibitoires en les interprétant comme des préférences, en utilisant un algorithme donnant des scores équilibrés aux contraintes et affinités, résultant en arêtes possibles à emprunter dans le graphe biparti si une affinité suffisante a permis de compenser les contraintes, à l'image des paires énoncées en exemple.
+
+\merci
 
 \end{document}
