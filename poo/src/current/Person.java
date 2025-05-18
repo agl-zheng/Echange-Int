@@ -26,12 +26,17 @@ public class Person {
         this.firstName = firstName;
         this.lastName = lastName;
         this.criteriaValues = new HashMap<>();
-        this.hobby =new ArrayList<String>();
+        this.hobby = new ArrayList<String>();
     }
 
     // Associer une valeur à un critère
     public void addCriteriaValue(Criteria criteria, String value) {
         this.criteriaValues.put(criteria, value);
+    }
+    
+    //Ajout un nouveau Hobby
+    public void addHobby(String criteria) {
+        this.hobby.add(criteria);
     }
 
     // Récupérer la valeur d'un critère
@@ -39,7 +44,7 @@ public class Person {
         return this.criteriaValues.get(criteria);
     }
     
-    // RRenvoie la liste des hobbies
+    // Renvoie la liste des hobbies
     public ArrayList<String> getHobby(){
         return this.hobby;
     }
@@ -54,13 +59,22 @@ public class Person {
         return res + "]"; 
     }
 
+    public String hobbyToString(){
+        String res = "[";
+        for(String i:this.hobby){
+            res += i + " ; ";
+        }
+        return res + "]"; 
+    }
+
     // Modélisation de la personne
     @Override
     public String toString(){
         return "Person { " +
                 " firstName='" + this.firstName + '\'' +
                 ", lastName='" + this.lastName + '\'' +
-                ", criteriaValues = " + this.criteriaToString() +
+                ", \ncriteriaValues : " + this.criteriaToString() +
+                ", •\nhobbies :" + this.hobbyToString() +
                 '}';
     }
 

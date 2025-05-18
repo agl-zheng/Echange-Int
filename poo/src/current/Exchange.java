@@ -36,6 +36,7 @@ public class Exchange {
     }
 
     // Vérifie la compatibilité entre le host et le guest
+    // TODO: Mettre les cas ou les critères ne sont pas définies ou les obliger à les mettre donc changer les tests
     public boolean isCompatible() {
         // Gestion des animaux
         String hostHasAnimal = this.host.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
@@ -48,19 +49,14 @@ public class Exchange {
         // Gestion du genre
         String hostPrefGender = this.host.getCriteriaValue(Criteria.PREFERENCE_GENDER);
         String guestGender = this.guest.getCriteriaValue(Criteria.GENDER);
-        if(hostPrefGender == null && guestGender == null) {
-            return true; // Si l'un des deux n'a pas de préférence, on considère que c'est compatible
-        }
         if (!hostPrefGender.equals(guestGender)) {
             return false;
         }
 
         String hostHobby = this.host.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
         String guestHobby = this.guest.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
-        if((hostHobby.equals("true") || guestHobby.equals("true")) && countCommonHobby() >= 1){
-            return true;
-        }else{
-            return  false;
+        if(!this.host.getHobby().isEmpty() && !this.guest.getHobby().isEmpty() && (hostHobby.equals("true") || guestHobby.equals("true")) && countCommonHobby() < 1){
+            return false;
         }
         return true;
     }
@@ -73,10 +69,13 @@ public class Exchange {
     public int countCommonHobby(){
         ArrayList<String> hostHobby = this.host.getHobby();
         ArrayList<String> guestHobby = this.guest.getHobby();
-        int hostHobbyLenght = hostHobby.size();
-        hostHobby.removeAll(guestHobby);
-        int nbHobbyInCommon = hostHobby.size();
-        return hostHobbyLenght-nbHobbyInCommon;
+        int commonHobbies = 0;
+        for (String hobby : hostHobby) {
+            if (guestHobby.contains(hobby)) {
+                commonHobbies++;
+            }
+        }
+        return commonHobbies;
     }
 
     // Obsolète

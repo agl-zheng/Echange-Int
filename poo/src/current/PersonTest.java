@@ -10,11 +10,13 @@ public class PersonTest {
 
     private Person alice;
     private Person bob;
+    private Person charlie;
 
     @BeforeEach
     public void initTest() {
         alice = new Person("Alice", "Smith");
         bob = new Person("Bob", "Johnson");
+        charlie = new Person("Charlie", "Chep");
     }
 
     @Test
@@ -24,6 +26,14 @@ public class PersonTest {
 
         assertEquals("true", alice.getCriteriaValue(Criteria.HOST_HAS_ANIMAL));
         assertEquals("Male", alice.getCriteriaValue(Criteria.PREFERENCE_GENDER));
+    }
+
+    public void testAddAndHobby() {
+        charlie.addHobby("Basketball");
+        charlie.addHobby("Read");
+
+        assertEquals("Basketball", alice.getHobby().get(0));
+        assertEquals("Read", alice.getHobby().get(1));
     }
 
     @Test
@@ -51,11 +61,22 @@ public class PersonTest {
     }
 
     @Test
+    public void testHobbyToString() {
+        charlie.addHobby("Basketball");
+        charlie.addHobby("Read");
+
+        String expected = "[Basketball ; Read ; ]";
+        assertEquals(expected, charlie.hobbyToString());
+    }
+
+    @Test
     public void testToString() {
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
         alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Female");
+        alice.addHobby("Basketball");
+        alice.addHobby("Read");
 
-        String expected = "Person {  firstName='Alice', lastName='Smith', criteriaValues =  [HOST_HAS_ANIMAL : true ; PREFERENCE_GENDER : Female ; ]}";
+        String expected = "Person {  firstName='Alice', lastName='Smith', \ncriteriaValues :  [PREFERENCE_GENDER : Female ; HOST_HAS_ANIMAL : true ; ], •\nhobbies :[Basketball ; Read ; ]}";
         assertEquals(expected, alice.toString());
     }
 
