@@ -1,12 +1,16 @@
 package current;
 
+import java.time.LocalDate;
+import java.time.Period;
+
 public enum Criteria {
     GUEST_ANIMAL_ALLERGY('B'),
     HOST_HAS_ANIMAL('B'),
     PREFERENCE_GENDER('T'),
     GENDER('T'),
     DATE_OF_BIRTH('D'),
-    COUNTRY_OF_ORIGIN('T');
+    COUNTRY_OF_ORIGIN('T'),
+    ONHOBBYINCOMMON('B');
 
     private final char type; // Type du critère : 'B', 'T', 'N', ou 'D'
 
@@ -57,7 +61,7 @@ public enum Criteria {
             case GENDER:
                 return value.equals("male") || value.equals("female") || value.equals("other");
             case DATE_OF_BIRTH:
-                return LocalDate.now().minusYears(18)
+                return LocalDate.now().until(LocalDate.parse(value)).getYears() >= 18;
         }
         return true ;
     }

@@ -1,10 +1,14 @@
 package current;
 
+import static org.junit.jupiter.api.Assertions.fail;
+
+import java.util.ArrayList;
+
 public class Exchange {
     private Person host;
     private Person guest;
     private String libelle;
-    private ArrayList<String> rules = new ArrayList<String>();
+    
 
     // Constructeurs surchargés
     public Exchange(Person host, Person guest) {
@@ -19,7 +23,6 @@ public class Exchange {
 
     public Exchange(Person host, Person guest, String libelle, ArrayList<String> rules) {
         this(host,guest,libelle);
-        this.rules = rules;
     }
 
     // Getters
@@ -51,7 +54,14 @@ public class Exchange {
         if (!hostPrefGender.equals(guestGender)) {
             return false;
         }
-        
+
+        String hostHobby = this.host.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
+        String guestHobby = this.guest.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
+        if((hostHobby.equals("true") || guestHobby.equals("true")) && countCommonHobby() >= 1){
+            return true;
+        }else{
+            return  false;
+        }
         return true;
     }
 
@@ -59,11 +69,21 @@ public class Exchange {
     // Par exemple, un étudiant français doit avoir au moins un critère satisfait avec 
     // son pair car sinon le risque de cassure ets trop important.
 
-    //
-    public String isThereSpecificCountryRules() {
-        this.rules.add(this.host.meetingSpecificCountryRules());
-        this.rules.add(this.guest.meetingSpecificCountryRules());
+    //Donne le nombre de centre d'interrêt en commun
+    public int countCommonHobby(){
+        ArrayList<String> hostHobby = this.host.getHobby();
+        ArrayList<String> guestHobby = this.guest.getHobby();
+        int hostHobbyLenght = hostHobby.size();
+        hostHobby.removeAll(guestHobby);
+        int nbHobbyInCommon = hostHobby.size();
+        return hostHobbyLenght-nbHobbyInCommon;
     }
+
+    // Obsolète
+    // public String isThereSpecificCountryRules() {
+    //     this.rules.add(this.host.meetingSpecificCountryRules());
+    //     this.rules.add(this.guest.meetingSpecificCountryRules());
+    // }
 
     @Override
     public String toString() {

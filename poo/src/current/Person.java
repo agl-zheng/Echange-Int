@@ -3,6 +3,7 @@ package current;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.ArrayList;
 
 // Qu'est-ce qu'une personne ?
 // Une personne est un hôte ou un invité dans un échange, qui peut être l'un ou l'autre.
@@ -17,11 +18,15 @@ public class Person {
     // Dictionnaire de critères associés à leur valeur stockée en chaîne de caractère
     private Map<Criteria, String> criteriaValues;
 
+    // Liste contennant les passions 
+    private ArrayList<String> hobby;
+    
     // Constructeur de Person avec nom et prénom
     public Person(String firstName, String lastName) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.criteriaValues = new HashMap<>();
+        this.hobby =new ArrayList<String>();
     }
 
     // Associer une valeur à un critère
@@ -34,6 +39,11 @@ public class Person {
         return this.criteriaValues.get(criteria);
     }
     
+    // RRenvoie la liste des hobbies
+    public ArrayList<String> getHobby(){
+        return this.hobby;
+    }
+
     // Renvoie sous la forme d'une chaine de caractères les critères et les valeurs de la Person
     public String criteriaToString(){
         String res = " [";

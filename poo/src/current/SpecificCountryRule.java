@@ -1,5 +1,5 @@
 package current;
-
+//Classe Obsolèt,contenu passé dans Criteria
 public enum SpecificCountryRule {
     FRANCE("oneHobbyAtLeast"),
     ZORIZRIZRIZOR("infiniteHobbiesAtLeast");
