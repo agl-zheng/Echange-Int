@@ -1,4 +1,4 @@
-\documentclass{rapportECL}
+\documentclass{mytex}
 \usepackage{xcolor}
 \usepackage{fontawesome5}
 \usepackage{babel}
@@ -190,8 +190,23 @@ public class ExchangeTest {
     }
 \end{codebox}
 
-
 \section{Rendu 2}
+
+Cette semaine, nous traiterons de : 
+
+\begin{itemize}
+	\item Gestion de la validité des critères par un mécanisme d’exception
+	\item Développement des règles spécifiques de compatibilité pour certains pays
+\end{itemize}
+
+La règle spécifique de compatibilité étant, pour le moment, celle énonçant qu'un échange comprenant une personen française devait avoir au moins un hobby en commun sans quoi le risque de cassure serait trop important.
+
+La validité des critères portera sur :
+
+\begin{itemize}
+	\item La bonne entrée d'un type (car jusqu'ici ils sont tous en String) ; exemple : HOST\_HAS\_ANIMAL doit être à true ou false.
+	\item La cohérence des valeurs entrées. Par exemple une Person ne peut pas être allergique aux animaux et en avoir un.
+\end{itemize}
 
 \section{Rendu 3}
 
