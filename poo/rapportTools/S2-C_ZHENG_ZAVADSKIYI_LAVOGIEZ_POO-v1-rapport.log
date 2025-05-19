@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.31)  18 MAY 2025 12:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.5.18)  19 MAY 2025 22:39
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1378,7 +1378,7 @@ Package hyperref Info: Link coloring OFF on input line 59.
 
 Package nomencl Info: Writing nomenclature file S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_
 POO-v1-rapport.nlo on input line 77.
-<logos/logo.png, id=74, 1204.5pt x 232.87pt>
+<logos/logo.png, id=94, 1204.5pt x 232.87pt>
 File: logos/logo.png Graphic file (type png)
 <use logos/logo.png>
 Package pdftex.def Info: logos/logo.png  used on input line 78.
@@ -1404,11 +1404,20 @@ Non-PDF special ignored!
 Non-PDF special ignored!
 <special> ps:tx@Dict begin  gsave STV CP T /ps@rot 0 def grestore  end
 {C:/Users/lab/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./logos/logo.p
-ng>] (S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.toc)
+ng>] (S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.toc
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 10
+.
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\t1zi4.fd
+File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
+)
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 12.0pt on input line 10.
+)
 \tf@toc=\write7
 \openout7 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.toc'.
 
-<logos/logo_ECL.jpg, id=96, 1204.5pt x 232.87pt>
+<logos/logo_ECL.jpg, id=121, 1204.5pt x 232.87pt>
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 79.
@@ -1421,14 +1430,14 @@ been already used, duplicate ignored
 l.79 \tabledematieres
                       %CrÃ©er la table de matiÃ¨res [1
 
- <./logos/logo_ECL.jpg>]
+{C:/Users/lab/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-t1-0
+.enc} <./logos/logo_ECL.jpg>]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 86.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-
-[2]
-<img/uml_v1.png, id=110, 486.01575pt x 386.04225pt>
+ [2]
+<img/uml_v1.png, id=136, 486.01575pt x 386.04225pt>
 File: img/uml_v1.png Graphic file (type png)
 <use img/uml_v1.png>
 Package pdftex.def Info: img/uml_v1.png  used on input line 100.
@@ -1467,67 +1476,111 @@ File: logos/logo_ECL.jpg Graphic file (type jpg)
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 193.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [6]
+LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
+(Font)              scaled to size 14.4pt on input line 226.
+
+Overfull \hbox (67.29834pt too wide) in paragraph at lines 228--229
+[]\T1/cmr/m/n/12 Pour ce faire, nous avons pro-cédé à l'im-plé-men-ta-tion d'un
+e mé-thode \T1/zi4/m/n/12 meetingSpecificCountryRules
+ []
+
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing'.
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing)
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 211.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 246.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [7
 
 ]
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing)
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 213.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 268.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [8
+ [8]
+LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
+(Font)              scaled to size 12.0pt on input line 270.
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing)
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing)
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 315.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [9]
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 317.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [10]
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 319.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [11
 
 ]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 215.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 321.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-
-[9
+ [12
 
 ]
-runsystem(latexminted cleantemp  --timestamp 20250518122246 79CA5A52EE685D089AF
+runsystem(latexminted cleantemp  --timestamp 20250519223944 79CA5A52EE685D089AF
 8FAA36AEBB2A2)...disabled (restricted).
 
- (S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.aux)
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
 Package rerunfilecheck Info: File `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rappor
 t.out' has not changed.
-(rerunfilecheck)             Checksum: 206A91A8F4FCA354AE2ABFC5B15E9627;733.
+(rerunfilecheck)             Checksum: F1EAB4F33A8A7721D96990D0E3F7D3B1;1493.
  ) 
 Here is how much of TeX's memory you used:
- 47111 strings out of 474485
- 1015019 string characters out of 5744678
- 2048542 words of memory out of 5000000
- 68657 multiletter control sequences out of 15000+600000
- 573530 words of font info for 65 fonts, out of 8000000 for 9000
+ 47272 strings out of 474485
+ 1018058 string characters out of 5744678
+ 2114542 words of memory out of 5000000
+ 68731 multiletter control sequences out of 15000+600000
+ 574841 words of font info for 69 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 125i,16n,121p,614b,1746s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm12
-00.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ec
-rm0600.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
-0\eccc1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/d
-pi600\ecbx1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
-ec/dpi600\ecrm1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
-pen/ec/dpi600\ecbx1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/j
-knappen/ec/dpi600\ecbx1728.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfo
-ur/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/
-ljfour/jknappen/ec/dpi600\eccc1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts
-/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\f
-onts/pk/ljfour/jknappen/ec/dpi600\ecbi1440.pk> <C:\Users\lab\AppData\Local\MiKT
-eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\lab\AppData\Local\
-MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1728.pk> <C:\Users\lab\AppData\Lo
-cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc2074.pk>
-Output written on S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.pdf (10 pages, 
-215907 bytes).
+ 125i,17n,121p,614b,1746s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcti12
+00.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tc
+rm1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
+0\ecrm0600.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/d
+pi600\eccc1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
+ec/dpi600\ecbx1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
+pen/ec/dpi600\ecrm1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/j
+knappen/ec/dpi600\ecbx1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfo
+ur/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/
+ljfour/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts
+/pk/ljfour/jknappen/ec/dpi600\eccc1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\f
+onts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\lab\AppData\Local\MiKT
+eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi1440.pk> <C:\Users\lab\AppData\Local\
+MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\lab\AppData\Lo
+cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1728.pk> <C:\Users\lab\AppDat
+a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc2074.pk><C:/Users/lab/App
+Data/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsolata-zi4b.pfb>
+<C:/Users/lab/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inco
+nsolata-zi4r.pfb>
+Output written on S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.pdf (13 pages, 
+288696 bytes).
 PDF statistics:
- 581 PDF objects out of 1000 (max. 8388607)
- 78 named destinations out of 1000 (max. 500000)
- 242 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 751 PDF objects out of 1000 (max. 8388607)
+ 150 named destinations out of 1000 (max. 500000)
+ 282 words of extra memory for PDF output out of 10000 (max. 10000000)
 

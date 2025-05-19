@@ -264,6 +264,9 @@
     literate={\\}{\textbackslash}1
              {_}{\_}1
              {^}{\^}1
+             {/}{\/}1
+             {{}{\{}1
+             {}}{\{}1
              {|}{\textbar}1
              {~}{\textasciitilde}1
   },

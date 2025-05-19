@@ -102,7 +102,7 @@ Cela se matérialise avec un UML.
 \subsection{Remarques}
 
 Nous avons décidé d'une représentation minimaliste mais avec tous les éléments nécessaires.
-Le code est facilement 
+Le code est facilement compréhensible avec des noms explicites.
 
 \tsec{Des critères...}
 
@@ -192,6 +192,8 @@ public class ExchangeTest {
 
 \section{Rendu 2}
 
+\subsection{Attentes}
+
 Cette semaine, nous traiterons de : 
 
 \begin{itemize}
@@ -208,6 +210,110 @@ La validité des critères portera sur :
 	\item La cohérence des valeurs entrées. Par exemple une Person ne peut pas être allergique aux animaux et en avoir un.
 \end{itemize}
 
+\subsection{Réflexion}
+
+Nous avons réfléchi à comment implémenter les critères spécifiques aux pays.
+
+Nous avons pensé à :
+
+\begin{itemize}
+	\item Une énumération \texttt{SpecificCountryRule}
+	\item Une ArrayList de "rules" au sein de \texttt{Person}
+\end{itemize}
+
+Au final, nous avons opté pour une définition dans \texttt{Person}.
+
+\subsection{Modifications de \texttt{Person}}
+
+Pour ce faire, nous avons procédé à l'implémentation d'une méthode \texttt{meetingSpecificCountryRules} dans la classe \texttt{Person}.
+
+Elle est appelée dans le constructeur désormais surchargé et à l'ajout d'un nouveau critère. En somme, elle est appelée à chaque possible changement de critère pour adapter la bonne logique.
+
+\begin{codebox}
+    // Cette méthode change les critères en fonction du pays
+	// Elle doit être appelée à chaque fois qu'on change un critère (constructeur, ajout)
+public void meetingSpecificCountryRules() {
+	try {
+		String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN).toUpperCase();
+		if (country.equals("FRANCE")) {
+			this.addCriteriaValue(Criteria.NEED_ONE_HOBBY, "true");
+		}
+	} catch (NullPointerException e) {
+		// Si le pays n'est pas défini, on ne fait rien, ce n'est pas vraiment une erreur
+	}
+}
+\end{codebox}
+
+Dans la même idée et dans la même classe, une méthode \texttt{isThereIncoherence} a été ajoutée.
+
+\begin{codebox}
+public boolean isThereIncoherence() {
+	// On vérifie si la personne a un animal et est allergique
+	String hostHasAnimal = this.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
+	String guestAllergy = this.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
+	
+	if ("true".equals(guestAllergy) && "true".equals(hostHasAnimal)) {
+		return true;
+	}
+	return false;
+}
+\end{codebox}
+
+De plus, une \texttt{ArrayList} de \texttt{hobbies} a été ajoutée, en accord avec les critères relatifs à un nombre de hobbies en commun minimal.
+
+\subsection{Modifications de \texttt{Criteria}}
+
+Un critère a été ajouté : \texttt{NEED\_ONE\_HOBBY}, caractérisant le besoin dans un \texttt{Exchange} d'avoir au moins un hobby en commun en cas de règles spécifiques. Ce critère est un booléen ('B');
+
+La vérification des critères se décompose en deux parties 
+
+\tsec{La méthode \texttt{static isCriteriaTypeValid}}
+
+\begin{codebox}
+public static boolean isCriteriaTypeValid(Criteria criteria, String value) {
+	char type = criteria.getType();
+	switch(type) {
+		case 'B':
+		value = value.toLowerCase(); // on met tout en minuscule
+		// On vérifie si la valeur est "true" ou "false"
+		return value.equals("true") || value.equals("false");
+		case 'T':
+		return (value.length()>0); // TODO: Add validation for text criteria
+		case 'N':
+		try {
+			Integer.parseInt(value);
+			return true;
+		} catch (NumberFormatException e) {
+			System.out.println("Invalid number format: " + value);
+			System.out.println("Exception: " + e.getMessage());
+			return false;
+		}
+		case 'D':
+	}
+	return false;
+}
+\end{codebox}
+
+\tsec{La méthode \texttt{static isCriteriaValueValid}}
+
+\begin{codebox}
+public static boolean isCriteriaValueValid(Criteria criteria, String value) {
+	value = value.toLowerCase(); // on met tout en minuscule
+	// Mode en if car pas toutes les valeurs sont concernées
+	if(criteria==Criteria.PREFERENCE_GENDER || criteria==Criteria.GENDER) return value.equals("male") || value.equals("female") || value.equals("other");
+	if(criteria==Criteria.DATE_OF_BIRTH) {
+		try {   //Cette partie gestion d'excception est plutôt à mettre lors de l'entrée des données.
+			return LocalDate.now().minusYears(18).isAfter((LocalDate.parse(value)));
+		} catch (DateTimeParseException e) {
+			System.out.println("Format invalide, utilisez le format suivant : yyyy-MM-dd."); 
+			return false;
+		}
+	}   
+	return true ;
+}
+\end{codebox}
+
+\subsection{Modifications de \texttt{Exchange}}
 \section{Rendu 3}
 
 \section{Rendu 4}
