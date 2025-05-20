@@ -2,7 +2,7 @@ SendMode Input
 SetKeyDelay, 0, 0
 
 F1::
-    SendRaw, \begin{codeboxlang}[title=]{sql}
+    SendRaw, \begin{codeboxlang}[title=]{java}
     Send, {Enter 2}
     Send, {Backspace}
     SendRaw, \end{codeboxlang}
@@ -16,7 +16,7 @@ F2::
     return
 
 F3:: 
-    SendRaw, \comp{}
+    SendRaw, \texttt{}
     Send, {Left 1}
     return
 

@@ -2,6 +2,7 @@ package current;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.Map;
 
 public enum Criteria {
     GUEST_ANIMAL_ALLERGY('B'),
@@ -55,20 +56,43 @@ public enum Criteria {
 
     public static boolean isCriteriaValueValid(Criteria criteria, String value) {
         value = value.toLowerCase(); // on met tout en minuscule
-        switch(criteria) {
-            case PREFERENCE_GENDER:
-                return value.equals("male") || value.equals("female") || value.equals("other");
-            case GENDER:
-                return value.equals("male") || value.equals("female") || value.equals("other");
-            case DATE_OF_BIRTH:
-            boolean isEighteenOrOlder;
-                try {   //Cette partie gestion d'excception est plutôt à mettre lors de l'entrée des données.
-                    return LocalDate.now().until(LocalDate.parse(value)).getYears() >= 18;
-                } catch (DateTimeParseException e) {
-                    System.out.println("Format Invaaalide,utilisez le format suivant yyyy-MM-dd."); 
+        // Mode en if car pas toutes les valeurs sont concernées
+        if(criteria==Criteria.PREFERENCE_GENDER || criteria==Criteria.GENDER) return value.equals("male") || value.equals("female") || value.equals("other");
+        if(criteria==Criteria.DATE_OF_BIRTH) {
+            try {   //Cette partie gestion d'excception est plutôt à mettre lors de l'entrée des données.
+                return LocalDate.now().minusYears(18).isAfter((LocalDate.parse(value)));
+            } catch (DateTimeParseException e) {
+                System.out.println("Format invalide, utilisez le format suivant : yyyy-MM-dd."); 
+                return false;
+            }
+        }   
+        return true ;
+    }
+
+    // Vérifie l'ensemble des critères et leur validité. Si un n'est pas valide, on renvoie false.
+    public static boolean areCriteriasValid(Map<Criteria, String> criterias) {
+        for (Map.Entry<Criteria, String> entry : criterias.entrySet()) {
+            Criteria criteria = entry.getKey();
+            String value = entry.getValue();
+            try {
+                if (!isCriteriaTypeValid(criteria, value)) {
+                    System.out.println("Invalid type for criteria " + criteria + ": " + value);
                     return false;
                 }
+            } catch (Exception e) {
+                System.out.println("Exception during type validation for " + criteria + ": " + e.getMessage());
+                return false;
+            }
+            try {
+                if (!isCriteriaValueValid(criteria, value)) {
+                    System.out.println("Invalid value for criteria " + criteria + ": " + value);
+                    return false;
+                }
+            } catch (Exception e) {
+                System.out.println("Exception during value validation for " + criteria + ": " + e.getMessage());
+                return false;
+            }
         }
-        return true ;
+        return true;
     }
 }

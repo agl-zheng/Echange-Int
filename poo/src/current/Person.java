@@ -19,24 +19,41 @@ public class Person {
     private Map<Criteria, String> criteriaValues;
 
     // Liste contennant les passions 
-    private ArrayList<String> hobby;
+    private ArrayList<String> hobbies;
     
     // Constructeur de Person avec nom et prénom
     public Person(String firstName, String lastName) {
+        this(firstName, lastName, new HashMap<Criteria, String>(), new ArrayList<String>());
+    }
+
+    public Person(String firstName, String lastName, HashMap<Criteria, String> criteriaValues) {
+        this(firstName, lastName, criteriaValues, new ArrayList<String>());
+    }
+
+    public Person(String firstName, String lastName, ArrayList<String> hobbies) {
+        this(firstName, lastName, new HashMap<Criteria, String>(), hobbies);
+    }
+
+    public Person(String firstName, String lastName, HashMap<Criteria, String> criteriaValues, ArrayList<String> hobbies) {
         this.firstName = firstName;
         this.lastName = lastName;
-        this.criteriaValues = new HashMap<>();
-        this.hobby = new ArrayList<String>();
+        if (Criteria.areCriteriasValid(criteriaValues)) this.criteriaValues = criteriaValues;
+        else this.criteriaValues = new HashMap<Criteria, String>();
+        this.hobbies = hobbies;
+        this.meetingSpecificCountryRules();
     }
 
     // Associer une valeur à un critère
     public void addCriteriaValue(Criteria criteria, String value) {
-        this.criteriaValues.put(criteria, value);
+        if (Criteria.isCriteriaTypeValid(criteria, value) && Criteria.isCriteriaValueValid(criteria, value)) {
+            this.criteriaValues.put(criteria, value);
+            this.meetingSpecificCountryRules();
+        }
     }
     
-    //Ajout un nouveau Hobby
+    //Ajout un nouveau hobbies
     public void addHobby(String criteria) {
-        this.hobby.add(criteria);
+        this.hobbies.add(criteria);
     }
 
     // Récupérer la valeur d'un critère
@@ -45,13 +62,13 @@ public class Person {
     }
     
     // Renvoie la liste des hobbies
-    public ArrayList<String> getHobby(){
-        return this.hobby;
+    public ArrayList<String> getHobbies(){
+        return this.hobbies;
     }
 
     // Renvoie sous la forme d'une chaine de caractères les critères et les valeurs de la Person
     public String criteriaToString(){
-        String res = " [";
+        String res = "[";
         Set<Criteria> criteriaKeys= this.criteriaValues.keySet();
         for(Criteria i:criteriaKeys){
             res += i +" : " + this.criteriaValues.get(i) + " ; ";
@@ -59,9 +76,9 @@ public class Person {
         return res + "]"; 
     }
 
-    public String hobbyToString(){
+    public String hobbiesToString(){
         String res = "[";
-        for(String i:this.hobby){
+        for(String i:this.hobbies){
             res += i + " ; ";
         }
         return res + "]"; 
@@ -74,7 +91,7 @@ public class Person {
                 " firstName='" + this.firstName + '\'' +
                 ", lastName='" + this.lastName + '\'' +
                 ", \ncriteriaValues : " + this.criteriaToString() +
-                ", •\nhobbies :" + this.hobbyToString() +
+                ", •\nhobbies :" + this.hobbiesToString() +
                 '}';
     }
 
@@ -91,14 +108,16 @@ public class Person {
         return false;
     }
 
-    public String meetingSpecificCountryRules() {
-        String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN).toUpperCase();
-
+    // Cette méthode change les critères en fonction du pays
+    // Elle doit être appelée à chaque fois qu'on change un critère (constructeur, ajout)
+    public void meetingSpecificCountryRules() {
         try {
-            SpecificCountryRule rule = SpecificCountryRule.valueOf(country);
-            return rule.getRule();
-        } catch (IllegalArgumentException e) {
-            return "noRule"; // Aucun critère spécifique pour ce pays
+            String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN).toUpperCase();
+            if (country.equals("FRANCE")) {
+                this.addCriteriaValue(Criteria.NEED_ONE_HOBBY, "true");
+            }
+        } catch (NullPointerException e) {
+            // Si le pays n'est pas défini, on ne fait rien, ce n'est pas vraiment une erreur
         }
     }
 }

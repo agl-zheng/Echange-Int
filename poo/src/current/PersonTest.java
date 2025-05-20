@@ -32,8 +32,8 @@ public class PersonTest {
         charlie.addHobby("Basketball");
         charlie.addHobby("Read");
 
-        assertEquals("Basketball", alice.getHobby().get(0));
-        assertEquals("Read", alice.getHobby().get(1));
+        assertEquals("Basketball", alice.getHobbies().get(0));
+        assertEquals("Read", alice.getHobbies().get(1));
     }
 
     @Test
@@ -56,7 +56,7 @@ public class PersonTest {
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
         alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Female");
 
-        String expected = " [HOST_HAS_ANIMAL : true ; PREFERENCE_GENDER : Female ; ]";
+        String expected = "[HOST_HAS_ANIMAL : true ; PREFERENCE_GENDER : Female ; ]";
         assertEquals(expected, alice.criteriaToString());
     }
 
@@ -66,7 +66,7 @@ public class PersonTest {
         charlie.addHobby("Read");
 
         String expected = "[Basketball ; Read ; ]";
-        assertEquals(expected, charlie.hobbyToString());
+        assertEquals(expected, charlie.hobbiesToString());
     }
 
     @Test
@@ -76,13 +76,17 @@ public class PersonTest {
         alice.addHobby("Basketball");
         alice.addHobby("Read");
 
-        String expected = "Person {  firstName='Alice', lastName='Smith', \ncriteriaValues :  [PREFERENCE_GENDER : Female ; HOST_HAS_ANIMAL : true ; ], •\nhobbies :[Basketball ; Read ; ]}";
+        String expected = "Person {  firstName='Alice', lastName='Smith', \n" + //
+                        "criteriaValues : [HOST_HAS_ANIMAL : true ; PREFERENCE_GENDER : Female ; ], •\n" + //
+                        "hobbies :[Basketball ; Read ; ]}";
         assertEquals(expected, alice.toString());
     }
 
     @Test
     public void testEmptyCriteria() {
-        assertEquals("Person {  firstName='Alice', lastName='Smith', criteriaValues =  []}", alice.toString());
+        assertEquals("Person {  firstName='Alice', lastName='Smith', \n" + //
+                        "criteriaValues : [], •\n" + //
+                        "hobbies :[]}", alice.toString());
     }
 
     @Test

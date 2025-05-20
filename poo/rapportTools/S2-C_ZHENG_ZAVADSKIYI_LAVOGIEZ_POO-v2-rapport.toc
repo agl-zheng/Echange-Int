@@ -7,8 +7,10 @@
 \contentsline {section}{\numberline {2}Rendu 2}{7}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Attentes}{7}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Réflexion}{7}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Modifications de \texttt {Person}}{7}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}Modifications de \texttt {Criteria}}{8}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Modifications de \texttt {Exchange}}{10}{subsection.2.5}%
-\contentsline {section}{\numberline {3}Rendu 3}{11}{section.3}%
-\contentsline {section}{\numberline {4}Rendu 4}{12}{section.4}%
+\contentsline {subsection}{\numberline {2.3}UML}{7}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Modifications de \texttt {Person}}{8}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Modifications de \texttt {Criteria}}{10}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Modifications de \texttt {Exchange}}{13}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Classes de Test}{14}{subsection.2.7}%
+\contentsline {section}{\numberline {3}Rendu 3}{16}{section.3}%
+\contentsline {section}{\numberline {4}Rendu 4}{17}{section.4}%

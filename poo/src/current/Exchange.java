@@ -1,7 +1,5 @@
 package current;
 
-import static org.junit.jupiter.api.Assertions.fail;
-
 import java.util.ArrayList;
 
 public class Exchange {
@@ -53,9 +51,9 @@ public class Exchange {
             return false;
         }
 
-        String hostHobby = this.host.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
-        String guestHobby = this.guest.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
-        if(!this.host.getHobby().isEmpty() && !this.guest.getHobby().isEmpty() && (hostHobby.equals("true") || guestHobby.equals("true")) && countCommonHobby() < 1){
+        String hostHobbies = this.host.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
+        String guestHobbies = this.guest.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
+        if(!this.host.getHobbies().isEmpty() && !this.guest.getHobbies().isEmpty() && (hostHobbies.equals("true") || guestHobbies.equals("true")) && countCommonHobbies() < 1){
             return false;
         }
         return true;
@@ -65,13 +63,14 @@ public class Exchange {
     // Par exemple, un étudiant français doit avoir au moins un critère satisfait avec 
     // son pair car sinon le risque de cassure ets trop important.
 
-    //Donne le nombre de centre d'interrêt en commun
-    public int countCommonHobby(){
-        ArrayList<String> hostHobby = this.host.getHobby();
-        ArrayList<String> guestHobby = this.guest.getHobby();
+    //Donne le nombre de centre d'interêt en commun
+    //Dans le cadre du critère "NEED_ONE_HOBBY"
+    public int countCommonHobbies(){
+        ArrayList<String> hostHobbies = this.host.getHobbies();
+        ArrayList<String> guestHobbies = this.guest.getHobbies();
         int commonHobbies = 0;
-        for (String hobby : hostHobby) {
-            if (guestHobby.contains(hobby)) {
+        for (String hobby : hostHobbies) {
+            if (guestHobbies.contains(hobby)) {
                 commonHobbies++;
             }
         }

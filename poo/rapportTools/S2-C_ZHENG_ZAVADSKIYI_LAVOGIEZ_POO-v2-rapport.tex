@@ -221,7 +221,15 @@ Nous avons pensé à :
 	\item Une ArrayList de "rules" au sein de \texttt{Person}
 \end{itemize}
 
-Au final, nous avons opté pour une définition dans \texttt{Person}.
+Au final, nous avons opté pour une définition dans \texttt{Person} au sein de la liste de critères.
+
+La validité des critères, elle, a été validée en divisant la vérification en deux temps : d'abord le bon respect du type prévu (pas de \texttt{yes} dans un boolean), pour ensuite vérifier la bonne valeur (pas de \texttt{toto} dans la date de naissance).
+
+\subsection{UML}
+
+L'UML est, par conséquent, mis à jour et amélioré dans ses détails.
+
+\insererfigure{img/uml_v2.png}{11cm}{Relations UML}{fig::v2::uml}
 
 \subsection{Modifications de \texttt{Person}}
 
@@ -244,7 +252,7 @@ public void meetingSpecificCountryRules() {
 }
 \end{codebox}
 
-Dans la même idée et dans la même classe, une méthode \texttt{isThereIncoherence} a été ajoutée.
+Dans la même idée et dans la même classe, une méthode \texttt{isThereIncoherence} a été ajoutée. Elle veille à faire respecter les contradictions de données ; ici, il est sujet d'une personne allergique aux animaux mais en ayant un aussi en même temps.
 
 \begin{codebox}
 public boolean isThereIncoherence() {
@@ -263,9 +271,9 @@ De plus, une \texttt{ArrayList} de \texttt{hobbies} a été ajoutée, en accord 
 
 \subsection{Modifications de \texttt{Criteria}}
 
-Un critère a été ajouté : \texttt{NEED\_ONE\_HOBBY}, caractérisant le besoin dans un \texttt{Exchange} d'avoir au moins un hobby en commun en cas de règles spécifiques. Ce critère est un booléen ('B');
+Un critère a été ajouté : \texttt{NEED\_ONE\_HOBBY}, caractérisant le besoin dans un \texttt{Exchange} d'avoir au moins un hobby en commun en cas de règles spécifiques. Ce critère est un booléen ('B').
 
-La vérification des critères se décompose en deux parties 
+La vérification des critères se décompose en deux parties : type, puis valeur.
 
 \tsec{La méthode \texttt{static isCriteriaTypeValid}}
 
@@ -294,6 +302,8 @@ public static boolean isCriteriaTypeValid(Criteria criteria, String value) {
 }
 \end{codebox}
 
+Cette méthode sera appelée, en complément de la suivante, à chaque nouvel ajout de critère. Si les méthodes ne sont pas satisfaites, l'ajout échoue.
+
 \tsec{La méthode \texttt{static isCriteriaValueValid}}
 
 \begin{codebox}
@@ -313,7 +323,115 @@ public static boolean isCriteriaValueValid(Criteria criteria, String value) {
 }
 \end{codebox}
 
+\tsec{La méthode \texttt{static areCriteriasValid}}
+
+\begin{codebox}
+    // Vérifie l'ensemble des critères et leur validité. Si un n'est pas valide, on renvoie false.
+public static boolean areCriteriasValid(Map<Criteria, String> criterias) {
+	for (Map.Entry<Criteria, String> entry : criterias.entrySet()) {
+		Criteria criteria = entry.getKey();
+		String value = entry.getValue();
+		try {
+			if (!isCriteriaTypeValid(criteria, value)) {
+				System.out.println("Invalid type for criteria " + criteria + ": " + value);
+				return false;
+			}
+		} catch (Exception e) {
+			System.out.println("Exception during type validation for " + criteria + ": " + e.getMessage());
+			return false;
+		}
+		try {
+			if (!isCriteriaValueValid(criteria, value)) {
+				System.out.println("Invalid value for criteria " + criteria + ": " + value);
+				return false;
+			}
+		} catch (Exception e) {
+			System.out.println("Exception during value validation for " + criteria + ": " + e.getMessage());
+			return false;
+		}
+	}
+	return true;
+}
+\end{codebox}
+
+Cette méthode est appelée dans le constructeur prenant en entrée une la \texttt{Map} des critères de la \texttt{Person}.
+	
 \subsection{Modifications de \texttt{Exchange}}
+
+\tsec{La méthode \texttt{countCommonHobbies}}
+
+\begin{codebox}
+//Donne le nombre de centre d'interêt en commun
+//Dans le cadre du critère "NEED_ONE_HOBBY"
+public int countCommonHobbies(){
+	ArrayList<String> hostHobbies = this.host.getHobbies();
+	ArrayList<String> guestHobbies = this.guest.getHobbies();
+	int commonHobbies = 0;
+	for (String hobby : hostHobbies) {
+		if (guestHobbies.contains(hobby)) {
+			commonHobbies++;
+		}
+	}
+	return commonHobbies;
+}
+\end{codebox}
+
+Cette méthode est utilisée afin de satisfaire ou non le critère \texttt{NEED\_ONE\_HOBBY}.
+
+\tsec{Adaptation de \texttt{isCompatible}}
+
+\begin{codebox}
+	public boolean isCompatible() {
+		...
+		...
+		String hostHobbies = this.host.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
+		String guestHobbies = this.guest.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
+		if(!this.host.getHobbies().isEmpty() && !this.guest.getHobbies().isEmpty() && (hostHobbies.equals("true") || guestHobbies.equals("true")) && countCommonHobbies() < 1){
+			return false;
+		}
+		return true;
+	}
+\end{codebox}
+
+Nous avons implémenté la gestion de la règle spécifiant que les paires avec une \texttt{Person} avec pour pays \texttt{France}, il faut au moins un hobby en commun. Pour ce faire, nous appelons la fonction précédemment définie \texttt{countCommonHobbies}
+
+\subsection{Classes de Test}
+
+Les classes \texttt{ExchangeTest} ainsi que \texttt{PersonTest} ont été mises à jour conformément aux ajouts.
+
+De plus, la classe \texttt{CriteriaTest} fait son apparition.
+
+\begin{codebox}
+public class CriteriaTest {
+	
+	private Person alice;
+	
+	@BeforeEach
+	void setUp() {
+		alice = new Person("Alice", "Smith");
+		alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
+		alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Female");
+	}
+	
+	@Test
+	void testCriteriaTypeValid() {
+		assertTrue(Criteria.isCriteriaTypeValid(Criteria.HOST_HAS_ANIMAL, "true"));
+		assertFalse(Criteria.isCriteriaTypeValid(Criteria.HOST_HAS_ANIMAL, "yes"));
+		assertTrue(Criteria.isCriteriaTypeValid(Criteria.PREFERENCE_GENDER, "male"));
+		assertFalse(Criteria.isCriteriaTypeValid(Criteria.COUNTRY_OF_ORIGIN, ""));
+	}
+	
+	@Test
+	void testCriteriaValueValid() {
+		assertTrue(Criteria.isCriteriaValueValid(Criteria.PREFERENCE_GENDER, "male"));
+		assertFalse(Criteria.isCriteriaValueValid(Criteria.PREFERENCE_GENDER, "femme"));
+		assertTrue(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "2000-01-01"));
+		assertFalse(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "2020-01-01"));
+		assertFalse(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "je suis le 8 mai 1212 et je suis mal écrit"));
+	}
+}	
+\end{codebox}
+
 \section{Rendu 3}
 
 \section{Rendu 4}
