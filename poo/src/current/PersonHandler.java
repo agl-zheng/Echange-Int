@@ -8,9 +8,15 @@ import java.util.*;
 public abstract class PersonHandler {
     List<Person> people = new ArrayList<Person>();
 
+    // Gestion chemin paramétré
+    // Plus tard, gérer les différents OS
+    final static String myPath = "src/res/";
+    final static String myFile = "people.csv";
+    final static String myFilePath = myPath + myFile;
+
     // Version IA, refaire pour réviser CTP !
-    public void readCSV(String filePath) {
-        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+    public void readCSV() {
+        try (BufferedReader br = new BufferedReader(new FileReader(PersonHandler.myFilePath))) {
             String headerLine = br.readLine();
             if (headerLine == null) return; // le fichier est vide
             String[] headers = headerLine.split(",");
