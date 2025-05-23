@@ -7,9 +7,11 @@ import java.util.Map;
 public enum Criteria {
     GUEST_ANIMAL_ALLERGY('B'),
     HOST_HAS_ANIMAL('B'),
+    HOST_FOOD('T'),
+    GUEST_FOOD_CONSTRAINT('T'),
     PREFERENCE_GENDER('T'),
     GENDER('T'),
-    DATE_OF_BIRTH('D'),
+    BIRTH_DATE('D'),
     COUNTRY_OF_ORIGIN('T'),
     NEED_ONE_HOBBY('B');
 
@@ -58,7 +60,7 @@ public enum Criteria {
         value = value.toLowerCase(); // on met tout en minuscule
         // Mode en if car pas toutes les valeurs sont concernées
         if(criteria==Criteria.PREFERENCE_GENDER || criteria==Criteria.GENDER) return value.equals("male") || value.equals("female") || value.equals("other");
-        if(criteria==Criteria.DATE_OF_BIRTH) {
+        if(criteria==Criteria.BIRTH_DATE) {
             try {   //Cette partie gestion d'excception est plutôt à mettre lors de l'entrée des données.
                 return LocalDate.now().minusYears(18).isAfter((LocalDate.parse(value)));
             } catch (DateTimeParseException e) {

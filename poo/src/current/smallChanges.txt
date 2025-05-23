@@ -1,0 +1,13 @@
+b 23 05 2025
+
+- date of birth à birth_date
++ host food
++ guest food constraint
++ history
+
+globalement on s'adapte à la structure CSV en adoptant les mêmes noms
+lors de l'affectation, mais pas maintenant, on devra faire les contraintes dans le code (végatarien, noix) mais c pas compliqué en décomposant.
+
+Dans le csv, les hobbies, car il peut en avoir plusieurs, sont séparés par un ;
+Le séparateur global est une virgule.
+Pour lire on fait try with reader avec un catch sur IOException.

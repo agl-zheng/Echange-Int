@@ -27,8 +27,8 @@ public class CriteriaTest {
     void testCriteriaValueValid() {
         assertTrue(Criteria.isCriteriaValueValid(Criteria.PREFERENCE_GENDER, "male"));
         assertFalse(Criteria.isCriteriaValueValid(Criteria.PREFERENCE_GENDER, "femme"));
-        assertTrue(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "2000-01-01"));
-        assertFalse(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "2020-01-01"));
-        assertFalse(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "je suis le 8 mai 1212 et je suis mal écrit"));
+        assertTrue(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "2000-01-01"));
+        assertFalse(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "2020-01-01"));
+        assertFalse(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "je suis le 8 mai 1212 et je suis mal écrit"));
     }
 }
