@@ -1,17 +1,20 @@
 package current;
 
 import java.io.BufferedReader;
+import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
-public abstract class PersonHandler {
+public class PeopleManager {
     List<Person> people = new ArrayList<Person>();
 
     // Gestion chemin paramétré
     // Plus tard, gérer les différents OS
-    final static String myPath = "src/res/";
-    final static String myFile = "people.csv";
+    final static String myPath = "res/";
+    final static String myFile = "FewStudents.csv";
     final static String myFilePath = myPath + myFile;
 
     // Version IA, refaire pour réviser CTP !
@@ -22,11 +25,11 @@ public abstract class PersonHandler {
             String[] headers = headerLine.split(",");
             String line;
             while ((line = br.readLine()) != null) {
-                String[] values = line.split(",");
+                String[] values = line.split(",",-1); // -1 pour garder les valeurs même si elles contiennent des virgules
                 if (values.length != headers.length) continue;
 
-                String firstName = "";
-                String lastName = "";
+                String forename = "";
+                String name = "";
                 HashMap<Criteria, String> criteriaValues = new HashMap<>();
                 ArrayList<String> hobbies = new ArrayList<>();
 
@@ -36,8 +39,8 @@ public abstract class PersonHandler {
                     if (val.isEmpty()) continue;
 
                     // Suppose columns "FIRSTNAME" and "LASTNAME" for names
-                    if (col.equals("FIRSTNAME")) firstName = val;
-                    else if (col.equals("LASTNAME")) lastName = val;
+                    if (col.equals("FORENAME")) forename = val;
+                    else if (col.equals("NAME")) name = val;
                     // Suppose column "HOBBIES" contains hobbies separated by ';'
                     else if (col.equals("HOBBIES")) {
                         String[] hobbyArr = val.split(";");
@@ -55,13 +58,22 @@ public abstract class PersonHandler {
                         }
                     }
                 }
-                if (!firstName.isEmpty() && !lastName.isEmpty()) {
-                    Person p = new Person(firstName, lastName, criteriaValues, hobbies);
+                if (!forename.isEmpty() && !name.isEmpty()) {
+                    Person p = new Person(forename, name, criteriaValues, hobbies);
                     people.add(p);
                 }
             }
+        } catch (FileNotFoundException e) {
+            System.out.println("Fichier non trouvé : " + e.getMessage());
         } catch (IOException e) {
             System.out.println("Erreur lors de la lecture du fichier CSV : " + e.getMessage());
+        }
+    }
+
+    public static void displayPeople(List<Person> people) {
+        for (Person p : people) {
+            System.out.println("-------------------------------------------------------------------------");
+            System.out.println(p);
         }
     }
 }

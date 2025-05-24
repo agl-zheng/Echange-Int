@@ -31,7 +31,7 @@ public class ExchangeTest {
     public void testIncompatibleDueToGenderPreference() {
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "false");
         bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "false");
-        alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Female");
+        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Female");
         bob.addCriteriaValue(Criteria.GENDER, "Male");
 
         assertFalse(exchange.isCompatible());
@@ -41,7 +41,7 @@ public class ExchangeTest {
     public void testIncompatibleDueToNonCommonHobby() {
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "false");
         bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "false");
-        alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Female");
+        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Female");
         bob.addCriteriaValue(Criteria.GENDER, "Female");
         alice.addCriteriaValue(Criteria.NEED_ONE_HOBBY, "true");
         bob.addCriteriaValue(Criteria.NEED_ONE_HOBBY, "true");
@@ -62,7 +62,7 @@ public class ExchangeTest {
     public void testCompatibleCriteria() {
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "false");
         bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "false");
-        alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Male");
+        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Male");
         bob.addCriteriaValue(Criteria.GENDER, "Male");
 
         assertTrue(exchange.isCompatible());
@@ -87,7 +87,7 @@ public class ExchangeTest {
     public void testMultipleIncompatibleCriteria() {
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
         bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "true");
-        alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Female");
+        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Female");
         bob.addCriteriaValue(Criteria.GENDER, "Male");
 
         assertFalse(exchange.isCompatible());
@@ -97,7 +97,7 @@ public class ExchangeTest {
     public void testCompatibleWithAdditionalCriteria() {
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "false");
         bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "false");
-        alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Male");
+        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Male");
         bob.addCriteriaValue(Criteria.GENDER, "Male");
         assertTrue(exchange.isCompatible());
     }

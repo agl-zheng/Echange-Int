@@ -12,21 +12,21 @@ public class CriteriaTest {
     void setUp() {
         alice = new Person("Alice", "Smith");
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
-        alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Female");
+        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Female");
     }
 
     @Test
     void testCriteriaTypeValid() {
         assertTrue(Criteria.isCriteriaTypeValid(Criteria.HOST_HAS_ANIMAL, "true"));
         assertFalse(Criteria.isCriteriaTypeValid(Criteria.HOST_HAS_ANIMAL, "yes"));
-        assertTrue(Criteria.isCriteriaTypeValid(Criteria.PREFERENCE_GENDER, "male"));
+        assertTrue(Criteria.isCriteriaTypeValid(Criteria.PAIR_GENDER, "male"));
         assertFalse(Criteria.isCriteriaTypeValid(Criteria.COUNTRY_OF_ORIGIN, ""));
     }
 
     @Test
     void testCriteriaValueValid() {
-        assertTrue(Criteria.isCriteriaValueValid(Criteria.PREFERENCE_GENDER, "male"));
-        assertFalse(Criteria.isCriteriaValueValid(Criteria.PREFERENCE_GENDER, "femme"));
+        assertTrue(Criteria.isCriteriaValueValid(Criteria.PAIR_GENDER, "male"));
+        assertFalse(Criteria.isCriteriaValueValid(Criteria.PAIR_GENDER, "femme"));
         assertTrue(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "2000-01-01"));
         assertFalse(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "2020-01-01"));
         assertFalse(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "je suis le 8 mai 1212 et je suis mal écrit"));

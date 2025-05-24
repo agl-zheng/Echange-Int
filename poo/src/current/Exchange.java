@@ -45,7 +45,7 @@ public class Exchange {
         }
 
         // Gestion du genre
-        String hostPrefGender = this.host.getCriteriaValue(Criteria.PREFERENCE_GENDER);
+        String hostPrefGender = this.host.getCriteriaValue(Criteria.PAIR_GENDER);
         String guestGender = this.guest.getCriteriaValue(Criteria.GENDER);
         if (!hostPrefGender.equals(guestGender)) {
             return false;

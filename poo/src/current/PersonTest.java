@@ -22,12 +22,19 @@ public class PersonTest {
     @Test
     public void testAddAndRetrieveCriteria() {
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
-        alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Male");
+        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Male");
 
         assertEquals("true", alice.getCriteriaValue(Criteria.HOST_HAS_ANIMAL));
-        assertEquals("Male", alice.getCriteriaValue(Criteria.PREFERENCE_GENDER));
+        assertEquals("Male", alice.getCriteriaValue(Criteria.PAIR_GENDER));
     }
 
+    @Test
+    public void testCountryRule() {
+        alice.addCriteriaValue(Criteria.COUNTRY_OF_ORIGIN, "France");
+        assertEquals("true", alice.getCriteriaValue(Criteria.NEED_ONE_HOBBY));
+    }
+
+    @Test
     public void testAddAndHobby() {
         charlie.addHobby("Basketball");
         charlie.addHobby("Read");
@@ -54,9 +61,9 @@ public class PersonTest {
     @Test
     public void testCriteriaToString() {
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
-        alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Female");
+        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Female");
 
-        String expected = "[HOST_HAS_ANIMAL : true ; PREFERENCE_GENDER : Female ; ]";
+        String expected = "[HOST_HAS_ANIMAL : true ; PAIR_GENDER : Female ; ]";
         assertEquals(expected, alice.criteriaToString());
     }
 
@@ -72,12 +79,12 @@ public class PersonTest {
     @Test
     public void testToString() {
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
-        alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Female");
+        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Female");
         alice.addHobby("Basketball");
         alice.addHobby("Read");
 
         String expected = "Person {  firstName='Alice', lastName='Smith', \n" + //
-                        "criteriaValues : [HOST_HAS_ANIMAL : true ; PREFERENCE_GENDER : Female ; ], •\n" + //
+                        "criteriaValues : [HOST_HAS_ANIMAL : true ; PAIR_GENDER : Female ; ], •\n" + //
                         "hobbies :[Basketball ; Read ; ]}";
         assertEquals(expected, alice.toString());
     }
@@ -92,13 +99,13 @@ public class PersonTest {
     @Test
     public void testMultiplePersonsWithDifferentCriteria() {
         alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
-        alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Male");
+        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Male");
 
         bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "false");
         bob.addCriteriaValue(Criteria.GENDER, "Male");
 
         assertEquals("true", alice.getCriteriaValue(Criteria.HOST_HAS_ANIMAL));
-        assertEquals("Male", alice.getCriteriaValue(Criteria.PREFERENCE_GENDER));
+        assertEquals("Male", alice.getCriteriaValue(Criteria.PAIR_GENDER));
         assertEquals("false", bob.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY));
         assertEquals("Male", bob.getCriteriaValue(Criteria.GENDER));
     }

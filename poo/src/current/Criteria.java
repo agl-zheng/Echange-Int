@@ -9,7 +9,7 @@ public enum Criteria {
     HOST_HAS_ANIMAL('B'),
     HOST_FOOD('T'),
     GUEST_FOOD_CONSTRAINT('T'),
-    PREFERENCE_GENDER('T'),
+    PAIR_GENDER('T'),
     GENDER('T'),
     BIRTH_DATE('D'),
     COUNTRY_OF_ORIGIN('T'),
@@ -59,7 +59,7 @@ public enum Criteria {
     public static boolean isCriteriaValueValid(Criteria criteria, String value) {
         value = value.toLowerCase(); // on met tout en minuscule
         // Mode en if car pas toutes les valeurs sont concernées
-        if(criteria==Criteria.PREFERENCE_GENDER || criteria==Criteria.GENDER) return value.equals("male") || value.equals("female") || value.equals("other");
+        if(criteria==Criteria.PAIR_GENDER || criteria==Criteria.GENDER) return value.equals("male") || value.equals("female") || value.equals("other");
         if(criteria==Criteria.BIRTH_DATE) {
             try {   //Cette partie gestion d'excception est plutôt à mettre lors de l'entrée des données.
                 return LocalDate.now().minusYears(18).isAfter((LocalDate.parse(value)));

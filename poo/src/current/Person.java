@@ -10,6 +10,8 @@ import java.util.ArrayList;
 
 public class Person {
     // Nom et prénom
+    private static int cpt = 0; // Compteur pour les IDs uniques
+    private final int ID = cpt++; // ID unique pour chaque personne
     private String firstName;
     private String lastName;
 
@@ -37,8 +39,13 @@ public class Person {
     public Person(String firstName, String lastName, HashMap<Criteria, String> criteriaValues, ArrayList<String> hobbies) {
         this.firstName = firstName;
         this.lastName = lastName;
-        if (Criteria.areCriteriasValid(criteriaValues)) this.criteriaValues = criteriaValues;
-        else this.criteriaValues = new HashMap<Criteria, String>();
+        this.criteriaValues = new HashMap<Criteria, String>();
+        for (Criteria crit : criteriaValues.keySet()) {
+            String value = criteriaValues.get(crit);
+            this.addCriteriaValue(crit, value);
+            // La méthode addCriteriaValue gère déjà la validation
+            // Il vaut mieux un ajout individuel pour chaque critère plutôt qu'un qui bloque tout.
+        }
         this.hobbies = hobbies;
         this.meetingSpecificCountryRules();
     }
@@ -47,7 +54,9 @@ public class Person {
     public void addCriteriaValue(Criteria criteria, String value) {
         if (Criteria.isCriteriaTypeValid(criteria, value) && Criteria.isCriteriaValueValid(criteria, value)) {
             this.criteriaValues.put(criteria, value);
-            this.meetingSpecificCountryRules();
+        }
+        if (criteria == Criteria.COUNTRY_OF_ORIGIN) {
+            this.meetingSpecificCountryRules(); // On vérifie les règles spécifiques au pays
         }
     }
     
@@ -70,16 +79,28 @@ public class Person {
     public String criteriaToString(){
         String res = "[";
         Set<Criteria> criteriaKeys= this.criteriaValues.keySet();
-        for(Criteria i:criteriaKeys){
-            res += i +" : " + this.criteriaValues.get(i) + " ; ";
+        int i = 0 ;
+        for(Criteria crit:criteriaKeys){
+            res += crit +" : " + this.criteriaValues.get(crit);
+            if (i < criteriaKeys.size()-1) {
+                res += " ; ";
+                // Le dernier critère n'a pas de point virgule
+            }
+            i++;
         }
         return res + "]"; 
     }
 
     public String hobbiesToString(){
         String res = "[";
-        for(String i:this.hobbies){
-            res += i + " ; ";
+        int i = 0 ;
+        for(String hobby :this.hobbies){
+            res += hobby ;
+            if (i < this.hobbies.size()-1) {
+                res += " ; ";
+                // Le dernier hobby n'a pas de point virgule
+            }
+            i++;
         }
         return res + "]"; 
     }
@@ -87,12 +108,13 @@ public class Person {
     // Modélisation de la personne
     @Override
     public String toString(){
-        return "Person { " +
-                " firstName='" + this.firstName + '\'' +
+        return "This is the person n°" + this.ID + " :\n" +
+                "[" +
+                "firstName='" + this.firstName + '\'' +
                 ", lastName='" + this.lastName + '\'' +
                 ", \ncriteriaValues : " + this.criteriaToString() +
-                ", •\nhobbies :" + this.hobbiesToString() +
-                '}';
+                ", \nhobbies :" + this.hobbiesToString() +
+                ']';
     }
 
     // La gestion de la validité se trouve dans l'enum Criteria
