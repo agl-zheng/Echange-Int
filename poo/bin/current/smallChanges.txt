@@ -1,0 +1,32 @@
+b 23 05 2025
+
+- date of birth à birth_date
++ host food
++ guest food constraint
++ history
+
+globalement on s'adapte à la structure CSV en adoptant les mêmes noms
+lors de l'affectation, mais pas maintenant, on devra faire les contraintes dans le code (végatarien, noix) mais c pas compliqué en décomposant.
+
+Dans le csv, les hobbies, car il peut en avoir plusieurs, sont séparés par un ;
+Le séparateur global est une virgule.
+Pour lire on fait try with reader avec un catch sur IOException.
+
+b 24 05 2025
+
+Ajout d'un ID unique final à chaque Person.
+Amélioration meetingspecific, fix d'une boucle + ajout d'un test ;;
+    public void addCriteriaValue(Criteria criteria, String value) {
+        if (Criteria.isCriteriaTypeValid(criteria, value) && Criteria.isCriteriaValueValid(criteria, value)) {
+            this.criteriaValues.put(criteria, value);
+        }
+        ici
+        if (criteria == Criteria.COUNTRY_OF_ORIGIN) {
+            this.meetingSpecificCountryRules(); // On vérifie les règles spécifiques au pays
+        }
+    }
+
+Fonctionnement de la lecture CSV. Il y a les toString à fix mais c'est vrmt mineur en test
+
+Fix toString avec pas de ; à la fin avec gestion i et size assez court.
+Constructeur avec criteriaValues qui vérifie chaque critère individuellement.

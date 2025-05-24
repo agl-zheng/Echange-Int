@@ -1,9 +1,9 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.31)  16 MAY 2025 11:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.3.31)  18 MAY 2025 12:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**./S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.tex
-(S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.tex
+**./S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.tex
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.tex
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
 (mytex.cls
@@ -783,15 +783,185 @@ Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 \tcb@temp=\box89
 \tcb@temp=\box90
 \tcb@temp=\box91
-) (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbraster.code.
+tex
+Library (tcolorbox): 'tcbraster.code.tex' version '6.2.0'
+\c@tcbrastercolumn=\count357
+\c@tcbrasterrow=\count358
+\c@tcbrasternum=\count359
+\c@tcbraster=\count360
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskins.code.t
+ex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.2.0'
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.st
+y
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.t
+ex))
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.co
+de.tex
+Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
+\pgffor@iter=\dimen302
+\pgffor@skip=\dimen303
+\pgffor@stack=\toks48
+\pgffor@toks=\toks49
+))
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\
+tikz.code.tex
+Package: tikz 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrar
+yplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@plot@mark@count=\count361
+\pgfplotmarksize=\dimen304
+)
+\tikz@lastx=\dimen305
+\tikz@lasty=\dimen306
+\tikz@lastxsaved=\dimen307
+\tikz@lastysaved=\dimen308
+\tikz@lastmovetox=\dimen309
+\tikz@lastmovetoy=\dimen310
+\tikzleveldistance=\dimen311
+\tikzsiblingdistance=\dimen312
+\tikz@figbox=\box92
+\tikz@figbox@bg=\box93
+\tikz@tempbox=\box94
+\tikz@tempbox@bg=\box95
+\tikztreelevel=\count362
+\tikznumberofchildren=\count363
+\tikznumberofcurrentchild=\count364
+\tikz@fig@count=\count365
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulema
+trix.code.tex
+File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfmatrixcurrentrow=\count366
+\pgfmatrixcurrentcolumn=\count367
+\pgf@matrix@numberofcolumns=\count368
+)
+\tikz@expandcount=\count369
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/
+libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzfill.image.s
+ty
+Package: tikzfill.image 2023/08/08 v1.0.1 Image filling library for TikZ
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzfill-common.
+sty
+Package: tikzfill-common 2023/08/08 v1.0.1 Auxiliary code for tikzfill
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzlibraryfill.
+image.code.tex
+File: tikzlibraryfill.image.code.tex 2023/08/08 v1.0.1 Image filling library
+\l__tikzfill_img_box=\box96
+))
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskinsjigsaw.
+code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.2.0'
+))
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbbreakable.co
+de.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.2.0'
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/pdfcol\pdfcol.sty
+Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
+)
+Package pdfcol Info: New color stack `tcb@breakable' = 1 on input line 23.
+\tcb@testbox=\box97
+\tcb@totalupperbox=\box98
+\tcb@totallowerbox=\box99
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbhooks.code.t
+ex
+Library (tcolorbox): 'tcbhooks.code.tex' version '6.2.0'
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbtheorems.cod
+e.tex
+Library (tcolorbox): 'tcbtheorems.code.tex' version '6.2.0'
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbfitting.code
+.tex
+Library (tcolorbox): 'tcbfitting.code.tex' version '6.2.0'
+\tcbfitdim=\dimen313
+\tcb@lowerfitdim=\dimen314
+\tcb@upperfitdim=\dimen315
+\tcb@cur@hbadness=\count370
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistingsutf8
+.code.tex
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.2.0'
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistings.cod
+e.tex
+Library (tcolorbox): 'tcblistings.code.tex' version '6.2.0'
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistingscore
+.code.tex
+Library (tcolorbox): 'tcblistingscore.code.tex' version '6.2.0'
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbprocessing.c
+ode.tex
+Library (tcolorbox): 'tcbprocessing.code.tex' version '6.2.0'
+)
+\c@tcblisting=\count371
+))
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/listingsutf8\listingsutf8
+.sty
+Package: listingsutf8 2019-12-10 v1.5 Allow UTF-8 in listings input (HO)
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+))))
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbexternal.cod
+e.tex
+Library (tcolorbox): 'tcbexternal.code.tex' version '6.2.0'
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbmagazine.cod
+e.tex
+Library (tcolorbox): 'tcbmagazine.code.tex' version '6.2.0'
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbvignette.cod
+e.tex
+Library (tcolorbox): 'tcbvignette.code.tex' version '6.2.0'
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/
+libraries\tikzlibraryfadings.code.tex
+File: tikzlibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrar
+yfadings.code.tex
+File: pgflibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbposter.code.
+tex
+Library (tcolorbox): 'tcbposter.code.tex' version '6.2.0'
+)) (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \labelindent=\skip70
-\enit@outerparindent=\dimen302
-\enit@toks=\toks48
-\enit@inbox=\box92
-\enit@count@id=\count357
-\enitdp@description=\count358
-) (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+\enit@outerparindent=\dimen316
+\enit@toks=\toks50
+\enit@inbox=\box100
+\enit@count@id=\count372
+\enitdp@description=\count373
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\inconsolata.s
+ty
+Package: inconsolata 2019/05/17 v1.12
+ `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)
+\zifour@ocount=\count374
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 
 \f@nch@headwidth=\skip71
@@ -808,7 +978,7 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 \f@nch@widthL=\skip82
 \f@nch@widthC=\skip83
 \f@nch@widthR=\skip84
-\@temptokenb=\toks49
+\@temptokenb=\toks51
 )
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip17
@@ -821,9 +991,7 @@ Package: hyperref 2023-11-26 v7.01g Hypertext links for LaTeX
 ys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
 )
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.sty
-Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
-) (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
 )
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/letltxmacro\letltxmacro.s
@@ -842,11 +1010,11 @@ Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 string.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-\c@section@level=\count359
+\c@section@level=\count375
 )
-\@linkdim=\dimen303
-\Hy@linkcounter=\count360
-\Hy@pagecounter=\count361
+\@linkdim=\dimen317
+\Hy@linkcounter=\count376
+\Hy@pagecounter=\count377
 
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2023-11-26 v7.01g Hyperref: PDFDocEncoding definition (HO)
@@ -856,7 +1024,7 @@ Now handling font encoding PD1 ...
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count362
+\Hy@SavedSpaceFactor=\count378
 
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2023-11-26 v7.01g Hyperref: PDF Unicode definition (HO)
@@ -870,9 +1038,9 @@ Package hyperref Info: Plain pages OFF on input line 4196.
 Package hyperref Info: Backreferencing OFF on input line 4201.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4448.
-\c@Hy@tempcnt=\count363
+\c@Hy@tempcnt=\count379
 LaTeX Info: Redefining \url on input line 4786.
-\XeTeXLinkMargin=\dimen304
+\XeTeXLinkMargin=\dimen318
 
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -882,9 +1050,9 @@ ty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count364
-\Field@Width=\dimen305
-\Fld@charsize=\dimen306
+\Fld@menulength=\count380
+\Field@Width=\dimen319
+\Fld@charsize=\dimen320
 Package hyperref Info: Hyper figures OFF on input line 6065.
 Package hyperref Info: Link nesting OFF on input line 6070.
 Package hyperref Info: Hyper index ON on input line 6073.
@@ -897,9 +1065,9 @@ Package hyperref Info: PDF/A mode OFF on input line 6095.
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
-\Hy@abspage=\count365
-\c@Item=\count366
-\c@Hfootnote=\count367
+\Hy@abspage=\count381
+\c@Item=\count382
+\c@Hfootnote=\count383
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 
@@ -911,8 +1079,8 @@ Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
 kage
 with kernel methods
 )
-\Fld@listcount=\count368
-\c@bookmark@seq@number=\count369
+\Fld@listcount=\count384
+\c@bookmark@seq@number=\count385
 
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfilec
 heck.sty
@@ -933,20 +1101,22 @@ Package: geometry 2020/01/02 v5.9 Page Geometry
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
-\Gm@cnth=\count370
-\Gm@cntv=\count371
-\c@Gm@tempcnt=\count372
-\Gm@bindingoffset=\dimen307
-\Gm@wd@mp=\dimen308
-\Gm@odd@mp=\dimen309
-\Gm@even@mp=\dimen310
-\Gm@layoutwidth=\dimen311
-\Gm@layoutheight=\dimen312
-\Gm@layouthoffset=\dimen313
-\Gm@layoutvoffset=\dimen314
-\Gm@dimlist=\toks50
+\Gm@cnth=\count386
+\Gm@cntv=\count387
+\c@Gm@tempcnt=\count388
+\Gm@bindingoffset=\dimen321
+\Gm@wd@mp=\dimen322
+\Gm@odd@mp=\dimen323
+\Gm@even@mp=\dimen324
+\Gm@layoutwidth=\dimen325
+\Gm@layoutheight=\dimen326
+\Gm@layouthoffset=\dimen327
+\Gm@layoutvoffset=\dimen328
+\Gm@dimlist=\toks52
 
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)))
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+\c@tseccounter=\count389
+)
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/fontawesome5\fontawesome5
 .sty (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
 Package: expl3 2024-01-04 L3 programming layer (loader) 
@@ -954,8 +1124,8 @@ Package: expl3 2024-01-04 L3 programming layer (loader)
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdfte
 x.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count373
-\l__pdf_internal_box=\box93
+\l__color_backend_stack_int=\count390
+\l__pdf_internal_box=\box101
 ))
 Package: fontawesome5 2022/05/02 v5.15.4 Font Awesome 5
 
@@ -974,140 +1144,157 @@ tawesome5
 
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/fontawesome5\fontawesome5
 -mapping.def)))
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.sty
-Package: setspace 2022/12/04 v6.7b set line spacing
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/uml\uml.sty
+Package: uml 
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/pstricks\pstricks.sty
+Package: pstricks 2024/02/02 v0.75 LaTeX wrapper for `PSTricks' (RN,HV)
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\pst-xkey.tex
+File: pst-xkey.tex 2005/11/25 v1.6 PSTricks specialization of xkeyval (HA)
 )
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskins.code.t
-ex
-Library (tcolorbox): 'tcbskins.code.tex' version '6.2.0'
-
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.st
-y
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.t
-ex))
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.co
-de.tex
-Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
-\pgffor@iter=\dimen315
-\pgffor@skip=\dimen316
-\pgffor@stack=\toks51
-\pgffor@toks=\toks52
-))
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\
-tikz.code.tex
-Package: tikz 2023-01-15 v3.1.10 (3.1.10)
-
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrar
-yplothandlers.code.tex
-File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@plot@mark@count=\count374
-\pgfplotmarksize=\dimen317
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pstricks\pstricks.tex
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pstricks\pst-fp.tex
+`pst-fp' v0.06, 2020/11/20 (hv)
+\pstFP@xs=\count391
+\pstFP@xia=\count392
+\pstFP@xib=\count393
+\pstFP@xfa=\count394
+\pstFP@xfb=\count395
+\pstFP@rega=\count396
+\pstFP@regb=\count397
+\pstFP@regs=\count398
+\pstFP@times=\count399
 )
-\tikz@lastx=\dimen318
-\tikz@lasty=\dimen319
-\tikz@lastxsaved=\dimen320
-\tikz@lastysaved=\dimen321
-\tikz@lastmovetox=\dimen322
-\tikz@lastmovetoy=\dimen323
-\tikzleveldistance=\dimen324
-\tikzsiblingdistance=\dimen325
-\tikz@figbox=\box94
-\tikz@figbox@bg=\box95
-\tikz@tempbox=\box96
-\tikz@tempbox@bg=\box97
-\tikztreelevel=\count375
-\tikznumberofchildren=\count376
-\tikznumberofcurrentchild=\count377
-\tikz@fig@count=\count378
+\psLoopIndex=\count400
 
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulema
-trix.code.tex
-File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfmatrixcurrentrow=\count379
-\pgfmatrixcurrentcolumn=\count380
-\pgf@matrix@numberofcolumns=\count381
+`PSTricks' v3.21  <2024/11/16> (tvz,hv)
+\pst@dima=\dimen329
+\pst@dimb=\dimen330
+\pst@dimc=\dimen331
+\pst@dimd=\dimen332
+\pst@dimg=\dimen333
+\pst@dimh=\dimen334
+\pst@dimm=\dimen335
+\pst@dimn=\dimen336
+\pst@dimo=\dimen337
+\pst@dimp=\dimen338
+\pst@hbox=\box102
+\pst@ibox=\box103
+\pst@boxg=\box104
+\pst@cnta=\count401
+\pst@cntb=\count402
+\pst@cntc=\count403
+\pst@cntd=\count404
+\pst@cntg=\count405
+\pst@cnth=\count406
+\pst@cntm=\count407
+\pst@cntn=\count408
+\pst@cnto=\count409
+\pst@cntp=\count410
+\@zero=\count411
+\pst@toks=\toks53
+--- We are running latex or xelatex ---
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pstricks\pstricks.con)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pstricks\pstricks-color
+.tex)
+\psunit=\dimen339
+\psxunit=\dimen340
+\psyunit=\dimen341
+\pst@C@@rType=\count412
+\pslinewidth=\dimen342
+\psk@startLW=\dimen343
+\psk@endLW=\dimen344
+
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pstricks\pstricks-arrow
+s.tex
+\pshooklength=\dimen345
+\pshookwidth=\dimen346
 )
-\tikz@expandcount=\count382
+\pst@customdefs=\toks54
 
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/
-libraries\tikzlibrarytopaths.code.tex
-File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)))
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzfill.image.s
-ty
-Package: tikzfill.image 2023/08/08 v1.0.1 Image filling library for TikZ
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pstricks\pstricks-dots.
+tex)
+\pslinearc=\dimen347
+\pst@symbolStep=\dimen348
+\pst@symbolWidth=\dimen349
+\pst@symbolLinewidth=\dimen350
+\everypsbox=\toks55
+\psframesep=\dimen351
+\pslabelsep=\dimen352
+\sh@wgridXunit=\dimen353
+\sh@wgridYunit=\dimen354
+\pst@shift=\dimen355
+\ps@imagectr=\count413
 
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzfill-common.
-sty
-Package: tikzfill-common 2023/08/08 v1.0.1 Auxiliary code for tikzfill
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pstricks\pstricks.con))
+File: pstricks.tex 2024/11/16 v3.21 `PSTricks' (tvz,hv)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pstricks\pst-fp.tex
+`pst-fp' v0.06, 2020/11/20 (hv))
+File: pst-fp.tex 2020/11/20 v0.06 `PST-fp' (hv)
 )
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzlibraryfill.
-image.code.tex
-File: tikzlibraryfill.image.code.tex 2023/08/08 v1.0.1 Image filling library
-\l__tikzfill_img_box=\box98
-))
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskinsjigsaw.
-code.tex
-Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.2.0'
-))
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistings.cod
-e.tex
-Library (tcolorbox): 'tcblistings.code.tex' version '6.2.0'
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/pst-node\pst-node.sty
+Package: pst-node 2012/09/18 v1.01 LaTeX wrapper for `pst-node' (HV)
+Package: pst-node 2010/04/22 package wrapper for pst-node.tex
 
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistingscore
-.code.tex
-Library (tcolorbox): 'tcblistingscore.code.tex' version '6.2.0'
-
-(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbprocessing.c
-ode.tex
-Library (tcolorbox): 'tcbprocessing.code.tex' version '6.2.0'
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/generic/pst-node\pst-node.tex
+ v1.44, 2024/07/04
+\psrow=\count414
+\pscol=\count415
+\psmatrixcnt=\count416
+\psrowsep=\skip86
+\pscolsep=\skip87
+\pst@args=\count417
+\num@pts=\count418
+\pst@argcnt=\count419
 )
-\c@tcblisting=\count383
-)) (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.aux
-
-LaTeX Warning: Label `fig: fig_matrice_ens1' multiply defined.
-
-
-LaTeX Warning: Label `fig: fig_jar_ens1' multiply defined.
-
-
-LaTeX Warning: Label `fig: fig_matrice_ens2' multiply defined.
-
-
-LaTeX Warning: Label `fig: fig_jar_ens2' multiply defined.
-
+File: pst-node.tex 2024/07/04 1.44 `pst-node' (tvz,hv)
 )
-\openout1 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.aux
-'.
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\pst-xkey.sty
+Package: pst-xkey 2005/11/25 v1.6 package wrapper for pst-xkey.tex (HA)
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/relsize\relsize.sty
+Package: relsize 2013/03/29 ver 4.1
+)
+\umlArmA=\skip88
+\umlArmB=\skip89
+\umlSymbolHeightDefault=\skip90
+\umlSymbolWidthDefault=\skip91
+\umlInnerWidthDefault=\skip92
+\umlInnerRadiusDefault=\skip93
+\umlNodeSep=\skip94
+\umlPlaceNodeX=\skip95
+\umlPlaceNodeY=\skip96
+)
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.aux)
+\openout1 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Info: Redefining \degres on input line 61.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Info: Redefining \degres on input line 59.
 Package french.ldf Info: Setting StandardItemizeEnv=true for
 (french.ldf)             compatibility with enumitem package,
-(french.ldf)             reported on input line 61.
+(french.ldf)             reported on input line 59.
 Package french.ldf Info: Setting StandardEnumerateEnv=true for
 (french.ldf)             compatibility with enumitem package,
-(french.ldf)             reported on input line 61.
-LaTeX Info: Redefining \up on input line 61.
+(french.ldf)             reported on input line 59.
+LaTeX Info: Redefining \up on input line 59.
 
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\transl
 ations-basic-dictionary-french.trsl
@@ -1115,21 +1302,21 @@ File: translations-basic-dictionary-french.trsl (french translation file `trans
 lations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `french'. on input line 61.
+or `french'. on input line 59.
 
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count384
-\scratchdimen=\dimen326
-\scratchbox=\box99
-\nofMPsegments=\count385
-\nofMParguments=\count386
-\everyMPshowfont=\toks53
-\MPscratchCnt=\count387
-\MPscratchDim=\dimen327
-\MPnumerator=\count388
-\makeMPintoPDFobject=\count389
-\everyMPtoPDFconversion=\toks54
+\scratchcounter=\count420
+\scratchdimen=\dimen356
+\scratchbox=\box105
+\nofMPsegments=\count421
+\nofMParguments=\count422
+\everyMPshowfont=\toks56
+\MPscratchCnt=\count423
+\MPscratchDim=\dimen357
+\MPnumerator=\count424
+\makeMPintoPDFobject=\count425
+\everyMPtoPDFconversion=\toks57
 )
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-bas
 e.sty
@@ -1144,13 +1331,12 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-\c@lstlisting=\count390
-Package hyperref Info: Link coloring OFF on input line 61.
- (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.out)
-(S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.out)
+\c@lstlisting=\count426
+Package hyperref Info: Link coloring OFF on input line 59.
+ (S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.out)
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.out)
 \@outlinefile=\write5
-\openout5 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.out
-'.
+\openout5 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.out'.
 
 
 *geometry* driver: auto-detecting
@@ -1188,25 +1374,41 @@ Package hyperref Info: Link coloring OFF on input line 61.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 \@nomenclaturefile=\write6
-\openout6 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.nlo
-'.
+\openout6 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.nlo'.
 
-Package nomencl Info: Writing nomenclature file S2-C_SAE2.02_ZHENG-ZAVADSKIYI-L
-AVOGIEZ_Rapport-Graphe-Version1.nlo on input line 77.
-<logos/logo.png, id=102, 1204.5pt x 232.87pt>
+Package nomencl Info: Writing nomenclature file S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_
+POO-v1-rapport.nlo on input line 77.
+<logos/logo.png, id=74, 1204.5pt x 232.87pt>
 File: logos/logo.png Graphic file (type png)
 <use logos/logo.png>
 Package pdftex.def Info: logos/logo.png  used on input line 78.
 (pdftex.def)             Requested size: 364.19667pt x 70.4123pt.
 [1
+Non-PDF special ignored!
+<special> header=pstricks.pro
+Non-PDF special ignored!
+<special> header=pst-algparser.pro
+Non-PDF special ignored!
+<special> header=pst-tools.pro
+Non-PDF special ignored!
+<special> header=pst-dots.pro
+Non-PDF special ignored!
+<special> header=pst-node.pro
 
+Non-PDF special ignored!
+<special> ps: /pssetRGBcolor /setrgbcolor load def /pssetCMYKcolor /setcmyk...
+Non-PDF special ignored!
+<special> ps:tx@Dict begin  gsave STV CP T /ps@rot 0 def grestore  end
+Non-PDF special ignored!
+<special> ps:tx@Dict begin  gsave STV CP T /ps@refangle 0.  def grestore  e...
+Non-PDF special ignored!
+<special> ps:tx@Dict begin  gsave STV CP T /ps@rot 0 def grestore  end
 {C:/Users/lab/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./logos/logo.p
-ng>] (S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.toc)
+ng>] (S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.toc)
 \tf@toc=\write7
-\openout7 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.toc
-'.
+\openout7 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.toc'.
 
-<logos/logo_ECL.jpg, id=140, 1204.5pt x 232.87pt>
+<logos/logo_ECL.jpg, id=96, 1204.5pt x 232.87pt>
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 79.
@@ -1222,343 +1424,110 @@ l.79 \tabledematieres
  <./logos/logo_ECL.jpg>]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 93.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 86.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
 
-[2
-
-]
-<img/version1/hotes_visiteurs.png, id=154, 1028.643pt x 310.761pt>
-File: img/version1/hotes_visiteurs.png Graphic file (type png)
-<use img/version1/hotes_visiteurs.png>
-Package pdftex.def Info: img/version1/hotes_visiteurs.png  used on input line 1
-01.
-(pdftex.def)             Requested size: 470.90564pt x 142.26378pt.
-
-Overfull \hbox (15.66153pt too wide) in paragraph at lines 101--101
- [][] 
- []
-
+[2]
+<img/uml_v1.png, id=110, 486.01575pt x 386.04225pt>
+File: img/uml_v1.png Graphic file (type png)
+<use img/uml_v1.png>
+Package pdftex.def Info: img/uml_v1.png  used on input line 100.
+(pdftex.def)             Requested size: 429.86064pt x 341.43306pt.
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 129.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 110.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-[3
+ [3
 
- <./img/version1/hotes_visiteurs.png>]
-<img/version1/exemple_complet.png, id=164, 1027.4385pt x 296.90926pt>
-File: img/version1/exemple_complet.png Graphic file (type png)
-<use img/version1/exemple_complet.png>
-Package pdftex.def Info: img/version1/exemple_complet.png  used on input line 1
-38.
-(pdftex.def)             Requested size: 443.05981pt x 128.0374pt.
+ <./img/uml_v1.png>]
 \g__tcobox_out_iow=\write8
-\openout8 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.lis
-ting'.
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing'.
 
 
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2023/02/27 1.9 listings language file
 )
-(S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.listing)
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing)
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 155.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [4]
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.listing)
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 192.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-
-[4 <./img/version1/exemple_complet.png>]
-Overfull \vbox (20.5016pt too high) has occurred while \output is active []
-
+ [5]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 192.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 193.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [6]
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 211.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [7
 
-[5]
-<img/version1/calcul_affinite.png, id=213, 331.2375pt x 123.46124pt>
-File: img/version1/calcul_affinite.png Graphic file (type png)
-<use img/version1/calcul_affinite.png>
-Package pdftex.def Info: img/version1/calcul_affinite.png  used on input line 2
-00.
-(pdftex.def)             Requested size: 305.36386pt x 113.81102pt.
-<img/version1/calcul_affinite_csv.png, id=214, 432.4155pt x 175.25475pt>
-File: img/version1/calcul_affinite_csv.png Graphic file (type png)
-<use img/version1/calcul_affinite_csv.png>
-Package pdftex.def Info: img/version1/calcul_affinite_csv.png  used on input li
-ne 204.
-(pdftex.def)             Requested size: 280.81601pt x 113.81102pt.
+]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 208.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [6 <./img/version1/calcul_affinite.png> <./img/version1/calcul_affinite_csv.pn
-g>]
-<img/version1/execution_jar.png, id=222, 392.667pt x 177.0615pt>
-File: img/version1/execution_jar.png Graphic file (type png)
-<use img/version1/execution_jar.png>
-Package pdftex.def Info: img/version1/execution_jar.png  used on input line 212
-.
-(pdftex.def)             Requested size: 315.51808pt x 142.26378pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 220.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [7 <./img/version1/execution_jar.png>]
-<img/version2/exemple_appui.png, id=229, 872.50969pt x 199.49532pt>
-File: img/version2/exemple_appui.png Graphic file (type png)
-<use img/version2/exemple_appui.png>
-Package pdftex.def Info: img/version2/exemple_appui.png  used on input line 229
-.
-(pdftex.def)             Requested size: 373.32129pt x 85.35826pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 254.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 213.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [8
 
- <./img/version2/exemple_appui.png>]
+]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 298.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [9]
-\openout8 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.lis
-ting'.
-
-
-(S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.listing)
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 369.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 215.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
 
-[10]
-Overfull \vbox (6.0016pt too high) has occurred while \output is active []
-
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 369.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-
-[11]
-<img/version2/matrice_ens1.png, id=284, 316.18124pt x 127.97812pt>
-File: img/version2/matrice_ens1.png Graphic file (type png)
-<use img/version2/matrice_ens1.png>
-Package pdftex.def Info: img/version2/matrice_ens1.png  used on input line 397.
-
-(pdftex.def)             Requested size: 351.49603pt x 142.26378pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 400.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [12 <./img/version2/matrice_ens1.png>]
-<img/version2/jar_ens1.png, id=291, 233.37187pt x 126.4725pt>
-File: img/version2/jar_ens1.png Graphic file (type png)
-<use img/version2/jar_ens1.png>
-Package pdftex.def Info: img/version2/jar_ens1.png  used on input line 403.
-(pdftex.def)             Requested size: 262.5142pt x 142.26378pt.
-<img/version2/matrice_ens2.png, id=292, 350.05782pt x 124.96687pt>
-File: img/version2/matrice_ens2.png Graphic file (type png)
-<use img/version2/matrice_ens2.png>
-Package pdftex.def Info: img/version2/matrice_ens2.png  used on input line 414.
-
-(pdftex.def)             Requested size: 398.55193pt x 142.26378pt.
-<img/version2/jar_ens2.png, id=293, 235.63031pt x 125.71968pt>
-File: img/version2/jar_ens2.png Graphic file (type png)
-<use img/version2/jar_ens2.png>
-Package pdftex.def Info: img/version2/jar_ens2.png  used on input line 420.
-(pdftex.def)             Requested size: 186.64566pt x 99.58464pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 421.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [13 <./img/version2/jar_ens1.png> <./img/version2/matrice_ens2.png>]
-<img/version2/matrice_ens1ens2.png, id=300, 590.95781pt x 188.20313pt>
-File: img/version2/matrice_ens1ens2.png Graphic file (type png)
-<use img/version2/matrice_ens1ens2.png>
-Package pdftex.def Info: img/version2/matrice_ens1ens2.png  used on input line 
-432.
-(pdftex.def)             Requested size: 312.70117pt x 99.58464pt.
-<img/version2/jar_ens1ens2.png, id=301, 424.58624pt x 214.55156pt>
-File: img/version2/jar_ens1ens2.png Graphic file (type png)
-<use img/version2/jar_ens1ens2.png>
-Package pdftex.def Info: img/version2/jar_ens1ens2.png  used on input line 434.
-
-(pdftex.def)             Requested size: 394.14847pt x 199.16928pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 440.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [14 <./img/version2/jar_ens2.png> <./img/version2/matrice_ens1ens2.png> <./img
-/version2/jar_ens1ens2.png>]
-File: img/version2/jar_ens1ens2.png Graphic file (type png)
-<use img/version2/jar_ens1ens2.png>
-Package pdftex.def Info: img/version2/jar_ens1ens2.png  used on input line 455.
-
-(pdftex.def)             Requested size: 394.14847pt x 199.16928pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 463.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [15]
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 484.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [16]
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 520.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-
-[17
+[9
 
 ]
-<img/version3/ensemble_1_et_2.png, id=322, 1063.5735pt x 388.45125pt>
-File: img/version3/ensemble_1_et_2.png Graphic file (type png)
-<use img/version3/ensemble_1_et_2.png>
-Package pdftex.def Info: img/version3/ensemble_1_et_2.png  used on input line 5
-26.
-(pdftex.def)             Requested size: 389.52374pt x 142.26378pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 542.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [18 <./img/version3/ensemble_1_et_2.png>]
-\openout8 = `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.lis
-ting'.
+runsystem(latexminted cleantemp  --timestamp 20250518122246 79CA5A52EE685D089AF
+8FAA36AEBB2A2)...disabled (restricted).
 
-
-(S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.listing)
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 581.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
-
-[19]
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 587.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [20]
-<img/version3/matrice_ens1.png, id=368, 281.25075pt x 123.46124pt>
-File: img/version3/matrice_ens1.png Graphic file (type png)
-<use img/version3/matrice_ens1.png>
-Package pdftex.def Info: img/version3/matrice_ens1.png  used on input line 598.
-
-(pdftex.def)             Requested size: 324.10101pt x 142.26378pt.
-<img/version3/jar_ens1.png, id=369, 244.5135pt x 123.46124pt>
-File: img/version3/jar_ens1.png Graphic file (type png)
-<use img/version3/jar_ens1.png>
-Package pdftex.def Info: img/version3/jar_ens1.png  used on input line 604.
-(pdftex.def)             Requested size: 281.76663pt x 142.26378pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 605.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [21 <./img/version3/matrice_ens1.png>]
-<img/version3/matrice_ens2.png, id=375, 351.714pt x 127.677pt>
-File: img/version3/matrice_ens2.png Graphic file (type png)
-<use img/version3/matrice_ens2.png>
-Package pdftex.def Info: img/version3/matrice_ens2.png  used on input line 616.
-
-(pdftex.def)             Requested size: 391.90985pt x 142.26378pt.
-<img/version3/jar_ens2.png, id=376, 243.91125pt x 122.859pt>
-File: img/version3/jar_ens2.png Graphic file (type png)
-<use img/version3/jar_ens2.png>
-Package pdftex.def Info: img/version3/jar_ens2.png  used on input line 622.
-(pdftex.def)             Requested size: 282.46829pt x 142.26378pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 623.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [22 <./img/version3/jar_ens1.png> <./img/version3/matrice_ens2.png>]
-<img/version3/matrice_ens1ens2.png, id=383, 561.297pt x 189.70876pt>
-File: img/version3/matrice_ens1ens2.png Graphic file (type png)
-<use img/version3/matrice_ens1ens2.png>
-Package pdftex.def Info: img/version3/matrice_ens1ens2.png  used on input line 
-634.
-(pdftex.def)             Requested size: 294.65108pt x 99.58464pt.
-<img/version3/jar_ens1ens2.png, id=384, 440.24475pt x 206.57175pt>
-File: img/version3/jar_ens1ens2.png Graphic file (type png)
-<use img/version3/jar_ens1ens2.png>
-Package pdftex.def Info: img/version3/jar_ens1ens2.png  used on input line 636.
-
-(pdftex.def)             Requested size: 424.48422pt x 199.16928pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 637.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [23 <./img/version3/jar_ens2.png> <./img/version3/matrice_ens1ens2.png>]
-<img/version3/group_by_scans.png, id=391, 287.27325pt x 186.09525pt>
-File: img/version3/group_by_scans.png Graphic file (type png)
-<use img/version3/group_by_scans.png>
-Package pdftex.def Info: img/version3/group_by_scans.png  used on input line 64
-7.
-(pdftex.def)             Requested size: 307.45386pt x 199.16928pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 650.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [24 <./img/version3/jar_ens1ens2.png> <./img/version3/group_by_scans.png>]
-<img/version3/global_stats.png, id=399, 281.25075pt x 51.19125pt>
-File: img/version3/global_stats.png Graphic file (type png)
-<use img/version3/global_stats.png>
-Package pdftex.def Info: img/version3/global_stats.png  used on input line 652.
-
-(pdftex.def)             Requested size: 312.66408pt x 56.9055pt.
-File: logos/logo_ECL.jpg Graphic file (type jpg)
-<use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 663.
-(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [25 <./img/version3/global_stats.png>]
-runsystem(latexminted cleantemp  --timestamp 20250516114521 FBABBFBF33CD0C54223
-231A2B7695C4C)...disabled (restricted).
-
-
-(S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version1.aux)
+ (S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
-
-
-LaTeX Warning: There were multiply-defined labels.
-
-Package rerunfilecheck Info: File `S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rappo
-rt-Graphe-Version1.out' has not changed.
-(rerunfilecheck)             Checksum: 9FEFA15480A0F9B70E957209AE74716C;3721.
+Package rerunfilecheck Info: File `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rappor
+t.out' has not changed.
+(rerunfilecheck)             Checksum: 206A91A8F4FCA354AE2ABFC5B15E9627;733.
  ) 
 Here is how much of TeX's memory you used:
- 42767 strings out of 474485
- 926580 string characters out of 5744678
- 2232542 words of memory out of 5000000
- 64304 multiletter control sequences out of 15000+600000
- 575384 words of font info for 68 fonts, out of 8000000 for 9000
+ 47111 strings out of 474485
+ 1015019 string characters out of 5744678
+ 2048542 words of memory out of 5000000
+ 68657 multiletter control sequences out of 15000+600000
+ 573530 words of font info for 65 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 125i,17n,121p,804b,1789s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx20
-74.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ec
-bi1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
-0\tcti1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/d
-pi600\tcrm1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
-ec/dpi600\ecrm0600.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
-pen/ec/dpi600\eccc1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/j
-knappen/ec/dpi600\ecbx1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfo
+ 125i,16n,121p,614b,1746s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm12
+00.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ec
+rm0600.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
+0\eccc1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/d
+pi600\ecbx1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
+ec/dpi600\ecrm1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
+pen/ec/dpi600\ecbx1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/j
+knappen/ec/dpi600\ecbx1728.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/ljfo
 ur/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts/pk/
-ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts
-/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\lab\AppData\Local\MiKTeX\f
-onts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\lab\AppData\Local\MiKT
-eX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1440.pk> <C:\Users\lab\AppData\Local\
-MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\lab\AppData\Lo
-cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi1440.pk> <C:\Users\lab\AppDat
-a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\lab\Ap
-pData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1728.pk> <C:\Users\la
-b\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc2074.pk>
-Output written on S2-C_SAE2.02_ZHENG-ZAVADSKIYI-LAVOGIEZ_Rapport-Graphe-Version
-1.pdf (26 pages, 669588 bytes).
+ljfour/jknappen/ec/dpi600\eccc1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\fonts
+/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\lab\AppData\Local\MiKTeX\f
+onts/pk/ljfour/jknappen/ec/dpi600\ecbi1440.pk> <C:\Users\lab\AppData\Local\MiKT
+eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\lab\AppData\Local\
+MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1728.pk> <C:\Users\lab\AppData\Lo
+cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc2074.pk>
+Output written on S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v1-rapport.pdf (10 pages, 
+215907 bytes).
 PDF statistics:
- 924 PDF objects out of 1000 (max. 8388607)
- 177 named destinations out of 1000 (max. 500000)
- 326 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 581 PDF objects out of 1000 (max. 8388607)
+ 78 named destinations out of 1000 (max. 500000)
+ 242 words of extra memory for PDF output out of 10000 (max. 10000000)
 
