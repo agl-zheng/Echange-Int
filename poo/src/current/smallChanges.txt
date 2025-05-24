@@ -30,3 +30,5 @@ Fonctionnement de la lecture CSV. Il y a les toString à fix mais c'est vrmt min
 
 Fix toString avec pas de ; à la fin avec gestion i et size assez court.
 Constructeur avec criteriaValues qui vérifie chaque critère individuellement.
+
+À faire ensuite : résultat à exporter en CSV, on va utiliser exchange.

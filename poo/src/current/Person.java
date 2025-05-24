@@ -23,7 +23,8 @@ public class Person {
     // Liste contennant les passions 
     private ArrayList<String> hobbies;
     
-    // Constructeur de Person avec nom et prénom
+    // CONSTRUCTORS
+
     public Person(String firstName, String lastName) {
         this(firstName, lastName, new HashMap<Criteria, String>(), new ArrayList<String>());
     }
@@ -50,6 +51,8 @@ public class Person {
         this.meetingSpecificCountryRules();
     }
 
+    // "SETTERS"
+
     // Associer une valeur à un critère
     public void addCriteriaValue(Criteria criteria, String value) {
         if (Criteria.isCriteriaTypeValid(criteria, value) && Criteria.isCriteriaValueValid(criteria, value)) {
@@ -65,6 +68,8 @@ public class Person {
         this.hobbies.add(criteria);
     }
 
+    // GETTERS
+
     // Récupérer la valeur d'un critère
     public String getCriteriaValue(Criteria criteria) {
         return this.criteriaValues.get(criteria);
@@ -74,6 +79,8 @@ public class Person {
     public ArrayList<String> getHobbies(){
         return this.hobbies;
     }
+
+    // DISPLAY
 
     // Renvoie sous la forme d'une chaine de caractères les critères et les valeurs de la Person
     public String criteriaToString(){
@@ -110,11 +117,15 @@ public class Person {
     public String toString(){
         return "This is the person n°" + this.ID + " :\n" +
                 "[" +
-                "firstName='" + this.firstName + '\'' +
-                ", lastName='" + this.lastName + '\'' +
-                ", \ncriteriaValues : " + this.criteriaToString() +
-                ", \nhobbies :" + this.hobbiesToString() +
+                "firstName: '" + this.firstName + '\'' +
+                ", lastName: '" + this.lastName + '\'' +
+                ", \ncriteriaValues: " + this.criteriaToString() +
+                ", \nhobbies: " + this.hobbiesToString() +
                 ']';
+    }
+
+    public String tinyToString() {
+        return this.firstName + " " + this.lastName + " (ID: " + this.ID + ")";
     }
 
     // La gestion de la validité se trouve dans l'enum Criteria

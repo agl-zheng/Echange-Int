@@ -6,6 +6,8 @@ public class Exchange {
     private Person host;
     private Person guest;
     private String libelle;
+
+    private int affinityScore ;
     
 
     // Constructeurs surchargés
@@ -59,6 +61,16 @@ public class Exchange {
         return true;
     }
 
+    // Évalue l'affinité entre le host et le guest
+    // Cette méthode se base sur la version 3 des graphes.
+    // Elle est adaptée du Python.
+
+    public int evaluateAffinity() {
+        // Logique fonction à faire
+
+        return this.affinityScore ;
+    }
+
     // Certains pays ont des règles spécifiques
     // Par exemple, un étudiant français doit avoir au moins un critère satisfait avec 
     // son pair car sinon le risque de cassure ets trop important.
@@ -77,24 +89,18 @@ public class Exchange {
         return commonHobbies;
     }
 
-    // Obsolète
-    // public String isThereSpecificCountryRules() {
-    //     this.rules.add(this.host.meetingSpecificCountryRules());
-    //     this.rules.add(this.guest.meetingSpecificCountryRules());
-    // }
-
+    // DISPLAY
     @Override
     public String toString() {
+        String res = "In the exchange featuring [" +
+                    "host: " + this.host.tinyToString() +
+                    ", guest: " + this.guest.tinyToString() ;
         if (this.libelle != null && !this.libelle.isEmpty()) {
-            return "Exchange{" +
-                    "host=" + this.host +
-                    ", guest=" + this.guest +
-                    ", libelle='" + this.libelle + '\'' +
-                    '}';
+            res+=", libelle: '" + this.libelle + '\'' +
+                    ']';
+        } else {
+            res += ']';
         }
-        return "Exchange{" +
-                "host=" + this.host +
-                ", guest=" + this.guest +
-                '}';
+        return res+= ", the affinity score is: " + this.affinityScore + ".";
     }
 }

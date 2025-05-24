@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+// Cette classe gère les personnes à partir d'un fichier CSV.
+// Elle n'a pas de constructeur.
+
 public class PeopleManager {
     List<Person> people = new ArrayList<Person>();
 
@@ -19,7 +22,7 @@ public class PeopleManager {
 
     // Version IA, refaire pour réviser CTP !
     public void readCSV() {
-        try (BufferedReader br = new BufferedReader(new FileReader(PersonHandler.myFilePath))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(PeopleManager.myFilePath))) {
             String headerLine = br.readLine();
             if (headerLine == null) return; // le fichier est vide
             String[] headers = headerLine.split(",");
