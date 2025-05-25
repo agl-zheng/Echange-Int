@@ -10,8 +10,8 @@ public class Exchange {
     private Person guest;
     private String libelle;
 
-    private int affinityScore ;
-    
+    private double affinityScore ;
+    private static final double DEFAULT_AFFINITY_SCORE = 10.0;
 
     // CONSTRUCTORS 
     public Exchange(Person host, Person guest) {
@@ -66,9 +66,9 @@ public class Exchange {
     // Cette méthode se base sur la version 3 des graphes.
     // Elle est adaptée du Python.
 
-    public int evaluateAffinity() {
+    public void evaluateAffinity() {
         // Logique fonction à faire
-        this.affinityScore = 10 ;
+        this.affinityScore = DEFAULT_AFFINITY_SCORE;
 
         // Gestion critère de type "boolean"
         // si c'est true, un critère n'est pas respecté donc on pénalise le score
@@ -103,7 +103,10 @@ public class Exchange {
             }
             this.affinityScore += (int) Math.round(scoreAge * 10); // pondération arbitraire
         }
-        return this.affinityScore ;
+
+        // Lowering the score based on the number of common hobbies on a progressive scale
+        // The more common hobbies, the lower the score
+        this.affinityScore *= Math.pow(0.85, this.countCommonHobbies());
     }
 
     // Certains pays ont des règles spécifiques

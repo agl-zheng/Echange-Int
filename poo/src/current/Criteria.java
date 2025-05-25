@@ -16,13 +16,28 @@ public enum Criteria {
     NEED_ONE_HOBBY('B');
 
     private final char type; // Type du critère : 'B', 'T', 'N', ou 'D'
+    private double ratio ;
 
     Criteria(char type) {
         this.type = type;
+        this.ratio = 1.0; // Valeur par défaut
+    }
+
+    Criteria(char type, double ratio) {
+        this.type = type;
+        this.ratio = ratio;
     }
 
     public char getType() {
         return this.type;
+    }
+
+    public double getRatio() {
+        return this.ratio;
+    }
+
+    public void setRatio(double ratio) {
+        this.ratio = ratio;
     }
 
     // Gestion validité

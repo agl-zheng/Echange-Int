@@ -12,9 +12,10 @@ public class ArbitraryTest {
 
         Person bob = new Person("Bob", "Marley");
         Exchange e1 = new Exchange(alice, bob);
-        System.out.println(e1.toString());
         System.out.println(e1);
         bob.setLastName("Dupont");
+        bob.addHobby("Reggae");
+        alice.addHobby("Reggae");
         System.out.println(e1);
 
         // On voit que l'échange est dynamique et la personne changéee dans sa classe l'est aussi dans l'échange.
