@@ -30,3 +30,14 @@ Fonctionnement de la lecture CSV. Il y a les toString à fix mais c'est vrmt min
 
 Fix toString avec pas de ; à la fin avec gestion i et size assez court.
 Constructeur avec criteriaValues qui vérifie chaque critère individuellement.
+
+À faire ensuite : résultat à exporter en CSV, on va utiliser exchange.
+
+b 25 05 2025
+Aujourd'hui je fais l'affinité.
+Ajout dans le test arbitraire d'une démo
+On choisit d'appeler la méthode evaluateAffinity à chaque toString car il n'y a pas de raison d'afficher le score en dehors de ça.
+De ce fait on ne doit pas l'appeler à chaque fois.
+
+Ensuite pour les critères de contraintes booléens ; l'idée c'est de modifier leur impact avec un coefficient.
+Je pense qu'il faut le mettre dans les Criteria de base à 1.00 en double, car en ihm il peut être changé.

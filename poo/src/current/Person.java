@@ -5,25 +5,36 @@ import java.util.Map;
 import java.util.Set;
 import java.util.ArrayList;
 
-// Qu'est-ce qu'une personne ?
-// Une personne est un hôte ou un invité dans un échange, qui peut être l'un ou l'autre.
+// What is a person?
+// A person is a host or a guest in an exchange, who can be either one.
 
 public class Person {
-    // Nom et prénom
-    private static int cpt = 0; // Compteur pour les IDs uniques
-    private final int ID = cpt++; // ID unique pour chaque personne
+    // ATTRIBUTES
+    private static int cpt = 0; // Unique ID counter for each person
+
+    private final int ID = cpt++; // Unique and final ID for each person
+
+    // First name and last name of the person
     private String firstName;
     private String lastName;
 
-    // La date de naissance est stockée dans les critères
+    // Birth date is stored as a String in the format "dd/MM/yyyy" in the Criterias.
 
-    // Dictionnaire de critères associés à leur valeur stockée en chaîne de caractère
+    // Criteria values are stored in a map, where the key is the Criteria enum
+    // and the value is a String representing the value associated with that criteria.
     private Map<Criteria, String> criteriaValues;
 
-    // Liste contennant les passions 
+    // Hobbies list
     private ArrayList<String> hobbies;
     
     // CONSTRUCTORS
+
+    // Chained constructors to allow flexibility in instantiation
+
+    // Case where no parameters are given
+    public Person() {
+        this("Unknown", "Unknown", new HashMap<Criteria, String>(), new ArrayList<String>());
+    }
 
     public Person(String firstName, String lastName) {
         this(firstName, lastName, new HashMap<Criteria, String>(), new ArrayList<String>());
@@ -53,36 +64,52 @@ public class Person {
 
     // "SETTERS"
 
-    // Associer une valeur à un critère
+    // Changing the first name and last name of the person
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    // Associating a criteria with a value in the criteriaValues map.
     public void addCriteriaValue(Criteria criteria, String value) {
+        value = value.toLowerCase();
+        // Transforming "yes" and "no" to "true" and "false"
+        // for boolean criterias
+        if (value.equals("yes")) value = "true" ;
+        else if (value.equals("no")) value = "false" ;
+
         if (Criteria.isCriteriaTypeValid(criteria, value) && Criteria.isCriteriaValueValid(criteria, value)) {
             this.criteriaValues.put(criteria, value);
         }
         if (criteria == Criteria.COUNTRY_OF_ORIGIN) {
-            this.meetingSpecificCountryRules(); // On vérifie les règles spécifiques au pays
+            this.meetingSpecificCountryRules(); // Verifying the specific country rules
         }
     }
     
-    //Ajout un nouveau hobbies
+    // Adding a new hobby
     public void addHobby(String criteria) {
         this.hobbies.add(criteria);
     }
 
     // GETTERS
 
-    // Récupérer la valeur d'un critère
+    // Get the value associated with a specific criteria
     public String getCriteriaValue(Criteria criteria) {
         return this.criteriaValues.get(criteria);
     }
     
-    // Renvoie la liste des hobbies
+    // Returning hobbies
     public ArrayList<String> getHobbies(){
         return this.hobbies;
     }
 
     // DISPLAY
 
-    // Renvoie sous la forme d'une chaine de caractères les critères et les valeurs de la Person
+    // Displaying the criterias as a list of key-value pairs
     public String criteriaToString(){
         String res = "[";
         Set<Criteria> criteriaKeys= this.criteriaValues.keySet();
@@ -91,13 +118,14 @@ public class Person {
             res += crit +" : " + this.criteriaValues.get(crit);
             if (i < criteriaKeys.size()-1) {
                 res += " ; ";
-                // Le dernier critère n'a pas de point virgule
+                // Last hobby does not have a semicolon
             }
             i++;
         }
         return res + "]"; 
     }
 
+    // Displaying the hobbies as a list of key-value pairs
     public String hobbiesToString(){
         String res = "[";
         int i = 0 ;
@@ -105,14 +133,15 @@ public class Person {
             res += hobby ;
             if (i < this.hobbies.size()-1) {
                 res += " ; ";
-                // Le dernier hobby n'a pas de point virgule
+                // Last hobby does not have a semicolon
             }
             i++;
         }
         return res + "]"; 
     }
 
-    // Modélisation de la personne
+    // Displaying the person as a a string, calling the criteria and hobbies toString methods
+    // This is the main method to display a person
     @Override
     public String toString(){
         return "This is the person n°" + this.ID + " :\n" +
@@ -124,14 +153,16 @@ public class Person {
                 ']';
     }
 
+    // A shorter version of the toString method, for quick display (used in Exchange)
     public String tinyToString() {
         return this.firstName + " " + this.lastName + " (ID: " + this.ID + ")";
     }
 
-    // La gestion de la validité se trouve dans l'enum Criteria
+    // Validity check methods may be found in the Criteria class as static methods 
 
+    // Checking if there is an incoherence in the criteria
+    // For example, if the person has an animal and is allergic to it
     public boolean isThereIncoherence() {
-        // On vérifie si la personne a un animal et est allergique
         String hostHasAnimal = this.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
         String guestAllergy = this.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
 
@@ -141,8 +172,8 @@ public class Person {
         return false;
     }
 
-    // Cette méthode change les critères en fonction du pays
-    // Elle doit être appelée à chaque fois qu'on change un critère (constructeur, ajout)
+    // This method checks if the person has a specific criteria depending of its country
+    // It has to be called each time the country of origin is set or changed
     public void meetingSpecificCountryRules() {
         try {
             String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN).toUpperCase();
@@ -150,7 +181,7 @@ public class Person {
                 this.addCriteriaValue(Criteria.NEED_ONE_HOBBY, "true");
             }
         } catch (NullPointerException e) {
-            // Si le pays n'est pas défini, on ne fait rien, ce n'est pas vraiment une erreur
+            // If the country of origin is not set, we do nothing as it is not really an error
         }
     }
 }
