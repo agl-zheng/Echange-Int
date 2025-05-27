@@ -1,0 +1,42 @@
+    public List<Exchange> getBestExchanges() {
+        List<Exchange> bestExchanges = new ArrayList<Exchange>();
+        List<Person> hostPersons = new ArrayList<Person>();
+        List<Person> guestPersons = new ArrayList<Person>();
+        // Adding the persons to the lists
+        for (Exchange e : exchanges) {
+            if (e.getHost().getCountry().equals(this.hostCountry)) {
+                hostPersons.add(e.getHost());
+            }
+            if (e.getGuest().getCountry().equals(this.guestCountry)) {
+                guestPersons.add(e.getGuest());
+            }
+        }
+
+        double minSum = Double.MAX_VALUE;
+        List<Exchange> bestExchangesTemp = new ArrayList<Exchange>();
+        for (int hostIdx = 0 ; hostIdx < hostPersons.size() ; hostIdx++) {
+            List<Integer> usedHostIdx = new ArrayList<Integer>();
+            List<Integer> usedGuestIdx = new ArrayList<Integer>();
+            for (int guestIdx = 0 ; guestIdx < guestPersons.size() ; guestIdx++) {
+                if (usedHostIdx.contains(hostIdx) || usedGuestIdx.contains(guestIdx)) {
+                    continue; // Skip if this host or guest has already been used
+                }
+                Exchange e = new Exchange(hostPersons.get(hostIdx), guestPersons.get(guestIdx));
+                e.evaluateAffinity();
+                double currentSum = e.evaluateAffinity();
+                
+                // Check if this exchange is better than the best found so far
+                if (currentSum < minSum) {
+                    minSum = currentSum;
+                    bestExchangesTemp.clear(); // Clear previous best exchanges
+                    bestExchangesTemp.add(e); // Add the new best exchange
+                } else if (currentSum == minSum) {
+                    bestExchangesTemp.add(e); // Add to the list of best exchanges
+                }
+                
+                usedHostIdx.add(hostIdx);
+                usedGuestIdx.add(guestIdx);
+            }
+        }
+        return bestExchangesTemp;
+    }

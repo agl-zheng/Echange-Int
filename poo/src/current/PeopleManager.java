@@ -83,13 +83,6 @@ public class PeopleManager {
         }
     }
 
-    public static void displayPeople(List<Person> people) {
-        for (Person p : people) {
-            System.out.println("-------------------------------------------------------------------------");
-            System.out.println(p);
-        }
-    }
-
     // SORTING
 
     public void sortByCountry() {
@@ -115,43 +108,36 @@ public class PeopleManager {
         }   
     }
 
+    public void createVisits() {
+        for (Map.Entry<String, String> entry : this.countriesAssociations.entrySet()) {
+            String guestCountry = entry.getKey();
+            String hostCountry = entry.getValue();
+
+            List<Person> guestPersons = this.peopleByCountry.get(guestCountry);
+            List<Person> hostPersons = this.peopleByCountry.get(hostCountry);
+
+            if (guestPersons != null && hostPersons != null) {
+                CountryVisit visit = new CountryVisit(guestCountry, hostCountry);
+                visit.addGuests(guestPersons);
+                visit.addHosts(hostPersons);
+                this.countriesVisits.add(visit);
+            }
+        }
+    }
+
     // ASSOCIATING SCORES
 
     // Exchange associated to an affinity score
     // we'll try any exchange possible, in a bruteforce logic
 
     // Associating scores from a guest country to a host country
+    // MATCHING
 
-    public void associateScores() {
-        try {
-            for (String country1 : this.countriesAssociations.keySet()) {
-                String country2 = this.countriesAssociations.get(country1);
-                if (country2 == null || country2.isEmpty()) continue; // Skip if no host country
-
-                List<Person> guests = peopleByCountry.get(country1);
-                List<Person> hosts = peopleByCountry.get(country2);
-
-                if (guests == null || hosts == null) continue; // Skip if no guests or hosts
-
-                // Once we arrived here, we are sure there will be some people
-
-                CountryVisit visit = new CountryVisit(country1, country2);
-
-                for (Person guest : guests) {
-                    for (Person host : hosts) {
-                        Exchange e = new Exchange(host, guest);
-                        // The score is stored in the exchange object, no need for a separate variable
-                        e.evaluateAffinity();
-                        visit.addExchange(e);
-                    }
-                }
-                this.countriesVisits.add(visit);
-            }         
-        } catch (NullPointerException e) {
-            System.out.println("One of the countries is associated to a null value : " + e.getMessage());
-        } catch (Exception e) {
-            System.out.println("Error while associating the scores : " + e.getMessage());
+    // DISPLAY
+        public static void displayPeople(List<Person> people) {
+        for (Person p : people) {
+            System.out.println("-------------------------------------------------------------------------");
+            System.out.println(p);
         }
     }
-    // MATCHING
 }
