@@ -13,19 +13,28 @@ public enum Criteria {
     GENDER('T'),
     BIRTH_DATE('D'),
     COUNTRY_OF_ORIGIN('T'),
-    NEED_ONE_HOBBY('B');
+    NEED_ONE_HOBBY('B', true);
 
     private final char type; // Type du critère : 'B', 'T', 'N', ou 'D'
     private double ratio ;
+    public boolean isMandatory = false; 
 
     Criteria(char type) {
-        this.type = type;
-        this.ratio = 1.0; // Valeur par défaut
+        this(type, 1.0);
     }
 
     Criteria(char type, double ratio) {
+        this(type,ratio,false);
+    }
+
+    Criteria(char type, boolean isMandatory) {
+        this(type, 1.0, isMandatory);
+    }
+
+    Criteria(char type, double ratio, boolean isMandatory) {
         this.type = type;
         this.ratio = ratio;
+        this.isMandatory = isMandatory;
     }
 
     public char getType() {
@@ -67,6 +76,7 @@ public enum Criteria {
                     return false;
                 }
             case 'D':
+                return value.matches("\\d{4}-\\d{2}-\\d{2}"); // Format de date attendu : yyyy-MM-dd
         }
         return false;
     }
@@ -77,7 +87,7 @@ public enum Criteria {
         if(criteria==Criteria.PAIR_GENDER || criteria==Criteria.GENDER) return value.equals("male") || value.equals("female") || value.equals("other");
         if(criteria==Criteria.BIRTH_DATE) {
             try {   //Cette partie gestion d'excception est plutôt à mettre lors de l'entrée des données.
-                return LocalDate.now().minusYears(18).isAfter((LocalDate.parse(value)));
+                return LocalDate.now().minusYears(30).isBefore((LocalDate.parse(value)));
             } catch (DateTimeParseException e) {
                 System.out.println("Format invalide, utilisez le format suivant : yyyy-MM-dd."); 
                 return false;

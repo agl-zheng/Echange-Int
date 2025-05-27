@@ -10,13 +10,20 @@ import java.util.ArrayList;
 
 public class Person {
     // ATTRIBUTES
-    private static int cpt = 0; // Unique ID counter for each person
+    private static int cpt = 1; // Unique ID counter for each person
 
     private final int ID = cpt++; // Unique and final ID for each person
 
     // First name and last name of the person
     private String firstName;
     private String lastName;
+
+    // Availability of the person for an exchange
+    // May be set to false if the person is injured, sick, or has a personal issue
+    private boolean isAvailable = true ; 
+
+    // Matched in the lowest weight graph
+    private boolean isMatched = false ; 
 
     // Birth date is stored as a String in the format "dd/MM/yyyy" in the Criterias.
 
@@ -105,6 +112,28 @@ public class Person {
     // Returning hobbies
     public ArrayList<String> getHobbies(){
         return this.hobbies;
+    }
+
+    public int getID() {
+        return this.ID;
+    }
+
+    public String getCountry() {
+        // Returns the country of origin of the person
+        String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
+        if (country != null) {
+            return country.toLowerCase();
+        }
+        return "???"; // Default value if no country is set
+    }
+
+    public String getShortCountry() {
+        // Returns the first two letters of the country of origin
+        String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
+        if (country != null && country.length() >= 2) {
+            return country.substring(0, 3).toUpperCase();
+        }
+        return "???"; // Default value if no country is set
     }
 
     // DISPLAY

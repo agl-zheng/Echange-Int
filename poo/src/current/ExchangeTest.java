@@ -10,95 +10,51 @@ public class ExchangeTest {
 
     private Person alice;
     private Person bob;
-    private Exchange exchange;
+    private Exchange e1;
 
     @BeforeEach
     public void initTest() {
         alice = new Person("Astana", "Nur-sultan");
         bob = new Person("Bob", "Marley");
-        exchange = new Exchange(alice, bob);
+        e1 = new Exchange(alice, bob);
     }
 
     @Test
-    public void testIncompatibleDueToAnimalAllergy() {
-        alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
-        bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "true");
+    public void testTheyLikeMusic() {
+        e1.evaluateAffinity();
+        assertTrue(e1.getAffinityScore()==10.0);
 
-        assertFalse(exchange.isCompatible());
+        bob.addHobby("Reggae");
+        alice.addHobby("Reggae");
+        e1.evaluateAffinity();
+        assertTrue(e1.getAffinityScore()==8.5);
     }
 
     @Test
-    public void testIncompatibleDueToGenderPreference() {
-        alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "false");
-        bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "false");
-        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Female");
-        bob.addCriteriaValue(Criteria.GENDER, "Male");
+    public void testOneHobby() {
+        alice.addCriteriaValue(Criteria.COUNTRY_OF_ORIGIN, "France");
+        e1.evaluateAffinity();
+        assertTrue(e1.getAffinityScore()==1020.0);
 
-        assertFalse(exchange.isCompatible());
+        bob.addHobby("Jamaica");
+        alice.addHobby("Jamaica");
+        e1.evaluateAffinity();
+        assertTrue(e1.getAffinityScore()==8.5);
     }
 
     @Test
-    public void testIncompatibleDueToNonCommonHobby() {
-        alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "false");
-        bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "false");
-        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Female");
-        bob.addCriteriaValue(Criteria.GENDER, "Female");
-        alice.addCriteriaValue(Criteria.NEED_ONE_HOBBY, "true");
-        bob.addCriteriaValue(Criteria.NEED_ONE_HOBBY, "true");
+    public void testGender() {
+        alice.addCriteriaValue(Criteria.PAIR_GENDER, "female");
+        bob.addCriteriaValue(Criteria.GENDER, "male");
+        e1.evaluateAffinity();
+        assertTrue(e1.getAffinityScore()==15.0);
 
-        alice.addHobby("FootBall");
-        bob.addHobby("Read");
+        bob.addCriteriaValue(Criteria.PAIR_GENDER, "male");
+        e1.evaluateAffinity();
+        assertTrue(e1.getAffinityScore()==22.5);
 
-        assertFalse(exchange.isCompatible());
-
-        alice.addHobby("BasketBall");
-        bob.addHobby("BasketBall");
-
-
-        assertTrue(exchange.isCompatible());
-    }
-
-    @Test
-    public void testCompatibleCriteria() {
-        alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "false");
-        bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "false");
-        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Male");
-        bob.addCriteriaValue(Criteria.GENDER, "Male");
-
-        assertTrue(exchange.isCompatible());
-    }
-
-    //TODO:Refaire/suppr le test il faut les autres Criteria
-    // @Test
-    // public void testNoCriteriaSet() {
-    //     // Aucun critère pour Alice et Bob
-    //     assertTrue(exchange.isCompatible());
-    // }
-
-    //TODO:Refaire/suppr le test il faut les autres Criteria
-    // @Test
-    // public void testPartialCriteriaSet() {
-    //     alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "false");
-    //     // Bob n'a pas de critère
-    //     assertTrue(exchange.isCompatible());
-    // }
-
-    @Test
-    public void testMultipleIncompatibleCriteria() {
-        alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
-        bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "true");
-        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Female");
-        bob.addCriteriaValue(Criteria.GENDER, "Male");
-
-        assertFalse(exchange.isCompatible());
-    }
-
-    @Test
-    public void testCompatibleWithAdditionalCriteria() {
-        alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "false");
-        bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "false");
-        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Male");
-        bob.addCriteriaValue(Criteria.GENDER, "Male");
-        assertTrue(exchange.isCompatible());
+        bob.addCriteriaValue(Criteria.GENDER, "female");
+        e1.evaluateAffinity();
+        assertTrue(e1.getAffinityScore()==15.0);
     }
 }
