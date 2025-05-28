@@ -1,5 +1,6 @@
 package current;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -12,13 +13,24 @@ public class CountryVisit {
 
     private List<Person> guestPersons = new ArrayList<>();
     private List<Person> hostPersons = new ArrayList<>();
+
+    // Start and end dates of the exchange
+    private LocalDate start ;
+    private LocalDate end ;
     
     private List<Exchange> bestExchanges;
 
     // First argument is the guest country, second is the host country
     public CountryVisit(String guestCountry, String hostCountry) {
+        // Default duration is 7 days from today
+        this(guestCountry, hostCountry, LocalDate.now(), LocalDate.now().plusDays(7));
+    }
+
+    public CountryVisit(String guestCountry, String hostCountry, LocalDate start, LocalDate end) {
         this.guestCountry = guestCountry.toLowerCase();
         this.hostCountry = hostCountry.toLowerCase();
+        this.start = start;
+        this.end = end;
     }
 
     // "SETTERS"
@@ -60,6 +72,11 @@ public class CountryVisit {
 
         // n is the number of pairs to make (minimum of hosts and guests)
         int n = Math.min(hosts.size(), guests.size());
+        if (n > 10) {
+            System.out.println("Warning: Bruteforce method is not recommended for more than 10 hosts/guests due to performance issues.");
+            System.out.println("Therefore, the greedy method will be used instead. It does not guarantee the best matching, but is much faster.");
+            return this.getBestExchangesGreedy(); // Fallback to greedy method for large groups
+        }
         List<Exchange> best = null;
         double minSum = Double.MAX_VALUE;
 
@@ -117,12 +134,16 @@ public class CountryVisit {
                 }
             }
         }
-        System.out.println("Bruteforce Total Affinity: " + minSum);
+        // System.out.println("Bruteforce Total Affinity: " + minSum);
         this.bestExchanges = best;
         // Mark the matched persons as used
-        for (Exchange e : this.bestExchanges) {
-            e.getHost().setMatched(true);
-            e.getGuest().setMatched(true);
+        try {
+            for (Exchange e : this.bestExchanges) {
+                e.getHost().setMatched(true);
+                e.getGuest().setMatched(true);
+            }
+        } catch (NullPointerException e) {
+            System.out.println("Error while setting matched persons: " + e.getMessage());
         }
         return this.bestExchanges;
     }
@@ -174,6 +195,7 @@ public class CountryVisit {
                 if (usedHosts.contains(host)) continue;
                 for (Person guest : guestPersons) {
                     if (usedGuests.contains(guest)) continue;
+                    if (!host.canBeMatched() || !guest.canBeMatched()) continue; // Skip if either cannot be matched
                     Exchange e = new Exchange(host, guest);
                     double affinity = e.evaluateAffinity();
                     if (affinity < minAffinity) {
@@ -193,10 +215,37 @@ public class CountryVisit {
                 break; // no more possible pairs
             }
         }
-        double totalAffinity = result.stream().mapToDouble(Exchange::evaluateAffinity).sum();
-        System.out.println("Greedy Total Affinity: " + totalAffinity);
+        // double totalAffinity = result.stream().mapToDouble(Exchange::evaluateAffinity).sum();
+        // System.out.println("Greedy Total Affinity: " + totalAffinity);
         this.bestExchanges = result;
+        // Mark the matched persons as used
+            try {
+            for (Exchange e : this.bestExchanges) {
+                e.getHost().setMatched(true);
+                e.getGuest().setMatched(true);
+            }
+        } catch (NullPointerException e) {
+            System.out.println("Error while setting matched persons: " + e.getMessage());
+        }
         return this.bestExchanges;
     }
+
     // DISPLAY 
+    public String toString() {
+        this.getBestExchangesBruteforce(); // Ensure best exchanges are calculated before displaying
+        if (this.bestExchanges == null) {
+            this.bestExchanges = new ArrayList<>();
+        }
+        String res = "CountryVisit from " + this.guestCountry + " to " + this.hostCountry + "\n";
+        res+= "Start date: " + this.start + ", End date: " + this.end + "\n";
+        res+= "The best exchanges are:\n";
+        if (this.bestExchanges == null || this.bestExchanges.isEmpty()) {
+            res += "No exchanges found (yet?). This is probably because there are no people left available. \n";
+        } else {
+            for (Exchange e : this.bestExchanges) {
+                res += e.toBigString() + "\n";
+            }
+        }
+        return res ;
+    }
 }

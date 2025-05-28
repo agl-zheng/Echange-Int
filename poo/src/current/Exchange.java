@@ -1,18 +1,15 @@
 package current;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
-public class Exchange {
+public class Exchange implements Serializable{
     private Person host;
     private Person guest;
     private String libelle;
-
-    // Start and end dates of the exchange
-    private LocalDate start ;
-    private LocalDate end ;
 
     private double affinityScore = DEFAULT_AFFINITY_SCORE;
     private static final double DEFAULT_AFFINITY_SCORE = 10.0;
