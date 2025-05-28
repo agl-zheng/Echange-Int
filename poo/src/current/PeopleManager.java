@@ -97,7 +97,6 @@ public class PeopleManager {
     }
 
     // A country visiting another
-
     public void firstWillVisitSecond(String country1, String country2) {
         try {
             this.countriesAssociations.put(country1, country2);
@@ -108,6 +107,8 @@ public class PeopleManager {
         }   
     }
 
+    // Creating country visits based on the associations
+    // All the Person from the CSV File will be added to the country visit following the guest | host nature of their country in the visit
     public void createVisits() {
         for (Map.Entry<String, String> entry : this.countriesAssociations.entrySet()) {
             String guestCountry = entry.getKey();
@@ -125,13 +126,15 @@ public class PeopleManager {
         }
     }
 
-    // ASSOCIATING SCORES
-
-    // Exchange associated to an affinity score
-    // we'll try any exchange possible, in a bruteforce logic
-
-    // Associating scores from a guest country to a host country
-    // MATCHING
+    // GETTERS
+    public CountryVisit getCountryVisit(String country1, String country2) {
+        for (CountryVisit visit : this.countriesVisits) {
+            if (visit.getGuestCountry().equalsIgnoreCase(country1) && visit.getHostCountry().equalsIgnoreCase(country2)) {
+                return visit;
+            }
+        }
+        return null; // No visit found
+    }
 
     // DISPLAY
         public static void displayPeople(List<Person> people) {

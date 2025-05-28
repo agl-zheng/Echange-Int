@@ -33,6 +33,32 @@ public class CountryVisit {
         this.end = end;
     }
 
+    // GETTERS
+
+    public String getGuestCountry() {
+        return this.guestCountry;
+    }
+
+    public String getHostCountry() {
+        return this.hostCountry;
+    }
+
+    public List<Person> getGuestPersons() {
+        return this.guestPersons;
+    }
+
+    public List<Person> getHostPersons() {
+        return this.hostPersons;
+    }
+
+    public LocalDate getStart() {
+        return this.start;
+    }
+
+    public LocalDate getEnd() {
+        return this.end;
+    }
+
     // "SETTERS"
 
     public void addArbitraryExchange(Person p1, Person p2) {
