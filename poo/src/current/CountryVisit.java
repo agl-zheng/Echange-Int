@@ -53,43 +53,96 @@ public class CountryVisit {
     On garde la combinaison qui donne la somme minimale.
     Cette méthode garantit le meilleur appariement possible, mais n’est utilisable que pour de petits effectifs.
     */
-
     public List<Exchange> getBestExchangesBruteforce() {
+        // Create local copies of hosts and guests
         List<Person> hosts = new ArrayList<>(hostPersons);
         List<Person> guests = new ArrayList<>(guestPersons);
 
-        // FIX C PAS BON CA !!!! KASIA
+        // n is the number of pairs to make (minimum of hosts and guests)
         int n = Math.min(hosts.size(), guests.size());
-
         List<Exchange> best = null;
         double minSum = Double.MAX_VALUE;
 
-        // Génère toutes les permutations possibles des guests
-        List<List<Person>> permutations = new ArrayList<>();
-        permute(guests, 0, permutations);
+        // We always want to permute the largest list and choose sublists of size n
+        List<List<Person>> hostCombinations = new ArrayList<>();
+        List<List<Person>> guestCombinations = new ArrayList<>();
 
-        for (List<Person> permutedGuests : permutations) {
-            double sum = 0;
-            List<Exchange> current = new ArrayList<>();
-            for (int i = 0; i < n; i++) {
-                Exchange e = new Exchange(hosts.get(i), permutedGuests.get(i));
-                sum += e.evaluateAffinity();
-                current.add(e);
-            }
-            if (sum < minSum) {
-                minSum = sum;
-                best = new ArrayList<>();
-                for (Exchange ex : current) {
-                    best.add(new Exchange(ex.getHost(), ex.getGuest()));
+        // If hosts are more numerous, generate all combinations of hosts of size n
+        // If guests are more numerous, generate all combinations of guests of size n
+        // If equal, just use the full lists
+        if (hosts.size() > guests.size()) {
+            combinations(hosts, n, 0, new ArrayList<>(), hostCombinations);
+            guestCombinations.add(guests); // only one possible combination
+        } else if (guests.size() > hosts.size()) {
+            combinations(guests, n, 0, new ArrayList<>(), guestCombinations);
+            hostCombinations.add(hosts); // only one possible combination
+        } else {
+            hostCombinations.add(hosts);
+            guestCombinations.add(guests);
+        }
+
+        // For each combination of hosts and guests
+        for (List<Person> hostCombo : hostCombinations) {
+            for (List<Person> guestCombo : guestCombinations) {
+                // Generate all permutations of the guest combination
+                List<List<Person>> permutations = new ArrayList<>();
+                permute(guestCombo, 0, permutations);
+                for (List<Person> permutedGuests : permutations) {
+
+                    double sum = 0;
+                    List<Exchange> current = new ArrayList<>();
+                    // Pair each host with the corresponding guest in the permutation
+                    for (int i = 0; i < n; i++) {
+                        // Are they both available and can be matched?
+                        if (hostCombo.get(i).canBeMatched() && permutedGuests.get(i).canBeMatched()) {
+                            Exchange e = new Exchange(hostCombo.get(i), permutedGuests.get(i));
+                            // Adding the affinity of the current exchange to the sum for comparison
+                            sum += e.evaluateAffinity();
+                            current.add(e);
+                        } else {
+                            // If one of the persons cannot be matched, skip this pairing
+                            sum = Double.MAX_VALUE;
+                            break;
+                        }
+                    }
+                    // If this pairing has a lower total affinity than the current one considered the best, keep it as the best
+                    if (sum < minSum) {
+                        minSum = sum;
+                        best = new ArrayList<>();
+                        // Recreate the best exchanges list from the last current pairing
+                        for (Exchange ex : current) {
+                            best.add(new Exchange(ex.getHost(), ex.getGuest()));
+                        }
+                    }
                 }
             }
         }
         System.out.println("Bruteforce Total Affinity: " + minSum);
         this.bestExchanges = best;
+        // Mark the matched persons as used
+        for (Exchange e : this.bestExchanges) {
+            e.getHost().setMatched(true);
+            e.getGuest().setMatched(true);
+        }
         return this.bestExchanges;
     }
 
-    // Génère toutes les permutations d'une liste (algorithme classique)
+    // Generates all combinations of size n from a list
+    // This function is needed because there might be a different number of hosts and guests
+    // Even in the case of equal persons in the CSV File, as some may not be available afterwards, the equality is not guaranteed
+    private void combinations(List<Person> arr, int n, int start, List<Person> temp, List<List<Person>> result) {
+        if (temp.size() == n) {
+            result.add(new ArrayList<>(temp));
+            return;
+        }
+        for (int i = start; i < arr.size(); i++) {
+            temp.add(arr.get(i));
+            combinations(arr, n, i + 1, temp, result);
+            temp.remove(temp.size() - 1);
+        }
+    }
+
+    // Generates all permutations of a list (classic algorithm)
     private void permute(List<Person> arr, int k, List<List<Person>> result) {
         if (k == arr.size()) {
             result.add(new ArrayList<>(arr));
@@ -102,20 +155,21 @@ public class CountryVisit {
         }
     }
 
-    // Méthode gloutonne : rapide, mais ne garantit pas le meilleur appariement
-    // À utiliser pour de grands effectifs
-
+    // Greedy method: fast, but does not guarantee the best matching
+    // Use for large groups
     public List<Exchange> getBestExchangesGreedy() {
         List<Exchange> result = new ArrayList<>();
         Set<Person> usedHosts = new HashSet<>();
         Set<Person> usedGuests = new HashSet<>();
 
+        // While there are unused hosts and guests
         while (usedHosts.size() < this.hostPersons.size() && usedGuests.size() < this.guestPersons.size()) {
             Exchange best = null;
             double minAffinity = Double.MAX_VALUE;
             Person bestHost = null;
             Person bestGuest = null;
 
+            // Find the available host-guest pair with the lowest affinity
             for (Person host : hostPersons) {
                 if (usedHosts.contains(host)) continue;
                 for (Person guest : guestPersons) {
@@ -130,12 +184,13 @@ public class CountryVisit {
                     }
                 }
             }
+            // Add the best pair found and mark them as used
             if (best != null) {
                 result.add(best);
                 usedHosts.add(bestHost);
                 usedGuests.add(bestGuest);
             } else {
-                break; // plus de couples possibles
+                break; // no more possible pairs
             }
         }
         double totalAffinity = result.stream().mapToDouble(Exchange::evaluateAffinity).sum();

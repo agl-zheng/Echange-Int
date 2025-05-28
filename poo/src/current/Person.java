@@ -20,9 +20,12 @@ public class Person {
 
     // Availability of the person for an exchange
     // May be set to false if the person is injured, sick, or has a personal issue
+    // A non available person is removed from the graph of exchanges and cannot be matched.
+    // If the person was matched before being set to unavailable, it will be removed from its current exchange.
     private boolean isAvailable = true ; 
 
     // Matched in the lowest weight graph
+    // A matched person is still available, but is not available for new exchanges
     private boolean isMatched = false ; 
 
     // Birth date is stored as a String in the format "dd/MM/yyyy" in the Criterias.
@@ -81,6 +84,14 @@ public class Person {
         this.lastName = lastName;
     }
 
+    public void setAvailability(boolean isAvailable) {
+        this.isAvailable = isAvailable;
+    }
+
+    public void setMatched(boolean isMatched) {
+        this.isMatched = isMatched;
+    }
+
     // Associating a criteria with a value in the criteriaValues map.
     public void addCriteriaValue(Criteria criteria, String value) {
         value = value.toLowerCase();
@@ -103,6 +114,21 @@ public class Person {
     }
 
     // GETTERS
+
+    // Get availability 
+    public boolean isAvailable() {
+        return this.isAvailable;
+    }
+
+    // Is this person matched?
+    public boolean isMatched() {
+        return this.isMatched;
+    }
+
+    public boolean canBeMatched() {
+        // A person can be matched if it is available and not already matched
+        return this.isAvailable && !this.isMatched;
+    }
 
     // Get the value associated with a specific criteria
     public String getCriteriaValue(Criteria criteria) {

@@ -10,15 +10,12 @@ public class Main {
         handler.sortByCountry();
         //System.out.println(handler.peopleByCountry);
 
-        handler.firstWillVisitSecond("spain", "poland");
+        handler.firstWillVisitSecond("poland", "italy");
         //handler.firstWillVisitSecond("germany", "morocco");
-        System.out.println(handler.countriesAssociations);
-
         handler.createVisits();
         for (CountryVisit visit : handler.countriesVisits) {
-            System.out.println(visit);
-            System.out.println(visit.getBestExchangesBruteforce());
             System.out.println(visit.getBestExchangesGreedy());
+            System.out.println(visit.getBestExchangesBruteforce());
         }
 
         //System.out.println(handler.exchangeValues);
