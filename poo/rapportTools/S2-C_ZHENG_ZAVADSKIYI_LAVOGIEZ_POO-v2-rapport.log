@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.5.18)  20 MAY 2025 18:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.5.18)  29 MAY 2025 18:27
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1571,19 +1571,19 @@ Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 435.
  [15]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 437.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 439.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [16
 
 ]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 439.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 441.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [17
 
 ]
-runsystem(latexminted cleantemp  --timestamp 20250520183224 582F21EA70982154BD6
+runsystem(latexminted cleantemp  --timestamp 20250529182700 582F21EA70982154BD6
 92D9AAC1FC565)...disabled (restricted).
 
 
@@ -1597,10 +1597,10 @@ t.out' has not changed.
 (rerunfilecheck)             Checksum: 79246076229B83752FEA4CB85F9FE3CD;1705.
  ) 
 Here is how much of TeX's memory you used:
- 47415 strings out of 474485
- 1020825 string characters out of 5744678
+ 47417 strings out of 474485
+ 1020848 string characters out of 5744678
  2139542 words of memory out of 5000000
- 68774 multiletter control sequences out of 15000+600000
+ 68776 multiletter control sequences out of 15000+600000
  574841 words of font info for 69 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  125i,16n,121p,614b,1746s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1624,9 +1624,9 @@ Data/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsolata-zi4b.pfb>
 <C:/Users/lab/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inco
 nsolata-zi4r.pfb>
 Output written on S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v2-rapport.pdf (18 pages, 
-348296 bytes).
+348807 bytes).
 PDF statistics:
- 900 PDF objects out of 1000 (max. 8388607)
+ 901 PDF objects out of 1000 (max. 8388607)
  242 named destinations out of 1000 (max. 500000)
  303 words of extra memory for PDF output out of 10000 (max. 10000000)
 

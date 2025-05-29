@@ -3,7 +3,7 @@ package current;
 public class Main {
     public static void main(String[] args) {
         // Classe anonyme concrète pour instancier PersonHandler
-        PeopleManager handler = new PeopleManager("StackOfStudents") {};
+        PeopleManager handler = new PeopleManager("HalfStack") {};
         handler.readCSV();
         //PeopleManager.displayPeople(handler.rawPeople);
 
@@ -15,8 +15,12 @@ public class Main {
         handler.firstWillVisitSecond("morocco", "italy");
         handler.createVisits();
         for (CountryVisit visit : handler.countriesVisits) {
-            System.out.println(visit); 
+            //System.out.println(visit); 
+            //visit.serializeExchanges();
         }
+        //handler.serializeExchanges();
+        handler.updateLocalHistory();
+        System.out.println(PeopleManager.history);
 
         //System.out.println(handler.exchangeValues);
     }

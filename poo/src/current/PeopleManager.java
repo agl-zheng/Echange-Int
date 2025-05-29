@@ -1,15 +1,21 @@
 package current;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-// Cette classe gère les personnes à partir d'un fichier CSV.
-// Elle n'a pas de constructeur.
+// This class handles the persons from the CSV File
+// Its role is to associate history to the persons, and persons to their country
+// Globally, this class acts as the main medium between the user and the code
+// It is meant to be called in a "Main" class, as visible in the class 
 
 public class PeopleManager {
     // Everyone from the CSV file
@@ -24,16 +30,29 @@ public class PeopleManager {
     // Exchanges between people, with their affinity scores
     protected List<CountryVisit> countriesVisits = new ArrayList<CountryVisit>();
 
-    // Gestion chemin paramétré
-    // Plus tard, gérer les différents OS
+    // History of the past exchanges (Static)
+    public static List<Exchange> history = new ArrayList<Exchange>();
+    
+    // Paths that may not be modified
     final static String myPath = "res/";
-    String myFile = "LotOfStudents.csv";
-    String myFilePath = myPath + myFile;
+    final static String myHistoryFile = "VisitHistory.csv";
+    final static String myHistoryPath = myPath + myHistoryFile;
 
-    // Building and associating a file
+    // Editable paths
+    String myPersonFile ; // Called in constructor
+    String myFilePath ;
+
+    // CONSTRUCTORS
+
+    // A file given by default
+    public PeopleManager() {
+        this("StackOfStudents");
+    }
+
+    // Using the file specified
     public PeopleManager(String fileName) {
-        this.myFile = fileName+".csv";
-        this.myFilePath = myPath + this.myFile;
+        this.myPersonFile = fileName+".csv";
+        this.myFilePath = myPath + this.myPersonFile;
     }
 
     // Version IA, refaire pour réviser CTP !
@@ -83,8 +102,40 @@ public class PeopleManager {
         }
     }
 
+    // SERIALIZATION 
+
+    // We will save exchanges labelled as the best exchanges possible
+    // As these best exchanges are done, they are part of history
+    // Adding everything on one only stream to do things properly
+    public void serializeExchanges() {
+        List<Exchange> allExchanges = new ArrayList<>();
+        for (CountryVisit visit : this.countriesVisits) {
+            for (Exchange e : visit.getBestExchangesBruteforce()) {
+                allExchanges.add(e);
+            }
+        }
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(PeopleManager.myHistoryPath))) {
+            oos.writeObject(allExchanges);
+        } catch (Exception e) {
+            System.out.println(e.getStackTrace());
+        }
+    }
+
+
+    // Associating history
+    public void updateLocalHistory() {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File(PeopleManager.myHistoryPath)))) {
+            // Read the list of exchanges
+            // History is now the list of exchanges read from the file
+            PeopleManager.history = (List<Exchange>) ois.readObject();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     // SORTING
 
+    // Sorting the people by their country using a map
     public void sortByCountry() {
         for (Person p : this.rawPeople) {
             String country = p.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
@@ -127,6 +178,8 @@ public class PeopleManager {
     }
 
     // GETTERS
+
+    // Get a CountryVisit object matching the countries in argument
     public CountryVisit getCountryVisit(String country1, String country2) {
         for (CountryVisit visit : this.countriesVisits) {
             if (visit.getGuestCountry().equalsIgnoreCase(country1) && visit.getHostCountry().equalsIgnoreCase(country2)) {
@@ -137,7 +190,7 @@ public class PeopleManager {
     }
 
     // DISPLAY
-        public static void displayPeople(List<Person> people) {
+    public static void displayPeople(List<Person> people) {
         for (Person p : people) {
             System.out.println("-------------------------------------------------------------------------");
             System.out.println(p);

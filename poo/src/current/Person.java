@@ -1,14 +1,15 @@
 package current;
 
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-import java.util.ArrayList;
 
 // What is a person?
 // A person is a host or a guest in an exchange, who can be either one.
 
-public class Person {
+public class Person implements Serializable {
     // ATTRIBUTES
     private static int cpt = 1; // Unique ID counter for each person
 
@@ -162,6 +163,31 @@ public class Person {
         return "???"; // Default value if no country is set
     }
 
+    // Checking if there is an incoherence in the criteria
+    // For example, if the person has an animal and is allergic to it
+    public boolean isThereIncoherence() {
+        String hostHasAnimal = this.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
+        String guestAllergy = this.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
+
+        if ("true".equals(guestAllergy) && "true".equals(hostHasAnimal)) {
+            return true;
+        }
+        return false;
+    }
+
+    // This method checks if the person has a specific criteria depending of its country
+    // It has to be called each time the country of origin is set or changed
+    public void meetingSpecificCountryRules() {
+        try {
+            String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN).toUpperCase();
+            if (country.equals("FRANCE")) {
+                this.addCriteriaValue(Criteria.NEED_ONE_HOBBY, "true");
+            }
+        } catch (NullPointerException e) {
+            // If the country of origin is not set, we do nothing as it is not really an error
+        }
+    }
+
     // DISPLAY
 
     // Displaying the criterias as a list of key-value pairs
@@ -214,29 +240,4 @@ public class Person {
     }
 
     // Validity check methods may be found in the Criteria class as static methods 
-
-    // Checking if there is an incoherence in the criteria
-    // For example, if the person has an animal and is allergic to it
-    public boolean isThereIncoherence() {
-        String hostHasAnimal = this.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
-        String guestAllergy = this.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
-
-        if ("true".equals(guestAllergy) && "true".equals(hostHasAnimal)) {
-            return true;
-        }
-        return false;
-    }
-
-    // This method checks if the person has a specific criteria depending of its country
-    // It has to be called each time the country of origin is set or changed
-    public void meetingSpecificCountryRules() {
-        try {
-            String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN).toUpperCase();
-            if (country.equals("FRANCE")) {
-                this.addCriteriaValue(Criteria.NEED_ONE_HOBBY, "true");
-            }
-        } catch (NullPointerException e) {
-            // If the country of origin is not set, we do nothing as it is not really an error
-        }
-    }
 }

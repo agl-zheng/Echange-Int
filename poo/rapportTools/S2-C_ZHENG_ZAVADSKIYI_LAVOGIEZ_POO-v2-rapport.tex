@@ -434,6 +434,52 @@ public class CriteriaTest {
 
 \section{Rendu 3}
 
+\subsection{Attentes}
+
+Ces deux semaines de réalisation seront les plus denses !
+
+Au programme, nous avons :
+
+\begin{itemize}
+	\item Import par fichier de format csv, répondant à la structure donnée
+	\item Export d’un résultat sous format csv
+	\item Gestion de l’historique par sérialisation binaire
+	\item Implémentation d’un jeu de données montant le bon fonctionnement du nouveau système d’affectation
+\end{itemize}
+
+Bonne nouvelle, \textbf{nous avons tout réalisé !}
+
+D'autres changements mineurs : 
+Les commentaires dans le code ont été \textbf{réécrits en anglais} afin que le projet, une fois visible sur notre portfolio, ait une plus grande portée.
+
+Avant, d'aller tête la première dans notre IDE favori, il est important de réfléchir à comment nous allons implémenter ces attentes. 
+
+\subsection{Réflexion}
+
+A l'issue de ce rendu, la partie POO de ce projet sera quasiment terminée. Ainsi, il est important de considérer les attentes de la partie IHM et de produire du code réutilisable dans JavaFX.
+
+Traitons les attentes une par une et trouvons-y une procédure de traitement : 
+
+\tsec{Import de CSV}
+
+Nous devons ici lire un CSV contenant les personnes sujettes à de futurs échanges !
+
+La forme du CSV est donnée dans le sujet à la fin.
+Une petite retouche mineur a été de renommer les critères de façon à ce qu'ils aient le même nom que celui de la forme. Cela ne change rien au code, mais il est largement préférable que les deux aient le même nom.
+
+Ensuite, une fonction \textbf{readCSV()} a été imaginée, avec un mécanisme de \textit{try with resources} pour s'habituer à une lecture propre.
+
+L'idée sera ensuite de recréer les attributs de la personne un par un pour ensuite appeler le constructeur de Person avec ces attributs.
+
+\tsec{Export d'un résultat en CSV}
+
+
+\subsection{UML}
+
+
+
+figureCSV
+
 \section{Rendu 4}
 
 \end{document}
