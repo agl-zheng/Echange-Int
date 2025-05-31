@@ -16,11 +16,10 @@ public class Main {
         handler.createVisits();
         for (CountryVisit visit : handler.countryVisits) {
             System.out.println(visit); 
-            //visit.serializeExchanges();
         }
-        //handler.serializeExchanges();
-        //handler.exportCSV();
-        //handler.updateLocalHistory();
+        handler.serializeExchanges();
+        handler.exportCSV();
+        handler.updateLocalHistory();
         System.out.println(PeopleManager.history);
 
         //System.out.println(handler.exchangeValues);

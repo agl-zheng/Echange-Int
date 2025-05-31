@@ -1,8 +1,5 @@
 package current;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.ObjectOutputStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -62,6 +59,20 @@ public class CountryVisit {
         return this.end;
     }
 
+    public List<Exchange> getBestExchanges() {
+        if (this.bestExchanges.isEmpty() || this.bestExchanges==null) {
+            int n = Math.min(this.hostPersons.size(), guestPersons.size());
+            if (n > 10) {
+                System.out.println("Warning: Bruteforce method is not recommended for more than 10 hosts/guests due to performance issues.");
+                System.out.println("Therefore, the greedy method will be used instead. It does not guarantee the best matching, but is much faster.");
+                return this.getBestExchangesGreedy(); // Fallback to greedy method for large groups
+            } else {
+                return this.getBestExchangesBruteforce();
+            }
+        }
+        return this.bestExchanges;
+    }
+
     // "SETTERS"
 
     public void addArbitraryExchange(Person p1, Person p2) {
@@ -101,11 +112,6 @@ public class CountryVisit {
 
         // n is the number of pairs to make (minimum of hosts and guests)
         int n = Math.min(hosts.size(), guests.size());
-        if (n > 10) {
-            System.out.println("Warning: Bruteforce method is not recommended for more than 10 hosts/guests due to performance issues.");
-            System.out.println("Therefore, the greedy method will be used instead. It does not guarantee the best matching, but is much faster.");
-            return this.getBestExchangesGreedy(); // Fallback to greedy method for large groups
-        }
         List<Exchange> best = null;
         double minSum = Double.MAX_VALUE;
 
@@ -142,7 +148,6 @@ public class CountryVisit {
                         // Are they both available and can be matched?
                         if (hostCombo.get(i).canBeMatched() && permutedGuests.get(i).canBeMatched()) {
                             Exchange e = new Exchange(hostCombo.get(i), permutedGuests.get(i));
-                            // Adding the affinity of the current exchange to the sum for comparison
                             sum += e.evaluateAffinity();
                             current.add(e);
                         } else {
@@ -165,14 +170,15 @@ public class CountryVisit {
         }
         // System.out.println("Bruteforce Total Affinity: " + minSum);
         this.bestExchanges = best;
-        // Mark the matched persons as used
-        try {
-            for (Exchange e : this.bestExchanges) {
-                e.getHost().setMatched(true);
-                e.getGuest().setMatched(true);
-            }
-        } catch (NullPointerException e) {
-            System.out.println("Error while setting matched persons: " + e.getMessage());
+
+        // Cleaning too high affinity scores
+        this.cleanInvalidExchanges();
+
+        // Remaining exchanges persons are marked as matched and are not available for any other exchange yet.
+        this.markAsUsed();
+
+        if (this.bestExchanges == null) {
+            this.bestExchanges = new ArrayList<>();
         }
         return this.bestExchanges;
     }
@@ -202,6 +208,34 @@ public class CountryVisit {
                 permute(arr, k + 1, result);
                 Collections.swap(arr, k, i);
             }
+        }
+    }
+
+    // Some scores may have been selected but they are way too high.
+    // It is better to remove them as their affinity is horrible. They will never get along with each other
+    // Better not get them together in any world
+    public void cleanInvalidExchanges() {
+        if (this.bestExchanges == null) return;
+        List<Exchange> exchangesToRemove = new ArrayList<>();
+        for (Exchange e : this.bestExchanges) {
+            if (e.evaluateAffinity() > 200.0) {
+                exchangesToRemove.add(e);
+            }
+        }
+        this.bestExchanges.removeAll(exchangesToRemove);
+    }
+
+    // Marks the people in the best exchange as used
+    // They won't be available for any other exchange.
+    public void markAsUsed() {
+        try {
+            for (Exchange e : this.bestExchanges) {
+                e.getHost().setMatched(true);
+                e.getGuest().setMatched(true);
+                e.setAffected(true);
+            }
+        } catch (NullPointerException e) {
+            System.out.println("Error while setting matched persons: " + e.getMessage());
         }
     }
 
@@ -247,14 +281,15 @@ public class CountryVisit {
         // double totalAffinity = result.stream().mapToDouble(Exchange::evaluateAffinity).sum();
         // System.out.println("Greedy Total Affinity: " + totalAffinity);
         this.bestExchanges = result;
-        // Mark the matched persons as used
-            try {
-            for (Exchange e : this.bestExchanges) {
-                e.getHost().setMatched(true);
-                e.getGuest().setMatched(true);
-            }
-        } catch (NullPointerException e) {
-            System.out.println("Error while setting matched persons: " + e.getMessage());
+        
+        // Same end logic as bruteforce
+
+        this.cleanInvalidExchanges();
+
+        this.markAsUsed();
+
+        if (this.bestExchanges == null) {
+            this.bestExchanges = new ArrayList<>();
         }
         return this.bestExchanges;
     }
@@ -269,10 +304,10 @@ public class CountryVisit {
         res+= "Start date: " + this.start + ", End date: " + this.end + "\n";
         res+= "The best exchanges are:\n";
         if (this.bestExchanges == null || this.bestExchanges.isEmpty()) {
-            res += "No exchanges found (yet?). This is probably because there are no people left available. \n";
+            res += "No exchanges found (yet?). Likely because of no people left available, or the only exchanges had horrible affinity. \n";
         } else {
             for (Exchange e : this.bestExchanges) {
-                res += e.toBigString() + "\n";
+                res += e.toTinyString() + ": " + e.getAffinityScore() + "\n";
             }
         }
         return res ;

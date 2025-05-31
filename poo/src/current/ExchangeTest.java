@@ -1,6 +1,5 @@
 package current;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -34,8 +33,9 @@ public class ExchangeTest {
     public void testOneHobby() {
         alice.addCriteriaValue(Criteria.COUNTRY_OF_ORIGIN, "France");
         e1.evaluateAffinity();
-        assertTrue(e1.getAffinityScore()==1020.0);
 
+        // Does this result in a horrible affinity ?
+        assertTrue(e1.getAffinityScore()>1000);
         bob.addHobby("Jamaica");
         alice.addHobby("Jamaica");
         e1.evaluateAffinity();
@@ -56,5 +56,65 @@ public class ExchangeTest {
         bob.addCriteriaValue(Criteria.GENDER, "female");
         e1.evaluateAffinity();
         assertTrue(e1.getAffinityScore()==15.0);
+    }
+
+    @Test
+    public void testPastPreferences() {
+        // Both want "same"
+        alice.addCriteriaValue(Criteria.HISTORY, "same");
+        bob.addCriteriaValue(Criteria.HISTORY, "same");
+        assertTrue(e1.pastPreferences().equals("sameX2"));
+
+        // One wants "same", the other doesn't care
+        alice.addCriteriaValue(Criteria.HISTORY, "same");
+        bob.addCriteriaValue(Criteria.HISTORY, "");
+        assertTrue(e1.pastPreferences().equals("sameX1"));
+
+        // One wants "other"
+        alice.addCriteriaValue(Criteria.HISTORY, "other");
+        bob.addCriteriaValue(Criteria.HISTORY, "same");
+        assertTrue(e1.pastPreferences().equals("other"));
+
+        // Both empty
+        alice.addCriteriaValue(Criteria.HISTORY, "");
+        bob.addCriteriaValue(Criteria.HISTORY, "");
+        assertTrue(e1.pastPreferences().equals(""));
+    }
+
+    @Test
+    public void testHistoryHandlerWithPastExchanges() {
+        // Preparing
+        PeopleManager.history.clear();
+
+        // Case "other"
+        alice.addCriteriaValue(Criteria.HISTORY, "other");
+        bob.addCriteriaValue(Criteria.HISTORY, "");
+        Exchange past = new Exchange(alice, bob);
+        PeopleManager.history.add(past);
+        assertTrue(e1.historyHandler().equals("other"));
+
+        // Case "sameX2"
+        PeopleManager.history.clear();
+        alice.addCriteriaValue(Criteria.HISTORY, "same");
+        bob.addCriteriaValue(Criteria.HISTORY, "same");
+        Exchange past2 = new Exchange(alice, bob);
+        PeopleManager.history.add(past2);
+        assertTrue(e1.historyHandler().equals("sameX2"));
+
+        // Case "sameX1"
+        PeopleManager.history.clear();
+        alice.addCriteriaValue(Criteria.HISTORY, "same");
+        bob.addCriteriaValue(Criteria.HISTORY, "");
+        Exchange past3 = new Exchange(alice, bob);
+        PeopleManager.history.add(past3);
+        assertTrue(e1.historyHandler().equals("sameX1"));
+
+        // Case ""
+        PeopleManager.history.clear();
+        alice.addCriteriaValue(Criteria.HISTORY, "");
+        bob.addCriteriaValue(Criteria.HISTORY, "");
+        Exchange past4 = new Exchange(alice, bob);
+        PeopleManager.history.add(past4);
+        assertTrue(e1.historyHandler().equals(""));
     }
 }

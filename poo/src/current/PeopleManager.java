@@ -7,7 +7,6 @@ import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -96,6 +95,13 @@ public class PeopleManager {
                             if (!h.trim().isEmpty()) hobbies.add(h.trim());
                         }
                     } else {
+                        /* Important mention :
+                        The Criteria validation and check for its validity is in the Person class.
+                        It is called when adding a new criteria.
+                        If it is not valid, whether concerning the type or the value entered, the Criteria won't be added and marked as empty.
+                        But for our logic, the person will still be added. The invalid criteria will just be ignored and converted to empty.
+                        */ 
+                        
                         try {
                             Criteria crit = Criteria.valueOf(col);
                             criteriaValues.put(crit, val);
@@ -107,7 +113,9 @@ public class PeopleManager {
                 if (!forename.isEmpty() && !name.isEmpty()) {
                     // Creating the person
                     Person p = new Person(forename, name, criteriaValues, hobbies);
+
                     // Checking incoherence in the Person criterias (check function doc)
+                    // If there is one, we won't add this person to the practical dataset
                     if (p.isThereIncoherence()) {
                         System.out.println("Sorry, but " + p.tinyToString() + " had an animal while being allergic to them... We can't trust this person.");
                     }
@@ -154,7 +162,8 @@ public class PeopleManager {
     public void serializeExchanges() {
         List<Exchange> allExchanges = new ArrayList<>();
         for (CountryVisit visit : this.countryVisits) {
-            for (Exchange e : visit.getBestExchangesBruteforce()) {
+            for (Exchange e : visit.getBestExchanges()) {
+                System.out.println(e);
                 allExchanges.add(e);
             }
         }

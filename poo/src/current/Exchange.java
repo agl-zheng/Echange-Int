@@ -6,7 +6,7 @@ import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
-public class Exchange implements Serializable{
+public class Exchange implements Serializable {
     private Person host;
     private Person guest;
     private String libelle;
@@ -35,6 +35,12 @@ public class Exchange implements Serializable{
 
     public double getAffinityScore() {
         return this.affinityScore;
+    }
+
+    // "SETTERS"
+
+    public void setAffected(boolean affected) {
+        this.affected = affected;
     }
 
     // Change the affinity score of the exchange by adding a value (int) following the ratio of the criteria.
@@ -248,29 +254,24 @@ public class Exchange implements Serializable{
 
     // Returning the preference if at least one of the two persons expressed it
     // Used after in comparison to the serialized history
+
     public String pastPreferences() {
-        // Value of the exchange preference 
-        String res = "" ;
+        String guestPref = this.getGuest().getCriteriaValue(Criteria.HISTORY);
+        String hostPref = this.getHost().getCriteriaValue(Criteria.HISTORY);
 
-        String guestHistoryPreference = this.getGuest().getCriteriaValue(Criteria.HISTORY);
-        String hostHistoryPreference = this.getHost().getCriteriaValue(Criteria.HISTORY);
-
-        // Both want "same"
-        if (guestHistoryPreference.equals("same") && hostHistoryPreference.equals("same")) {
-            res = "sameX2";
-        }
-        // If one prefers being with the same and the other doesn't want another person, it will be same for the two
-        else if (guestHistoryPreference.equals("same") && !hostHistoryPreference.equals("other") ||
-                hostHistoryPreference.equals("same") && !guestHistoryPreference.equals("other")) {
-            res = "sameX1";
-        }
+        // If null, set to empty string
+        if (guestPref==null) guestPref="";
+        if (hostPref==null) hostPref="";
+        
+        // Both want the same 
+        if (guestPref.equals("same") && hostPref.equals("same")) return "sameX2";
         // If one prefers other, it will be other for the two
-        else if (guestHistoryPreference.equals("other") || hostHistoryPreference.equals("other")) {
-            res = "other";
-        }
+        if (guestPref.equals("other") || hostPref.equals("other")) return "other";
+        // One of the two would like the same, the other doesn't mind
+        if (guestPref.equals("same") || hostPref.equals("same")) return "sameX1";
 
-        // At the end, it's empty, same, or other
-        return res ;
+        // At the end, it's empty
+        return "";
     }
 
     // Returning a string qualifying the history handling (empty, same, other)

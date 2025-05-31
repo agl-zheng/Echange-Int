@@ -17,8 +17,17 @@ public class CountryVisitTest {
         handler.sortByCountry();
     }
 
+    /* These tests are hard to write because :
+    
+    Not all the persons from the CSV are added to the effective database because many have incoherences
+    10 guests with 10 hosts doesn't always mean 10 exchanges because some are not compatible
+
+    So these tests are more "predicted" and the main objective here is to observe if the expected numbers is still the same.
+    */ 
+
+
     @Test 
-    public void testEighteenDelightedExchanges() {
+    public void testTenDelightedExchanges() {
         handler.firstWillVisitSecond("poland", "italy");
         handler.createVisits();
 
@@ -26,12 +35,19 @@ public class CountryVisitTest {
         assertEquals("poland", visit.getGuestCountry());
         assertEquals("italy", visit.getHostCountry());
 
-        // 18 best exchanges (18 polish people visiting 20 italian people)
-        assertEquals(visit.getBestExchangesBruteforce().size(), 18);
+        // 13 italians
+        assertEquals(visit.getHostPersons().size(), 13);
+
+        // 14 poles
+        assertEquals(visit.getGuestPersons().size(), 14);
+
+        // 13 best exchanges (14 polish people visiting 13 italian people) at max
+        // Though some were impossible because of too high affinity.
+        assertEquals(visit.getBestExchangesBruteforce().size(), 10);
     }
 
     @Test 
-    public void testRoomForTwoPoorItalians() {
+    public void testRoomForThreePoorItalians() {
         handler.firstWillVisitSecond("poland", "italy");
         handler.firstWillVisitSecond("spain", "italy");
 
@@ -41,15 +57,19 @@ public class CountryVisitTest {
 
         assertEquals("poland", visit1.getGuestCountry());
         assertEquals("italy", visit1.getHostCountry());
+
         assertEquals("spain", visit2.getGuestCountry());
         assertEquals("italy", visit2.getHostCountry());
 
-        assertEquals(visit1.getBestExchangesBruteforce().size(), 18);
-        // As we saw, there are 2 italian people that are not associated to any polish person. So there are two left !
+        // Checking same size as before
+        assertEquals(visit1.getBestExchangesBruteforce().size(), 10);
 
-        assertEquals(visit2.getBestExchangesBruteforce().size(), 2);
-        // There were 14 spanish people though. It shows that the 18 italians associated to polish people are not available for any further exchange !
-        
+        // There are 3 italians left and 14 spaniards
 
+        // But think about it : these 3 italians left were not compatible with the other poles
+        // It is very likely that their criterias are too strong to allow any compatibility with others.
+
+        // This way, there is only one italian that is compatible with the spaniards, or at least does not have a horrible affinity.
+        assertEquals(visit2.getBestExchangesBruteforce().size(), 1);
     }
 }

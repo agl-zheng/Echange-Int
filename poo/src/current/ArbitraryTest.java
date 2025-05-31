@@ -2,22 +2,29 @@ package current;
 
 // Cette classe est un test visuel arbitraire.
 public class ArbitraryTest {
-    public static void main(String[] args){
-
+    public static void main(String[] args) {
         Person alice = new Person("Alice", "Smith");
         Person bob = new Person("Bob", "Marley");
         Exchange e1 = new Exchange(alice, bob);
-        System.out.println(e1);
-        alice.addCriteriaValue(Criteria.PAIR_GENDER, "female");
-        bob.addCriteriaValue(Criteria.GENDER, "male");
-        System.out.println(e1);
-        
-        bob.addCriteriaValue(Criteria.GENDER, "female");
-        // bob.addHobby("Reggae");
-        // alice.addHobby("Reggae");
-        //bob.addCriteriaValue(Criteria.BIRTH_DATE, "2021-07-15");
-        System.out.println(e1);
 
-        // On voit que l'échange est dynamique et la personne changéee dans sa classe l'est aussi dans l'échange.
+        // Both want "same"
+        alice.addCriteriaValue(Criteria.HISTORY, "same");
+        bob.addCriteriaValue(Criteria.HISTORY, "same");
+        System.out.println("Both want same: " + e1.pastPreferences()); // sameX2
+
+        // One wants "same", the other doesn't care
+        alice.addCriteriaValue(Criteria.HISTORY, "same");
+        bob.addCriteriaValue(Criteria.HISTORY, "gugu");
+        System.out.println("One wants same, other doesn't care: " + e1.pastPreferences()); // sameX1
+
+        // One wants "other"
+        alice.addCriteriaValue(Criteria.HISTORY, "other");
+        bob.addCriteriaValue(Criteria.HISTORY, "same");
+        System.out.println("One wants other: " + e1.pastPreferences()); // other
+
+        // Both empty
+        alice.addCriteriaValue(Criteria.HISTORY, "");
+        bob.addCriteriaValue(Criteria.HISTORY, "");
+        System.out.println("Both empty: " + e1.pastPreferences()); // ""
     }
 }

@@ -66,7 +66,8 @@ public enum Criteria {
                 // On vérifie si la valeur est "true" ou "false"
                 return value.equals("true") || value.equals("false");
             case 'T':
-                return (value.length()>0); // TODO: Add validation for text criteria
+                return true ; // When we think about it, adding an empty value is okay.
+                // There is no validation for Text type.
             case 'N':
                 try {
                     Integer.parseInt(value);
@@ -85,7 +86,9 @@ public enum Criteria {
     public static boolean isCriteriaValueValid(Criteria criteria, String value) {
         value = value.toLowerCase(); // on met tout en minuscule
         // Mode en if car pas toutes les valeurs sont concernées
-        if(criteria==Criteria.PAIR_GENDER || criteria==Criteria.GENDER) return value.equals("male") || value.equals("female") || value.equals("other");
+        if(criteria==Criteria.PAIR_GENDER || criteria==Criteria.GENDER) {
+            return value.equals("male") || value.equals("female") || value.equals("other");
+        }
         if(criteria==Criteria.BIRTH_DATE) {
             try {   //Cette partie gestion d'excception est plutôt à mettre lors de l'entrée des données.
                 return LocalDate.now().minusYears(30).isBefore((LocalDate.parse(value)));
@@ -94,6 +97,9 @@ public enum Criteria {
                 return false;
             }
         }   
+        if (criteria==Criteria.HISTORY) {
+            return value.equals("other") || value.equals("same") || value.equals("");
+        }
         return true ;
     }
 
