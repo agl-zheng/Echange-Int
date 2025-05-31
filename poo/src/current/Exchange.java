@@ -60,39 +60,15 @@ public class Exchange implements Serializable {
     // Outdated method, but kept for compatibility with the previous version.
     // May be called in the case where a Criteria is mandatory and does not allow the exchange to be made.
 
-    public boolean isCompatible() {
-        // Gestion des animaux
-        String hostHasAnimal = this.host.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
-        String guestAllergy = this.guest.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
-
-        if ("true".equals(guestAllergy) && "true".equals(hostHasAnimal)) {
-            return false;
-        }
-
-        // Gestion du genre
-        String hostPrefGender = this.host.getCriteriaValue(Criteria.PAIR_GENDER);
-        String guestGender = this.guest.getCriteriaValue(Criteria.GENDER);
-        if (!hostPrefGender.equals(guestGender)) {
-            return false;
-        }
-
-        String hostHobbies = this.host.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
-        String guestHobbies = this.guest.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
-        if(!this.host.getHobbies().isEmpty() && !this.guest.getHobbies().isEmpty() && (hostHobbies.equals("true") || guestHobbies.equals("true")) && countCommonHobbies() < 1){
-            return false;
-        }
-        return true;
-    }
-
-    // Évalue l'affinité entre le host et le guest
-    // Cette méthode se base sur la version 3 des graphes.
-    // Elle est adaptée du Python.
+    // Evaluates the affinity between the host and the guest
+    // This method is based on version 3 of the graphs.
+    // It is adapted from Python.
 
     public double evaluateAffinity() {
-        // Resseting affinity score
+        // Resetting affinity score
         this.affinityScore = DEFAULT_AFFINITY_SCORE; 
         // Following handlers treat "boolean" preferences
-        // If it is true, a criteria is not fulfilled, following in a score penality
+        // If it is true, a criteria is not fulfilled, following in a score penalty
 
         // Food differences
         if (foodHandler()) changeScore(10, Criteria.GUEST_FOOD_CONSTRAINT);
@@ -136,14 +112,15 @@ public class Exchange implements Serializable {
         return this.affinityScore;
     }
 
-    // Certains pays ont des règles spécifiques
-    // Par exemple, un étudiant français doit avoir au moins un critère satisfait avec 
-    // son pair car sinon le risque de cassure ets trop important.
+    /* Some countries have specific rules
+    For example, a French student must have at least one satisfied criterion with 
+    their pair because otherwise the risk of breakage is too high.
 
-    //Donne le nombre de centre d'interêt en commun
-    //Dans le cadre du critère "NEED_ONE_HOBBY"
+    Returns the number of common interests
+    For the "NEED_ONE_HOBBY" criterion
+    */
 
-    // CALCUL
+    // Calculating
     public int countCommonHobbies(){
         ArrayList<String> hostHobbies = this.host.getHobbies();
         ArrayList<String> guestHobbies = this.guest.getHobbies();
@@ -180,7 +157,7 @@ public class Exchange implements Serializable {
                 scoreAge *= 1.5;
             }
             return scoreAge;
-            // pondération arbitraire
+            // arbitrary weighting
         }
         return 0.0;
     }
@@ -217,7 +194,7 @@ public class Exchange implements Serializable {
                 return true;
             }
         } catch (NullPointerException e) {
-            // Si l'un des critères n'est pas défini, on considère que c'est compatible
+            // If one of the criteria is not defined, we consider it compatible
             return false;
         }
 
@@ -232,7 +209,7 @@ public class Exchange implements Serializable {
                 return true;
             }
         } catch (NullPointerException e) {
-            // Si l'un des critères n'est pas défini, on considère que c'est compatible
+            // If one of the criteria is not defined, we consider it compatible
             return false;
         }
         return false;
@@ -246,7 +223,7 @@ public class Exchange implements Serializable {
                 return true;
             }
         } catch (NullPointerException e) {
-            // Si l'un des critères n'est pas défini, on considère que c'est compatible
+            // If one of the criteria is not defined, we consider it compatible
             return false;
         }
         return false;

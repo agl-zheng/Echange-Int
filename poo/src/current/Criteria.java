@@ -16,10 +16,16 @@ public enum Criteria {
     HISTORY('T'),
     NEED_ONE_HOBBY('B', true);
 
-    private final char type; // Type du critère : 'B', 'T', 'N', ou 'D'
+    // Type of the criteria: 'B', 'T', 'N', or 'D'
+    private final char type; 
+
+    // Ratio used to measure the impact given to the criteria when changing the score
     private double ratio ;
+
+    // Mandatoriness of the criteria (insane score added)
     public boolean isMandatory = false; 
 
+    // CONSTRUCTORS
     Criteria(char type) {
         this(type, 1.0);
     }
@@ -50,24 +56,24 @@ public enum Criteria {
         this.ratio = ratio;
     }
 
-    // Gestion validité
+    /* --- Validation Management ---
 
-    // On cherche ::
-    // validites ::
-    // incoherences :: (allergique mais j'ai un animal)
-    // 
-    // Cette fonction vérifie si le type de la valeur associée au critère est valide.
+    We check:
+    validities ::
+    inconsistencies :: (allergic but I have an animal)
+    
+    This function checks if the type of the value associated with the criteria is valid.
+    */
 
     public static boolean isCriteriaTypeValid(Criteria criteria, String value) {
         char type = criteria.getType();
         switch(type) {
             case 'B':
-                value = value.toLowerCase(); // on met tout en minuscule
-                // On vérifie si la valeur est "true" ou "false"
+                value = value.toLowerCase(); // convert everything to lowercase
+                // Check if the value is "true" or "false"
                 return value.equals("true") || value.equals("false");
             case 'T':
-                return true ; // When we think about it, adding an empty value is okay.
-                // There is no validation for Text type.
+                return true ; // For text, any value is accepted, including empty.
             case 'N':
                 try {
                     Integer.parseInt(value);
@@ -78,22 +84,23 @@ public enum Criteria {
                     return false;
                 }
             case 'D':
-                return value.matches("\\d{4}-\\d{2}-\\d{2}"); // Format de date attendu : yyyy-MM-dd
+                return value.matches("\\d{4}-\\d{2}-\\d{2}"); // Expected date format: yyyy-MM-dd
         }
         return false;
     }
 
+    // Checks if the value for a given criteria is valid.
     public static boolean isCriteriaValueValid(Criteria criteria, String value) {
-        value = value.toLowerCase(); // on met tout en minuscule
-        // Mode en if car pas toutes les valeurs sont concernées
+        value = value.toLowerCase(); // convert everything to lowercase
+        // Only some criteria need specific value checks
         if(criteria==Criteria.PAIR_GENDER || criteria==Criteria.GENDER) {
             return value.equals("male") || value.equals("female") || value.equals("other");
         }
         if(criteria==Criteria.BIRTH_DATE) {
-            try {   //Cette partie gestion d'excception est plutôt à mettre lors de l'entrée des données.
+            try {   // This exception handling is better placed at data entry.
                 return LocalDate.now().minusYears(30).isBefore((LocalDate.parse(value)));
             } catch (DateTimeParseException e) {
-                System.out.println("Format invalide, utilisez le format suivant : yyyy-MM-dd."); 
+                System.out.println("Invalid format, use the following format: yyyy-MM-dd."); 
                 return false;
             }
         }   
@@ -103,7 +110,7 @@ public enum Criteria {
         return true ;
     }
 
-    // Vérifie l'ensemble des critères et leur validité. Si un n'est pas valide, on renvoie false.
+    // Checks all criteria and their validity. If one is not valid, returns false.
     public static boolean areCriteriasValid(Map<Criteria, String> criterias) {
         for (Map.Entry<Criteria, String> entry : criterias.entrySet()) {
             Criteria criteria = entry.getKey();
