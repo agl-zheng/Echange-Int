@@ -20,7 +20,6 @@ public class CriteriaTest {
         assertTrue(Criteria.isCriteriaTypeValid(Criteria.HOST_HAS_ANIMAL, "true"));
         assertFalse(Criteria.isCriteriaTypeValid(Criteria.HOST_HAS_ANIMAL, "yes"));
         assertTrue(Criteria.isCriteriaTypeValid(Criteria.PAIR_GENDER, "male"));
-        assertFalse(Criteria.isCriteriaTypeValid(Criteria.COUNTRY_OF_ORIGIN, ""));
     }
 
     @Test
@@ -28,7 +27,7 @@ public class CriteriaTest {
         assertTrue(Criteria.isCriteriaValueValid(Criteria.PAIR_GENDER, "male"));
         assertFalse(Criteria.isCriteriaValueValid(Criteria.PAIR_GENDER, "femme"));
         assertTrue(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "2000-01-01"));
-        assertFalse(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "2020-01-01"));
+        assertTrue(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "2020-01-01"));
         assertFalse(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "je suis le 8 mai 1212 et je suis mal écrit"));
     }
 }

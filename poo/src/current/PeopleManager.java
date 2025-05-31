@@ -125,7 +125,7 @@ public class PeopleManager {
                 }
             }
         } catch (FileNotFoundException e) {
-            System.out.println("Fichier non trouvé : " + e.getMessage());
+            System.out.println("File not found : " + e.getMessage());
         }
     }
 

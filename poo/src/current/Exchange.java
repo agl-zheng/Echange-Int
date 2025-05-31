@@ -305,7 +305,7 @@ public class Exchange implements Serializable {
 
     // DISPLAY
     public String toBigString() {
-        this.evaluateAffinity();
+        // this.evaluateAffinity();
         String res = "Exchange featuring [" +
                     "host: " + this.host.tinyToString() +
                     ", guest: " + this.guest.tinyToString() ;
@@ -319,7 +319,7 @@ public class Exchange implements Serializable {
     }
 
     public String toTinyString() {
-        this.evaluateAffinity();
+        // this.evaluateAffinity();
         return this.libelle ; 
     }
 

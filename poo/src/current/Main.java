@@ -19,9 +19,9 @@ public class Main {
         }
         handler.serializeExchanges();
         handler.exportCSV();
+
+        // Mettre le noticing ?
         handler.updateLocalHistory();
         System.out.println(PeopleManager.history);
-
-        //System.out.println(handler.exchangeValues);
     }
 }
