@@ -166,8 +166,10 @@ public class Person implements Serializable {
     // Checking if there is an incoherence in the criteria
     // For example, if the person has an animal and is allergic to it
     public boolean isThereIncoherence() {
-        String hostHasAnimal = this.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
-        String guestAllergy = this.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
+        String hostHasAnimal = this.getCriteriaValue(Criteria.HOST_HAS_ANIMAL).toLowerCase();
+        String guestAllergy = this.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY).toLowerCase();
+
+        // System.out.println(hostHasAnimal + " : " + guestAllergy);
 
         if ("true".equals(guestAllergy) && "true".equals(hostHasAnimal)) {
             return true;

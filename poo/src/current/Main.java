@@ -14,12 +14,13 @@ public class Main {
         handler.firstWillVisitSecond("germany", "italy");
         handler.firstWillVisitSecond("morocco", "italy");
         handler.createVisits();
-        for (CountryVisit visit : handler.countriesVisits) {
-            //System.out.println(visit); 
+        for (CountryVisit visit : handler.countryVisits) {
+            System.out.println(visit); 
             //visit.serializeExchanges();
         }
         //handler.serializeExchanges();
-        handler.updateLocalHistory();
+        //handler.exportCSV();
+        //handler.updateLocalHistory();
         System.out.println(PeopleManager.history);
 
         //System.out.println(handler.exchangeValues);

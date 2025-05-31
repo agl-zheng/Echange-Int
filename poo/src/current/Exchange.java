@@ -39,13 +39,14 @@ public class Exchange implements Serializable{
 
     // Change the affinity score of the exchange by adding a value (int) following the ratio of the criteria.
     public void changeScore(int value, Criteria criteria) {
-        if (criteria.isMandatory) value+=1000;
+        // No Integer.MAX_VALUE to avoid problems, not needed
+        if (criteria.isMandatory) value+=9999;
         this.affinityScore += value * criteria.getRatio() ; // Default ratio is 1.0 
     }
 
     // Multiply the affinity score by a factor (double)
     public void changeScore(double value, Criteria criteria) {
-        if (criteria.isMandatory) value+=1000;
+        if (criteria.isMandatory) value+=9999;
         this.affinityScore *= (value * criteria.getRatio());
     }
 
@@ -82,9 +83,10 @@ public class Exchange implements Serializable{
     // Elle est adaptée du Python.
 
     public double evaluateAffinity() {
-        this.affinityScore = DEFAULT_AFFINITY_SCORE; // Réinitialisation du score d'affinité
-        // Gestion critère de type "boolean"
-        // si c'est true, un critère n'est pas respecté donc on pénalise le score
+        // Resseting affinity score
+        this.affinityScore = DEFAULT_AFFINITY_SCORE; 
+        // Following handlers treat "boolean" preferences
+        // If it is true, a criteria is not fulfilled, following in a score penality
 
         // Food differences
         if (foodHandler()) changeScore(10, Criteria.GUEST_FOOD_CONSTRAINT);
@@ -95,18 +97,36 @@ public class Exchange implements Serializable{
         // Do they need at least one common hobby?
         if (oneHobbyHandler()) changeScore(10, Criteria.NEED_ONE_HOBBY);
 
+        // History check
+        // True means they have been together before
+        // False means they have never been
+
+        String history = historyHandler();
+        // Lowering the score by a lot if the two wanted the same
+        if (history.equals("sameX2")) changeScore(0.1, Criteria.HISTORY);
+
+        // Lowering the score by a bit if one of the two wanted the same and the other doesn't mind
+        if (history.equals("sameX1")) changeScore(0.7, Criteria.HISTORY);
+        
+        // Raising it by a ton if one of the two wanted another person
+        // Criteria has two mandatory modes so we have to do the mandatoriness in the parameters 
+        if (history.equals("other")) changeScore(5010, Criteria.HISTORY);
+
+        // Other history results are not important. We'll skip
+        
         // Age difference
         this.affinityScore += (int) Math.round(this.birthDateHandler() * 10);
-
-        // History handling
 
         // Gender compatibility
         if (hostGenderHandler()) changeScore(1.5, Criteria.PAIR_GENDER);
         if (guestGenderHandler()) changeScore(1.5, Criteria.GENDER);
+
         // Lowering the score based on the number of common hobbies on a progressive scale
         // The more common hobbies, the lower the score
         this.affinityScore *= Math.pow(0.85, this.countCommonHobbies());
-        this.affinityScore = Math.round(this.affinityScore * 100.0) / 100.0; // Arrondi à deux décimales
+
+        // Rounding the score to two decimals
+        this.affinityScore = Math.round(this.affinityScore * 100.0) / 100.0;
         return this.affinityScore;
     }
 
@@ -226,10 +246,66 @@ public class Exchange implements Serializable{
         return false;
     }
 
+    // Returning the preference if at least one of the two persons expressed it
+    // Used after in comparison to the serialized history
+    public String pastPreferences() {
+        // Value of the exchange preference 
+        String res = "" ;
+
+        String guestHistoryPreference = this.getGuest().getCriteriaValue(Criteria.HISTORY);
+        String hostHistoryPreference = this.getHost().getCriteriaValue(Criteria.HISTORY);
+
+        // Both want "same"
+        if (guestHistoryPreference.equals("same") && hostHistoryPreference.equals("same")) {
+            res = "sameX2";
+        }
+        // If one prefers being with the same and the other doesn't want another person, it will be same for the two
+        else if (guestHistoryPreference.equals("same") && !hostHistoryPreference.equals("other") ||
+                hostHistoryPreference.equals("same") && !guestHistoryPreference.equals("other")) {
+            res = "sameX1";
+        }
+        // If one prefers other, it will be other for the two
+        else if (guestHistoryPreference.equals("other") || hostHistoryPreference.equals("other")) {
+            res = "other";
+        }
+
+        // At the end, it's empty, same, or other
+        return res ;
+    }
+
+    // Returning a string qualifying the history handling (empty, same, other)
+    public String historyHandler() {
+        for (Exchange e : PeopleManager.history) {
+            // They have been together before ?
+            if ((this.areThereSamePeople(e)) && (this.pastPreferences().equals("sameX1"))) {
+                return "sameX1";
+            }
+            if ((this.areThereSamePeople(e)) && (this.pastPreferences().equals("sameX2"))) {
+                return "sameX2";
+            }
+            if ((this.areThereSamePeople(e)) && (this.pastPreferences().equals("other"))) {
+                return "other";
+            }
+        }
+        // They have never been together before, then it doesn't matter, it's skipped anyway
+        return "" ;
+    }
+
+    // Checking if the same people are featured in the other exchange, in the same roles or reverted
+    public boolean areThereSamePeople(Exchange other) {
+        if (other == null) return false;
+        // Same host/guest or inverted host/guest
+        boolean direct = this.getHost().getID() == other.getHost().getID() &&
+                        this.getGuest().getID() == other.getGuest().getID();
+        boolean inverse = this.getHost().getID() == other.getGuest().getID() &&
+                        this.getGuest().getID() == other.getHost().getID();
+        return direct || inverse;
+    }
+
     // DISPLAY
     public String toBigString() {
         this.evaluateAffinity();
-        String res = "In the exchange featuring [" +
+        String res = "Exchange featuring [" +
                     "host: " + this.host.tinyToString() +
                     ", guest: " + this.guest.tinyToString() ;
         if (this.libelle != null && !this.libelle.isEmpty()) {
@@ -238,7 +314,7 @@ public class Exchange implements Serializable{
         } else {
             res += ']';
         }
-        return res+= ", the affinity score is: " + this.affinityScore + ".";
+        return res+= " with a affinity score valued at: " + this.affinityScore + ".";
     }
 
     public String toTinyString() {

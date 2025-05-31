@@ -5,14 +5,15 @@ import java.time.format.DateTimeParseException;
 import java.util.Map;
 
 public enum Criteria {
-    GUEST_ANIMAL_ALLERGY('B'),
+    GUEST_ANIMAL_ALLERGY('B', true),
     HOST_HAS_ANIMAL('B'),
     HOST_FOOD('T'),
-    GUEST_FOOD_CONSTRAINT('T'),
+    GUEST_FOOD_CONSTRAINT('T', true),
     PAIR_GENDER('T'),
     GENDER('T'),
     BIRTH_DATE('D'),
     COUNTRY_OF_ORIGIN('T'),
+    HISTORY('T'),
     NEED_ONE_HOBBY('B', true);
 
     private final char type; // Type du critère : 'B', 'T', 'N', ou 'D'
