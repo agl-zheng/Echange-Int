@@ -62,12 +62,26 @@ public class CountryVisit {
         return this.end;
     }
 
+    // Re-searching the best exchanges every time as the persons inside may have changed elsewhere
     public List<Exchange> getBestExchanges() {
         // Everyone is free again as we're searching another time
         this.unmarkAsUsed();
-
+        int n = Math.min(this.hostPersons.size(), guestPersons.size());
+        if (n > 10) {
+            System.out.println("Warning: Bruteforce method is not recommended for more than 10 hosts/guests due to performance issues.");
+            System.out.println("Therefore, the greedy method will be used instead. It does not guarantee the best matching, but is much faster.");
+            return this.getBestExchangesGreedy(); // Fallback to greedy method for large groups
+        } else {
+            return this.getBestExchangesBruteforce();
+        }
+    }
+    
+    // Old, not used
+    public List<Exchange> oldGetBestExchanges() {
         // Have the best exchanges been found yet ?
         if (this.bestExchanges.isEmpty() || this.bestExchanges==null) {
+            // Everyone is free again as we're searching another time
+            this.unmarkAsUsed();
             int n = Math.min(this.hostPersons.size(), guestPersons.size());
             if (n > 10) {
                 System.out.println("Warning: Bruteforce method is not recommended for more than 10 hosts/guests due to performance issues.");

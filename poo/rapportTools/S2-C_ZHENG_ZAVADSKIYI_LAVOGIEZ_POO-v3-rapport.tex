@@ -488,9 +488,9 @@ Tout au long du développement, nous testerons des jeux de données d'une struct
 
 \subsection{UML}
 
-figureCSV
-
 Les classes, qu'elles soient nouvelles ou modifiées, sont présentées ci-dessous.
+
+\insererfigure{img/version3/uml.png}{22cm}{Relations UML}{fig::v3::uml}
 
 Attaquons-nous maintenant à la description de tous ces changements.
 
@@ -597,24 +597,24 @@ public List<Exchange> getBestExchangesBruteforce() {
 Dans les cas où l'effectif est trop grand, l'algorithme précédent, fonctionnant par bruteforce, se révèle grandement inefficace. Bien que les scénarios d'évaluation de ce programme portent difficilement sur des effectifs mettant en difficulté le programme, nous avons tout de même écrit une méthode glouton cherchant pour chaque étudiant la meilleure affinité directe avec le prochain. Cette méthode est très rapide en terme d'exécution, mais elle ne trouve pas toujours la meilleure combinaison d'échanges. Elle reste utile et elle sera appelée dans le cas de trop grands effectifs par le mécanisme suivant :
 
 \begin{codebox}
+// Re-searching the best exchanges every time as the persons inside may have changed elsewhere
 public List<Exchange> getBestExchanges() {
-	if (this.bestExchanges.isEmpty() || this.bestExchanges==null) {
-		int n = Math.min(this.hostPersons.size(), guestPersons.size());
-		if (n > 10) {
-			System.out.println("Warning: Bruteforce method is not recommended for more than 10 hosts/guests due to performance issues.");
-			System.out.println("Therefore, the greedy method will be used instead. It does not guarantee the best matching, but is much faster.");
-			return this.getBestExchangesGreedy(); // Fallback to greedy method for large groups
-		} else {
-			return this.getBestExchangesBruteforce();
-		}
+	// Everyone is free again as we're searching another time
+	this.unmarkAsUsed();
+	int n = Math.min(this.hostPersons.size(), guestPersons.size());
+	if (n > 10) {
+		System.out.println("Warning: Bruteforce method is not recommended for more than 10 hosts/guests due to performance issues.");
+		System.out.println("Therefore, the greedy method will be used instead. It does not guarantee the best matching, but is much faster.");
+		return this.getBestExchangesGreedy(); // Fallback to greedy method for large groups
+	} else {
+		return this.getBestExchangesBruteforce();
 	}
-	return this.bestExchanges;
 }
 \end{codebox}
 
 \tsecnonum{Exemple de conflit Bruteforce | Glouton}
 
-\insererfigure{img/version3/greedyVsBf.png}{3cm}{Différents résultats trouvés}{fig::v3::grbf}
+\insererfigure{img/version3/greedyVsBf.png}{1.7cm}{Différents résultats trouvés}{fig::v3::grbf}
 
 \tsec{Enlever les mauvaises affinités}
 
@@ -984,10 +984,6 @@ public class Main {
 
 \insererfigure{img/version3/main.png}{9cm}{Résultat du scénario d'utilisation}{fig::v3::main}
 
-\tsec{Les difficultés rencontrées}
-
-Une difficulté récurrente a été de trouver les meilleurs échanges alors que les personnes que l'on marque ici
-
 \subsection{Modifications de Person}
 
 Person a été ici adapté aux nouveaux besoins !
@@ -1107,6 +1103,29 @@ BIRTH_DATE('D'),
 COUNTRY_OF_ORIGIN('T'),
 HISTORY('T'),
 NEED_ONE_HOBBY('B', true);
+\end{codebox}
+
+\tsec{Constructeurs ajustés en conséquence}
+
+\begin{codebox}
+// CONSTRUCTORS
+Criteria(char type) {
+	this(type, 1.0);
+}
+
+Criteria(char type, double ratio) {
+	this(type,ratio,false);
+}
+
+Criteria(char type, boolean isMandatory) {
+	this(type, 1.0, isMandatory);
+}
+
+Criteria(char type, double ratio, boolean isMandatory) {
+	this.type = type;
+	this.ratio = ratio;
+	this.isMandatory = isMandatory;
+}
 \end{codebox}
 
 \subsection{Modifications de Exchange}
@@ -1350,7 +1369,7 @@ Lorsqu'un int est en paramètre, la méthode augmentera le score de cette valeur
 
 Lorsqu'un double est en paramètre, la méthode multipliera le score par cette valeur.
 
-Cette différenciation est utile car lorsque l'on baisse le score, nous préférons le baisser par une multiplication afin d'être plus précis selon différentes situations. Par exemple, beaucoup de baisses utilisent un facteur de 0.5 par exemple.
+Cette différenciation est utile car lorsque l'on baisse le score, nous préférons le baisser par une multiplication afin d'être plus précis selon différentes situations. Par exemple, beaucoup de baisses utilisent un facteur de 0.5.
 
 \begin{codebox}
 // Change the affinity score of the exchange by adding a value (int) following the ratio of the criteria.
@@ -1368,6 +1387,252 @@ public void changeScore(double value, Criteria criteria) {
 \end{codebox}
 
 C'en est tout pour Exchange. Les modifications ont été assez importantes sur cette classe, mais la logique reste la même qu'en Graphes.
+
+\subsection{Classes de Test}
+
+Les tests seront maintenant plus fournis afin que peu importe les futures modifications, les situations présentées soient toujours résolues.
+
+Pour chaque partie, un test en particulier, jugé comme le plus intéressant, sera donné en extrait. Un commentaire l'accompagnera. Néanmoins, le code en contient encore plus !
+
+\tsec{Person}
+
+Ce test est assez simple. Person n'a pas vraiment à être testé car elle ne dépend pas d'autres classes, mais plutôt l'inverse. Person est principalement composé de fonctions simples de type getter | setter. Les tests restent couplés aux anciens, en enlevant les toString car l'ordre est aléatoire et n'a pas d'importance.
+
+\begin{codebox}
+	public class PersonTest {
+		
+		private Person alice;
+		
+		@BeforeEach
+		public void initTest() {
+			alice = new Person("Alice", "Smith");
+		}
+		
+		@Test
+		public void testAvailabilityAndMatching() {
+			// By default, a person is available and not matched
+			assertTrue(alice.isAvailable());
+			assertFalse(alice.isMatched());
+			assertTrue(alice.canBeMatched());
+			
+			// Set as matched, should not be available for new matches
+			alice.setMatched(true);
+			assertTrue(alice.isMatched());
+			assertFalse(alice.canBeMatched());
+			
+			// Set as unavailable, should not be available for new matches
+			alice.setMatched(false);
+			alice.setAvailability(false);
+			assertFalse(alice.isAvailable());
+			assertFalse(alice.canBeMatched());
+			
+			// Set as available again, should be available for matching
+			alice.setAvailability(true);
+			assertTrue(alice.canBeMatched());
+		}
+\end{codebox}
+
+\tsec{Exchange}
+
+Ici, nous testons le rapport des gens avec un historique simulé et l'influence sur leurs critères. L'ancien ExchangeTest est désormais obsolète, car nous avons supprimé la méthode isCompatible, sur laquelle ces tests s'appuyaient. Son adaptation est néanmoins implémentée dans ces tests.
+
+\begin{codebox}
+public class ExchangeTest {
+	
+	private Person alice;
+	private Person bob;
+	private Exchange e1;
+	
+	@BeforeEach
+	public void initTest() {
+		alice = new Person("Astana", "Nur-sultan");
+		bob = new Person("Bob", "Marley");
+		e1 = new Exchange(alice, bob);
+	}
+	
+	...
+	@Test
+	public void testHistoryHandlerWithPastExchanges() {
+		// Preparing
+		PeopleManager.history.clear();
+		
+		// Case "other"
+		alice.addCriteriaValue(Criteria.HISTORY, "other");
+		bob.addCriteriaValue(Criteria.HISTORY, "");
+		Exchange past = new Exchange(alice, bob);
+		PeopleManager.history.add(past);
+		assertTrue(e1.historyHandler().equals("other"));
+		
+		// Case "sameX2"
+		PeopleManager.history.clear();
+		alice.addCriteriaValue(Criteria.HISTORY, "same");
+		bob.addCriteriaValue(Criteria.HISTORY, "same");
+		Exchange past2 = new Exchange(alice, bob);
+		PeopleManager.history.add(past2);
+		assertTrue(e1.historyHandler().equals("sameX2"));
+		
+		// Case "sameX1"
+		PeopleManager.history.clear();
+		alice.addCriteriaValue(Criteria.HISTORY, "same");
+		bob.addCriteriaValue(Criteria.HISTORY, "");
+		Exchange past3 = new Exchange(alice, bob);
+		PeopleManager.history.add(past3);
+		assertTrue(e1.historyHandler().equals("sameX1"));
+		
+		// Case ""
+		PeopleManager.history.clear();
+		alice.addCriteriaValue(Criteria.HISTORY, "");
+		bob.addCriteriaValue(Criteria.HISTORY, "");
+		Exchange past4 = new Exchange(alice, bob);
+		PeopleManager.history.add(past4);
+		assertTrue(e1.historyHandler().equals(""));
+	}
+\end{codebox}
+
+\tsec{Criteria}
+
+Un seul test a été ajouté, car il n'y a eu qu'un seul nouveau critère.
+
+\begin{codebox}
+@Test
+void testCriteriaValueValid() {
+	assertTrue(Criteria.isCriteriaValueValid(Criteria.PREFERENCE_GENDER, "male"));
+	assertFalse(Criteria.isCriteriaValueValid(Criteria.PREFERENCE_GENDER, "femme"));
+	assertTrue(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "2000-01-01"));
+	assertFalse(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "2020-01-01"));
+	assertFalse(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "je suis le 8 mai 1212 et je suis mal écrit"));
+}
+\end{codebox}
+
+\tsec{CountryVisit}
+
+L'objectif sera ici de vérifier que les tailles obtenues à l'issue de situation d'échanges sont les bonnes. Si la logique vient à changer, les tailles doivent rester les mêmes.
+
+\begin{codebox}
+public class CountryVisitTest {
+	
+	private PeopleManager handler;
+	
+	@BeforeEach
+	public void initTest() {
+		handler = new PeopleManager("StackOfStudents");
+		handler.readCSV();
+		handler.sortByCountry();
+	}
+	
+	/* These tests are hard to write because :
+	
+	Not all the persons from the CSV are added to the effective database because many have incoherences
+	10 guests with 10 hosts doesn't always mean 10 exchanges because some are not compatible
+	
+	So these tests are more "predicted" and the main objective here is to observe if the expected numbers is still the same, which means the logic didn't change for whatever reason.
+	*/ 
+	
+    @Test 
+	public void testRoomForThreePoorItalians() {
+		handler.firstWillVisitSecond("poland", "italy");
+		handler.firstWillVisitSecond("spain", "italy");
+		
+		handler.createVisits();
+		CountryVisit visit1 = handler.getCountryVisit("poland", "italy");
+		CountryVisit visit2 = handler.getCountryVisit("spain", "italy");
+		
+		assertEquals("poland", visit1.getGuestCountry());
+		assertEquals("italy", visit1.getHostCountry());
+		
+		assertEquals("spain", visit2.getGuestCountry());
+		assertEquals("italy", visit2.getHostCountry());
+		
+		// Checking same size as before
+		assertEquals(visit1.getBestExchanges().size(), 10);
+		
+		// There are 3 italians left and 14 spaniards
+		
+		// But think about it : these 3 italians left were not compatible with the other poles
+		// It is very likely that their criterias are too strong to allow any compatibility with others.
+		
+		// This way, there is only one italian that is compatible with the spaniards, or at least does not have a horrible affinity.
+		assertEquals(visit2.getBestExchanges().size(), 1);
+	}
+}
+\end{codebox}
+
+\tsec{PeopleManager}
+
+Pour finir, ce test portera sur :
+
+\begin{itemize}
+	\item Le succès de la sérialisation d'un échange type
+	\item Le succès de sa désérialisation
+\end{itemize}
+
+\begin{codebox}
+// Mostly about serialization tests
+public class PeopleManagerTest {
+	
+	private PeopleManager handler;
+	
+	@BeforeEach
+	public void setup() {
+		// Use the provided CSV file for a realistic test
+		handler = new PeopleManager("StackOfStudents");
+		handler.readCSV();
+		handler.sortByCountry();
+	}
+	
+	@Test
+	public void testSerializationAndHistoryUpdate() {
+		// Setup a visit and create exchanges
+		handler.firstWillVisitSecond("poland", "italy");
+		handler.createVisits();
+		
+		// Serialize the best exchanges
+		handler.serializeExchanges();
+		
+		// Check that the file was created
+		File serFile = new File(PeopleManager.SERIALIZED_VISIT_HISTORY_PATH);
+		assertTrue(serFile.exists(), "Serialized file should exist after serialization");
+		
+		// Clear the static history and update it from the file
+		PeopleManager.history.clear();
+		assertEquals(0, PeopleManager.history.size());
+		
+		handler.updateLocalHistory();
+		
+		// After update, history should be filled with Exchange objects
+		assertFalse(PeopleManager.history.isEmpty(), "History should be loaded from the serialized file");
+		for (Exchange e : PeopleManager.history) {
+			assertNotNull(e.getHost());
+			assertNotNull(e.getGuest());
+			assertTrue(e.getAffinityScore() > 0 || e.getAffinityScore() == 0);
+		}
+	}
+}
+\end{codebox}
+
+\tsec{Bonus : AllTests}
+
+Ce petit morceau de code permet de tout lancer à la fois afin de détecter un changement pouvant être critique.
+
+\begin{codebox}
+package current;
+
+import org.junit.platform.suite.api.SelectClasses;
+import org.junit.platform.suite.api.Suite;
+
+// This class runs all test classes in the 'current' package
+@Suite
+@SelectClasses({
+	PersonTest.class,
+	CriteriaTest.class,
+	ExchangeTest.class,
+	CountryVisitTest.class,
+	PeopleManagerTest.class
+})
+public class AllTests {
+	// No code needed, the annotations handle everything
+}
+\end{codebox}
 
 \subsection{Conclusion et critiques de ce rendu}
 

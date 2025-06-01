@@ -42,7 +42,7 @@ public class CountryVisitTest {
 
         // 13 best exchanges (14 poles visiting 13 italians) at max
         // Though some were impossible because of too high affinity.
-        assertEquals(visit.getBestExchangesBruteforce().size(), 10);
+        assertEquals(visit.getBestExchanges().size(), 10);
     }
 
     @Test 
@@ -61,7 +61,7 @@ public class CountryVisitTest {
         assertEquals("italy", visit2.getHostCountry());
 
         // Checking same size as before
-        assertEquals(visit1.getBestExchangesBruteforce().size(), 10);
+        assertEquals(visit1.getBestExchanges().size(), 10);
 
         // There are 3 italians left and 14 spaniards
 
@@ -69,6 +69,6 @@ public class CountryVisitTest {
         // It is very likely that their criterias are too strong to allow any compatibility with others.
 
         // This way, there is only one italian that is compatible with the spaniards, or at least does not have a horrible affinity.
-        assertEquals(visit2.getBestExchangesBruteforce().size(), 1);
+        assertEquals(visit2.getBestExchanges().size(), 1);
     }
 }
