@@ -20,6 +20,10 @@ public class CountryVisit {
     
     private List<Exchange> bestExchanges;
 
+    // Affinity score cleaning threshold
+    
+    private final static double AFFINITY_CLEANING_THRESHOLD = 200.0 ;
+
     // First argument is the guest country, second is the host country
     public CountryVisit(String guestCountry, String hostCountry) {
         // Default duration is 7 days from today
@@ -218,7 +222,7 @@ public class CountryVisit {
         if (this.bestExchanges == null) return;
         List<Exchange> exchangesToRemove = new ArrayList<>();
         for (Exchange e : this.bestExchanges) {
-            if (e.evaluateAffinity() > 200.0) {
+            if (e.evaluateAffinity() > CountryVisit.AFFINITY_CLEANING_THRESHOLD) {
                 exchangesToRemove.add(e);
             }
         }

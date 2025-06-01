@@ -9,8 +9,16 @@
 \contentsline {subsection}{\numberline {2.2}Réflexion}{7}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}UML}{7}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}Modifications de \texttt {Person}}{8}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Modifications de \texttt {Criteria}}{10}{subsection.2.5}%
-\contentsline {subsection}{\numberline {2.6}Modifications de \texttt {Exchange}}{13}{subsection.2.6}%
-\contentsline {subsection}{\numberline {2.7}Classes de Test}{14}{subsection.2.7}%
-\contentsline {section}{\numberline {3}Rendu 3}{16}{section.3}%
-\contentsline {section}{\numberline {4}Rendu 4}{17}{section.4}%
+\contentsline {subsection}{\numberline {2.5}Modifications de \texttt {Criteria}}{9}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Modifications de \texttt {Exchange}}{12}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Classes de Test}{13}{subsection.2.7}%
+\contentsline {section}{\numberline {3}Rendu 3}{15}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Attentes}{15}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Réflexion}{15}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}UML}{16}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Nouvelle classe : CountryVisit}{16}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Nouvelle classe : PeopleManager}{21}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Modifications de Person}{22}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Modifications de Criteria}{24}{subsection.3.7}%
+\contentsline {subsection}{\numberline {3.8}Modifications de Exchange}{25}{subsection.3.8}%
+\contentsline {section}{\numberline {4}Rendu 4}{31}{section.4}%

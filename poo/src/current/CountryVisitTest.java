@@ -25,7 +25,6 @@ public class CountryVisitTest {
     So these tests are more "predicted" and the main objective here is to observe if the expected numbers is still the same.
     */ 
 
-
     @Test 
     public void testTenDelightedExchanges() {
         handler.firstWillVisitSecond("poland", "italy");

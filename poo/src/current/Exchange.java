@@ -63,7 +63,6 @@ public class Exchange implements Serializable {
     // Evaluates the affinity between the host and the guest
     // This method is based on version 3 of the graphs.
     // It is adapted from Python.
-
     public double evaluateAffinity() {
         // Resetting affinity score
         this.affinityScore = DEFAULT_AFFINITY_SCORE; 
@@ -231,7 +230,6 @@ public class Exchange implements Serializable {
 
     // Returning the preference if at least one of the two persons expressed it
     // Used after in comparison to the serialized history
-
     public String pastPreferences() {
         String guestPref = this.getGuest().getCriteriaValue(Criteria.HISTORY);
         String hostPref = this.getHost().getCriteriaValue(Criteria.HISTORY);
@@ -255,13 +253,13 @@ public class Exchange implements Serializable {
     public String historyHandler() {
         for (Exchange e : PeopleManager.history) {
             // They have been together before ?
-            if ((this.areThereSamePeople(e)) && (this.pastPreferences().equals("sameX1"))) {
+            if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX1"))) {
                 return "sameX1";
             }
-            if ((this.areThereSamePeople(e)) && (this.pastPreferences().equals("sameX2"))) {
+            if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX2"))) {
                 return "sameX2";
             }
-            if ((this.areThereSamePeople(e)) && (this.pastPreferences().equals("other"))) {
+            if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("other"))) {
                 return "other";
             }
         }
@@ -270,7 +268,7 @@ public class Exchange implements Serializable {
     }
 
     // Checking if the same people are featured in the other exchange, in the same roles or reverted
-    public boolean areThereSamePeople(Exchange other) {
+    public boolean hasSamePersons(Exchange other) {
         if (other == null) return false;
         // Same host/guest or inverted host/guest
         boolean direct = this.getHost().getID() == other.getHost().getID() &&

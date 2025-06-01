@@ -6,32 +6,34 @@
 \usepackage{uml} % Ce package permet des diagrammes UML simples
 \tcbuselibrary{skins, listings}
 \newtcblisting{codebox}{
-  enhanced, 
-  colback=black!3!white, 
-  toprule=1pt, 
-  bottomrule=1pt,
-  leftrule=0pt, 
-  rightrule=0pt, 
-  arc=0mm, 
-  attach boxed title to top left={yshift=-9pt, xshift=4pt},
-  title = Java,
-  coltitle= black, 
-  boxed title style={colback=white},
-  listing only,
-  listing options={
-	language=java,
-	breaklines,
-	keywordstyle = \color{green!60!black},
-	keywordstyle = {[2]\color{orange}},
-	commentstyle = \color{gray}\itshape,
-	stringstyle  = \color{blue},
-	showstringspaces=false,
-	numbers = left,
-	numberstyle = \tiny,
-	stepnumber=1,
-	numbersep = 20pt
-  },
+	enhanced, 
+	colback=black!3!white, 
+	toprule=1pt, 
+	bottomrule=1pt,
+	leftrule=0pt, 
+	rightrule=0pt, 
+	arc=0mm, 
+	attach boxed title to top left={yshift=-9pt, xshift=4pt},
+	title = Java,
+	coltitle=black, 
+	boxed title style={colback=white},
+	listing only,
+	fontupper=\footnotesize, % réduction de la taille du code
+	listing options={
+		language=java,
+		breaklines,
+		keywordstyle=\color{red!60!black},
+		keywordstyle={[2]\color{orange}},
+		commentstyle=\color{gray}\itshape,
+		stringstyle=\color{blue},
+		showstringspaces=false,
+		numbers=left,
+		numberstyle=\tiny,
+		stepnumber=1,
+		numbersep=10pt % réduit l'espace entre le code et les numéros
+	},
 }
+
 % pour les accents
 \lstset{
 	literate=
@@ -452,7 +454,7 @@ Bonne nouvelle, \textbf{nous avons tout réalisé !}
 D'autres changements mineurs : 
 Les commentaires dans le code ont été \textbf{réécrits en anglais} afin que le projet, une fois visible sur notre portfolio, ait une plus grande portée.
 
-Avant, d'aller tête la première dans notre IDE favori, il est important de réfléchir à comment nous allons implémenter ces attentes. 
+Avant d'aller tête la première dans notre IDE favori, il est important de réfléchir à comment nous allons implémenter ces attentes. 
 
 \subsection{Réflexion}
 
@@ -465,7 +467,7 @@ Traitons les attentes une par une et trouvons-y une procédure de traitement :
 Nous devons ici lire un CSV contenant les personnes sujettes à de futurs échanges !
 
 La forme du CSV est donnée dans le sujet à la fin.
-Une petite retouche mineur a été de renommer les critères de façon à ce qu'ils aient le même nom que celui de la forme. Cela ne change rien au code, mais il est largement préférable que les deux aient le même nom.
+Une petite retouche mineure a été de renommer les critères de façon à ce qu'ils aient le même nom que celui de la forme. Cela ne change rien au code, mais il est largement préférable que les deux aient le même nom.
 
 Ensuite, une fonction \textbf{readCSV()} a été imaginée, avec un mécanisme de \textit{try with resources} pour s'habituer à une lecture propre.
 
@@ -473,12 +475,517 @@ L'idée sera ensuite de recréer les attributs de la personne un par un pour ens
 
 \tsec{Export d'un résultat en CSV}
 
+L'objectif ici est d'exporter les meilleurs échanges.
+Nous pensons y mettre : Le pays hôte, le pays visiteur, les dates et quelques informations sur les personnes, pour finir par le score.
+
+\tsec{Gestion de l'historique par sérialisation binaire}
+
+Après avoir été introduit à la sérialisation en cours, nous devrions être en mesure de pouvoir sérialiser un objet List<Exchange> de tous les échanges passés (soit tous ceux considérés comme les meilleurs avec une date de fin antérieure à aujourd'hui). Le reconstruire permettra de l'appliquer à un objet List<Exchange> history de type static accessible partout. Dans la classe Exchange, nous comparerons l'effectif de l'échange actuel (this) à ceux passés.
+
+\tsec{Implémentation d'un jeu de données}
+
+Tout au long du développement, nous testerons des jeux de données d'une structure identique à celle donnée. Ils seront décrits et appliqués lors de tests !
 
 \subsection{UML}
 
-
-
 figureCSV
+
+Les classes, qu'elles soient nouvelles ou modifiées, sont présentées ci-dessous. Pour toute information supplémentaire, le code contient beaucoup plus de commentaires qu'avant et beaucoup de réponses peuvent s'y trouver.
+
+\subsection{Nouvelle classe : CountryVisit}
+
+Il est temps que les visites entre pays aient maintenant leur propre classe !
+Cette classe a pour objectif d'inclure un pays hôte et un pays visiteur, avec une liste de personnes des pays mentionnés. Ensuite, il conviendra de déterminer les meilleurs échanges en appelant la gestion du score d'affinité dans la classe Exchange.
+
+\tsec{Les attributs}
+
+\begin{codebox}
+private String guestCountry;
+private String hostCountry;
+
+private List<Person> guestPersons = new ArrayList<>();
+private List<Person> hostPersons = new ArrayList<>();
+
+// Start and end dates of the exchange
+private LocalDate start ;
+private LocalDate end ;
+
+private List<Exchange> bestExchanges;
+\end{codebox}
+
+On considère que les constructeurs sont bien spécifiés, avec des getters | setters l'étant de même.
+
+\tsec{Fonctions d'interaction}
+
+Afin de modifier les données d'un objet CountryVisit, certaines méthodes sont utiles :
+
+\begin{codebox}
+// Adding guests
+public void addGuests(List<Person> guests) {
+	for (Person p : guests) {
+		if (p.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN).equalsIgnoreCase(this.guestCountry)) {
+			this.guestPersons.add(p);
+		}
+	}
+}
+
+// Adding hosts
+public void addHosts(List<Person> hosts) {
+	for (Person p : hosts) {
+		if (p.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN).equalsIgnoreCase(this.hostCountry)) {
+			this.hostPersons.add(p);
+		}
+	}
+}
+\end{codebox}
+
+\tsec{Comment déterminer les meilleurs échanges ?}
+
+Il s'agit ici de déterminer la meilleure combinaison d'échanges au sein d'un effectif donné. Ici, l'effectif comprend les hôtes et les visiteurs. La finalité est d'avoir la combinaison avec la somme des scores la plus faible.
+
+Le nombre de combinaisons est, habituellement, pour N la taille de la matrice carrée, N factorielle (N!). De ce fait, la complexité peut très vite devenir insoutenable pour le programme.
+
+Pour ce faire, le problème se résout couramment avec l'algorithme hongrois. Néanmoins, il s'agit d'un algorithme assez long à écrire et à mettre en place. De nombreuses bibliothèques Java comme JGrapht implémentent des algorithmes très optimisés capables de résoudre notre problème. Dans le cadre de ce sujet, une solution bruteforce sera appliquée afin de faire au plus simple.
+
+Cette partie du code a été la plus difficile à trouver, autant dans sa réflexion que dans son écriture. Par conséquent certaines fonctions sont réutilisées de ce que nous pouvons trouver sur le Web.
+
+Le code est assez long, et le mettre dans son entièreté ici reviendrait à inonder la page. Il se trouve alors dans la classe CountryVisit, de façon bien commentée.
+
+\begin{codebox}
+public List<Exchange> getBestExchangesBruteforce() {
+    [...]
+	[code permettant de trouver "best", la List<Exchange> qui contient la somme minimale du cout des affectations]
+	
+	// System.out.println("Bruteforce Total Affinity: " + minSum);
+	this.bestExchanges = best;
+	
+	// Cleaning too high affinity scores
+	this.cleanInvalidExchanges();
+	
+	// Remaining exchanges persons are marked as matched and are not available for any other exchange yet.
+	this.markAsUsed();
+	
+	if (this.bestExchanges == null) {
+		this.bestExchanges = new ArrayList<>();
+	}
+	return this.bestExchanges;
+}
+\end{codebox}
+
+\tsec{La méthode glouton}
+
+Dans les cas où l'effectif est trop grand, l'algorithme précédent, fonctionnant par bruteforce, se révèle grandement inefficace. Bien que les scénarios d'évaluation de ce programme portent difficilement sur des effectifs mettant en difficulté le programme, nous avons tout de même écrit une méthode glouton cherchant pour chaque étudiant la meilleure affinité directe avec le prochain. Cette méthode est très rapide en terme d'exécution, mais elle ne trouve pas toujours la meilleure combinaison d'échanges. Elle reste utile et elle sera appelée dans le cas de trop grands effectifs par le mécanisme suivant :
+
+\begin{codebox}
+public List<Exchange> getBestExchanges() {
+	if (this.bestExchanges.isEmpty() || this.bestExchanges==null) {
+		int n = Math.min(this.hostPersons.size(), guestPersons.size());
+		if (n > 10) {
+			System.out.println("Warning: Bruteforce method is not recommended for more than 10 hosts/guests due to performance issues.");
+			System.out.println("Therefore, the greedy method will be used instead. It does not guarantee the best matching, but is much faster.");
+			return this.getBestExchangesGreedy(); // Fallback to greedy method for large groups
+		} else {
+			return this.getBestExchangesBruteforce();
+		}
+	}
+	return this.bestExchanges;
+}
+\end{codebox}
+
+\tsecnonum{Exemple de conflit Bruteforce | Glouton}
+
+\insererfigure{img/version3/greedyVsBf.png}{3cm}{Différents résultats trouvés}{fig::v3::grbf}
+
+\tsec{Enlever les mauvaises affinités}
+
+Une mauvaise affinité est caractérisée par un score d'affinité trop élevé (dans notre algorithme, environ supérieur à 100, et 200 pour une très mauvaise affinité). Néanmoins, cela n'empêche pas de se retrouver avec des échanges incompatibles | horribles dans la meilleure combinaison d'échanges, faute de mieux. Ne souhaitant pas se retrouver avec des personnes ne s'entendant pas du tout, il convient de les enlever.
+
+\begin{codebox}
+// Some scores may have been selected but they are way too high.
+// It is better to remove them as their affinity is horrible. They will never get along with each other
+// Better not get them together in any world
+public void cleanInvalidExchanges() {
+	if (this.bestExchanges == null) return;
+	List<Exchange> exchangesToRemove = new ArrayList<>();
+	for (Exchange e : this.bestExchanges) {
+		if (e.evaluateAffinity() > CountryVisit.AFFINITY_CLEANING_THRESHOLD) {
+			exchangesToRemove.add(e);
+		}
+	}
+	this.bestExchanges.removeAll(exchangesToRemove);
+}
+\end{codebox}
+
+\tsecnonum{Même situation avec et sans nettoyage}
+
+\insererfigure{img/version3/nocleaning.png}{8cm}{Résultat sans nettoyage}{fig::v3::nocleaning}
+
+\insererfigure{img/version3/cleaning.png}{6cm}{Résultat avec nettoyage (seuil 200.0)}{fig::v3::nocleaning}
+
+\tsec{Rendre les personnes non disponibles pour de futurs échanges}
+
+Lorsque les meilleurs échanges sont trouvés, il convient de rendre les personnes y figurant comme indisponibles, dans le sens où elles ne sont disponibles que pour un échange à la fois.
+
+\begin{codebox}
+// Marks the people in the best exchange as used
+// They won't be available for any other exchange.
+public void markAsUsed() {
+	try {
+		for (Exchange e : this.bestExchanges) {
+			e.getHost().setMatched(true);
+			e.getGuest().setMatched(true);
+			e.setAffected(true);
+		}
+	} catch (NullPointerException e) {
+		System.out.println("Error while setting matched persons: " + e.getMessage());
+	}
+}
+\end{codebox}
+
+C'en est fini pour les fonctionnalités utiles de cette classe. Cette classe a été particulièrement détaillée en raison de son importance vitale dans ce programme.
+
+\subsection{Nouvelle classe : PeopleManager}
+
+Cette classe sera relativement abstraite dans le sens où elle a vocation à être unique. Elle sert principalement d'interaction entre la classe Main et le reste du programme. Comme son nom l'indique, cette classe va gérer les flux de personnes, pour les attribuer à des pays, qui seront attribués à des CountryVisit, qui seront attribués à des Exchange... pour finir par les sauvegarder par sérialisation et exportation CSV.
+
+\subsection{Modifications de Person}
+
+Person a été ici adapté aux nouveaux besoins !
+
+\tsec{Les attributs ajoutés}
+
+Il s'agit ici d'un ID unique, et de deux attributs booléens utiles pour la suite.
+
+isAvailable indique si quelqu'un est disponible pour un échange. S'il est blessé par exemple, il sera mis à false.
+isMatched indique si quelqu'un figure dans une combinaison des meilleurs échanges. S'il y figure, il sera mis à true.
+
+\begin{codebox}
+// ATTRIBUTES
+private static int cpt = 1; // Unique ID counter for each person
+
+private final int ID = cpt++; // Unique and final ID for each person
+
+private boolean isAvailable = true ; 
+
+// Matched in the lowest weight graph
+// A matched person is still available, but is not available for new exchanges
+private boolean isMatched = false ; 
+\end{codebox}
+
+\tsec{Des constructeurs plus précis}
+
+Par soucis du détail, il convient d'écrire plusieurs constructeurs gérant plusieurs cas de figure.
+La vérification des critères est désormais plus adaptée en cas d'appel futur dans la lecture du CSV (PeopleManager).
+
+\begin{codebox}
+// Chained constructors to allow flexibility in instantiation
+
+// Case where no parameters are given
+public Person() {
+	this("Unknown", "Unknown", new HashMap<Criteria, String>(), new ArrayList<String>());
+}
+
+public Person(String firstName, String lastName) {
+	this(firstName, lastName, new HashMap<Criteria, String>(), new ArrayList<String>());
+}
+
+public Person(String firstName, String lastName, HashMap<Criteria, String> criteriaValues) {
+	this(firstName, lastName, criteriaValues, new ArrayList<String>());
+}
+
+public Person(String firstName, String lastName, ArrayList<String> hobbies) {
+	this(firstName, lastName, new HashMap<Criteria, String>(), hobbies);
+}
+
+public Person(String firstName, String lastName, HashMap<Criteria, String> criteriaValues, ArrayList<String> hobbies) {
+	this.firstName = firstName;
+	this.lastName = lastName;
+	this.criteriaValues = new HashMap<Criteria, String>();
+	for (Criteria crit : criteriaValues.keySet()) {
+		String value = criteriaValues.get(crit);
+		this.addCriteriaValue(crit, value);
+		// La méthode addCriteriaValue gère déjà la validation
+		// Il vaut mieux un ajout individuel pour chaque critère plutôt qu'un qui bloque tout.
+	}
+	this.hobbies = hobbies;
+	this.meetingSpecificCountryRules();
+}
+\end{codebox}
+
+\tsec{Adaptation accrue en vue du CSV}
+
+Dans le CSV donné en modèle, des types booléens ont comme donnée yes | no. Il s'agit en réalité de true | false, alors il convient de les convertir afin de s'adapter au mieux à la structure donnée dans la méthode addCriteriaValue.
+
+\begin{codebox}
+// Associating a criteria with a value in the criteriaValues map.
+public void addCriteriaValue(Criteria criteria, String value) {
+	value = value.toLowerCase();
+	// Transforming "yes" and "no" to "true" and "false"
+	// for boolean criterias
+	if (value.equals("yes")) value = "true" ;
+	else if (value.equals("no")) value = "false" ;
+	
+	if (Criteria.isCriteriaTypeValid(criteria, value) && Criteria.isCriteriaValueValid(criteria, value)) {
+		this.criteriaValues.put(criteria, value);
+	}
+	if (criteria == Criteria.COUNTRY_OF_ORIGIN) {
+		this.meetingSpecificCountryRules(); // Verifying the specific country rules
+	}
+}
+\end{codebox}
+
+\tsec{Le reste}
+
+D'autres méthodes ont été ajoutées, mais elles sont déjà assez implicites dans leur nom pour ne pas devoir les mentionner, s'agissant principalement de getters | setters, ou de toString améliorés. Ces méthodes seront utilisées par la suite et leur fonctionnement est celui attendu de par leur nom.
+
+\subsection{Modifications de Criteria}
+
+\tsec{Les attributs ajoutés}
+
+\begin{codebox}
+// Ratio used to measure the impact given to the criteria when changing the score
+private double ratio ;
+
+// Mandatoriness of the criteria (insane score added)
+public boolean isMandatory = false; 
+\end{codebox}
+
+\tsecnonum{Application de ces attributs}
+
+\begin{codebox}
+GUEST_ANIMAL_ALLERGY('B', true),
+HOST_HAS_ANIMAL('B'),
+HOST_FOOD('T'),
+GUEST_FOOD_CONSTRAINT('T', true),
+PAIR_GENDER('T'),
+GENDER('T'),
+BIRTH_DATE('D'),
+COUNTRY_OF_ORIGIN('T'),
+HISTORY('T'),
+NEED_ONE_HOBBY('B', true);
+\end{codebox}
+
+\begin{comment}
+	caca
+\end{comment}
+
+\subsection{Modifications de Exchange}
+
+La classe Exchange a autant été améliorée qu'adaptée aux besoins de ce rendu. L'objectif de cette classe sera de donner un score d'affinité entre un hôte et un visiteur selon leurs caractéristiques. L'algorithme jugeant de l'importance de ces critères a déjà été discuté et appliqué dans la partie Graphes de cette SAÉ. Une version Python avait été écrite et de ce fait, il sera facile de l'adapter en Java.
+
+\tsec{Les attributs ajoutés}
+
+\begin{codebox}
+private double affinityScore = DEFAULT_AFFINITY_SCORE;
+private static final double DEFAULT_AFFINITY_SCORE = 10.0;
+
+public boolean affected = false ;
+\end{codebox}
+
+\tsec{Suppression de isCompatible}
+
+La méthode isCompatible n'est aujourd'hui plus utile car elle ne répond plus à nos besoins. Elle est supprimée. Sa logique est remplacée dans la fonction qui suit.
+
+\tsec{L'attribution d'un score d'affinité}
+
+Cette méthode va, selon le retour de différents Handler (des gestionnaires) traitant de Criteria, modifier le score afin d'en donner un jugeant de la compatibilité de l'hôte et du visiteur.
+
+\begin{codebox}
+public double evaluateAffinity() {
+	// Resetting affinity score
+	this.affinityScore = DEFAULT_AFFINITY_SCORE; 
+	// Following handlers treat "boolean" preferences
+	// If it is true, a criteria is not fulfilled, following in a score penalty
+	
+	// Food differences
+	if (foodHandler()) changeScore(10, Criteria.GUEST_FOOD_CONSTRAINT);
+	
+	// Animal differences
+	if (animalHandler()) changeScore(10, Criteria.GUEST_ANIMAL_ALLERGY);
+	
+	// Do they need at least one common hobby?
+	if (oneHobbyHandler()) changeScore(10, Criteria.NEED_ONE_HOBBY);
+	
+	// History check, true means they have been together before
+
+	String history = historyHandler();
+	// Lowering the score by a lot if the two wanted the same
+	if (history.equals("sameX2")) changeScore(0.1, Criteria.HISTORY);
+	
+	// Lowering the score by a bit if one of the two wanted the same and the other doesn't mind
+	if (history.equals("sameX1")) changeScore(0.7, Criteria.HISTORY);
+	
+	// Raising it by a ton if one of the two wanted another person
+	// Criteria has two mandatory modes so we have to do the mandatoriness in the parameters 
+	if (history.equals("other")) changeScore(5010, Criteria.HISTORY);
+
+	// Age difference
+	this.affinityScore += (int) Math.round(this.birthDateHandler() * 10);
+	
+	// Gender compatibility
+	if (hostGenderHandler()) changeScore(1.5, Criteria.PAIR_GENDER);
+	if (guestGenderHandler()) changeScore(1.5, Criteria.GENDER);
+	
+	// Lowering the score based on the number of common hobbies on a progressive scale
+	// The more common hobbies, the lower the score
+	this.affinityScore *= Math.pow(0.85, this.countCommonHobbies());
+	
+	this.affinityScore = Math.round(this.affinityScore * 100.0) / 100.0;
+	return this.affinityScore;
+}
+\end{codebox}
+
+\tsec{Les gestionnaires de critères (Handler)}
+
+\tsecnonum{Les booléens}
+
+\begin{codebox}
+public boolean oneHobbyHandler() {
+	String hostRule = this.host.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
+	String guestRule = this.guest.getCriteriaValue(Criteria.NEED_ONE_HOBBY);    
+	
+	if ("true".equals(hostRule) || "true".equals(guestRule)) {
+		return this.countCommonHobbies() < 1;
+	}
+	return false;
+}
+
+public boolean animalHandler() {
+	String hostHasAnimal = this.host.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
+	String guestAllergy = this.guest.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
+	
+	if ("true".equals(guestAllergy) && "true".equals(hostHasAnimal)) {
+		return true;
+	}
+	return false;
+}
+
+public boolean hostGenderHandler() {
+	String hostPrefGender = this.host.getCriteriaValue(Criteria.PAIR_GENDER);
+	String guestGender = this.guest.getCriteriaValue(Criteria.GENDER);
+	try {
+		if (!hostPrefGender.equals(guestGender)) {
+			return true;
+		}
+	} catch (NullPointerException e) {
+		// If one of the criteria is not defined, we consider it compatible
+		return false;
+	}
+	
+	return false;
+}
+\end{codebox}
+
+\begin{codebox}
+public boolean guestGenderHandler() {
+	String guestPrefGender = this.guest.getCriteriaValue(Criteria.PAIR_GENDER);
+	String hostGender = this.host.getCriteriaValue(Criteria.GENDER);
+	try {
+		if (!guestPrefGender.equals(hostGender)) {
+			return true;
+		}
+	} catch (NullPointerException e) {
+		// If one of the criteria is not defined, we consider it compatible
+		return false;
+	}
+	return false;
+}
+
+public boolean foodHandler() {
+	String hostFood = this.host.getCriteriaValue(Criteria.HOST_FOOD);
+	String guestFood = this.guest.getCriteriaValue(Criteria.GUEST_FOOD_CONSTRAINT);
+	try {
+		if (!hostFood.equals(guestFood)) {
+			return true;
+		}
+	} catch (NullPointerException e) {
+		// If one of the criteria is not defined, we consider it compatible
+		return false;
+	}
+	return false;
+}
+\end{codebox}
+
+\tsec{Le gestionnaire d'historique}
+
+Parcourant une liste désérialisée d'échanges passés, nous pouvons déterminer si les personnes figurant dans l'échange courant ont déjà eu un échange par le passé afin de traiter leurs préférences vis-à-vis de l'historique.
+
+\begin{codebox}
+public String pastPreferences() {
+	String guestPref = this.getGuest().getCriteriaValue(Criteria.HISTORY);
+	String hostPref = this.getHost().getCriteriaValue(Criteria.HISTORY);
+	
+	// If null, set to empty string
+	if (guestPref==null) guestPref="";
+	if (hostPref==null) hostPref="";
+	
+	// Both want the same 
+	if (guestPref.equals("same") && hostPref.equals("same")) return "sameX2";
+	// If one prefers other, it will be other for the two
+	if (guestPref.equals("other") || hostPref.equals("other")) return "other";
+	// One of the two would like the same, the other doesn't mind
+	if (guestPref.equals("same") || hostPref.equals("same")) return "sameX1";
+	
+	return "";
+}
+
+// Returning a string qualifying the history handling (empty, same, other)
+public String historyHandler() {
+	for (Exchange e : PeopleManager.history) {
+		if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX1"))) {
+			return "sameX1";
+		}
+		if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX2"))) {
+			return "sameX2";
+		}
+		if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("other"))) {
+			return "other";
+		}
+	} // They have never been together before, then it doesn't matter, it's skipped anyway
+	return "" ;
+}
+
+// Checking if the same people are featured in the other exchange, in the same roles or reverted
+public boolean hasSamePersons(Exchange other) {
+	if (other == null) return false;
+	// Same host/guest or inverted host/guest
+	boolean direct = this.getHost().getID() == other.getHost().getID() &&
+	this.getGuest().getID() == other.getGuest().getID();
+	boolean inverse = this.getHost().getID() == other.getGuest().getID() &&
+	this.getGuest().getID() == other.getHost().getID();
+	return direct || inverse;
+}
+\end{codebox}
+
+\tsec{Changer le score selon le critère}
+
+Une méthode changeant le score est utile après avoir vérifié le retour des Handler, comme le montre le code.
+
+En cas de critère qualifié de contrainte rédhibitoire non respecté, le score est augmenté de façon à ce qu'il soit toujours strictement supérieur à n'importe quel échange n'ayant pas de contrainte rédhibitoire non respectée, avec une affinité quelconque.
+
+Lorsqu'un int est en paramètre, la méthode augmentera le score de cette valeur.
+
+Lorsqu'un double est en paramètre, la méthode multipliera le score par cette valeur.
+
+Cette différenciation est utile car lorsque l'on baisse le score, nous préférons le baisser par une multiplication afin d'être plus précis selon différentes situations. Par exemple, beaucoup de baisses utilisent un facteur de 0.5 par exemple.
+
+\begin{codebox}
+// Change the affinity score of the exchange by adding a value (int) following the ratio of the criteria.
+public void changeScore(int value, Criteria criteria) {
+	// No Integer.MAX_VALUE to avoid problems, not needed
+	if (criteria.isMandatory) value+=9999;
+	this.affinityScore += value * criteria.getRatio() ; // Default ratio is 1.0 
+}
+
+// Multiply the affinity score by a factor (double)
+public void changeScore(double value, Criteria criteria) {
+	if (criteria.isMandatory) value+=9999;
+	this.affinityScore *= (value * criteria.getRatio());
+}
+\end{codebox}
+
+C'en est tout pour Exchange. Les modifications ont été assez importantes sur cette classe, mais la logique reste la même qu'en Graphes.
+
 
 \section{Rendu 4}
 

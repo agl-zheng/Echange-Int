@@ -1,28 +1,12 @@
-public class CriteriaTest {
-	
-	private Person alice;
-	
-	@BeforeEach
-	void setUp() {
-		alice = new Person("Alice", "Smith");
-		alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
-		alice.addCriteriaValue(Criteria.PREFERENCE_GENDER, "Female");
-	}
-	
-	@Test
-	void testCriteriaTypeValid() {
-		assertTrue(Criteria.isCriteriaTypeValid(Criteria.HOST_HAS_ANIMAL, "true"));
-		assertFalse(Criteria.isCriteriaTypeValid(Criteria.HOST_HAS_ANIMAL, "yes"));
-		assertTrue(Criteria.isCriteriaTypeValid(Criteria.PREFERENCE_GENDER, "male"));
-		assertFalse(Criteria.isCriteriaTypeValid(Criteria.COUNTRY_OF_ORIGIN, ""));
-	}
-	
-	@Test
-	void testCriteriaValueValid() {
-		assertTrue(Criteria.isCriteriaValueValid(Criteria.PREFERENCE_GENDER, "male"));
-		assertFalse(Criteria.isCriteriaValueValid(Criteria.PREFERENCE_GENDER, "femme"));
-		assertTrue(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "2000-01-01"));
-		assertFalse(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "2020-01-01"));
-		assertFalse(Criteria.isCriteriaValueValid(Criteria.DATE_OF_BIRTH, "je suis le 8 mai 1212 et je suis mal écrit"));
-	}
-}	
+// Change the affinity score of the exchange by adding a value (int) following the ratio of the criteria.
+public void changeScore(int value, Criteria criteria) {
+	// No Integer.MAX_VALUE to avoid problems, not needed
+	if (criteria.isMandatory) value+=9999;
+	this.affinityScore += value * criteria.getRatio() ; // Default ratio is 1.0
+}
+
+// Multiply the affinity score by a factor (double)
+public void changeScore(double value, Criteria criteria) {
+	if (criteria.isMandatory) value+=9999;
+	this.affinityScore *= (value * criteria.getRatio());
+}

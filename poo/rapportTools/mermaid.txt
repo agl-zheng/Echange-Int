@@ -1,0 +1,62 @@
+classDiagram
+    class CountryVisit {
+        - String guestCountry
+        - String hostCountry
+        - List<Person> guestPersons
+        - List<Person> hostPersons
+        - LocalDate start
+        - LocalDate end
+        - List<Exchange> bestExchanges
+        + getBestExchangesBruteforce()
+        + getBestExchangesGreedy()
+        + cleanInvalidExchanges()
+        + markAsUsed()
+        + addGuests(List<Person>)
+        + addHosts(List<Person>)
+    }
+
+    class PeopleManager {
+        - List<Person> rawPeople
+        - Map<String, List<Person>> peopleByCountry
+        - Map<String, String> countriesAssociations
+        - List<CountryVisit> countryVisits
+        - static List<Exchange> history
+        + readCSV()
+        + exportCSV()
+        + serializeExchanges()
+        + updateLocalHistory()
+        + sortByCountry()
+        + firstWillVisitSecond(String, String)
+    }
+
+    class Person {
+        - String forename
+        - String name
+        - Map<Criteria, String> criteriaValues
+        - List<String> hobbies
+        - boolean matched
+        + boolean canBeMatched()
+        + boolean isThereIncoherence()
+    }
+
+    class Exchange {
+        - Person host
+        - Person guest
+        - boolean affected
+        + double evaluateAffinity()
+        + double getAffinityScore()
+        + String toTinyString()
+    }
+
+    class Criteria {
+        COUNTRY_OF_ORIGIN
+        // ... other criteria
+    }
+
+    CountryVisit --> Person : uses
+    CountryVisit --> Exchange : creates
+    PeopleManager --> CountryVisit : manages
+    PeopleManager --> Person : manages
+    PeopleManager --> Exchange : manages
+    Exchange --> Person : pairs
+    Person --> Criteria : uses
