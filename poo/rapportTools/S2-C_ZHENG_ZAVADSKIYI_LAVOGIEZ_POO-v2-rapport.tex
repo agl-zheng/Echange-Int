@@ -490,7 +490,28 @@ Tout au long du développement, nous testerons des jeux de données d'une struct
 
 figureCSV
 
-Les classes, qu'elles soient nouvelles ou modifiées, sont présentées ci-dessous. Pour toute information supplémentaire, le code contient beaucoup plus de commentaires qu'avant et beaucoup de réponses peuvent s'y trouver.
+Les classes, qu'elles soient nouvelles ou modifiées, sont présentées ci-dessous.
+
+Attaquons-nous maintenant à la description de tous ces changements.
+
+\obs{Des commentaires ont été retirés du code affiché en extraits afin de le raccourcir. Les fichiers de code contiendront alors plus d'informations qu'ici et sont disponibles pour éclaircir tout manque de clarté.}
+
+\obs{L'ordre de présentation est également important et nous essayons de présenter les éléments avant qu'ils soient utilisés ailleurs.}
+
+\subsection{Nouveau dossier : res}
+
+Ce dossier, nommé par convention, contiendra nos fichiers CSV, contenant les informations nécessaires à la construction de futurs objets Person.
+
+\insererfigure{img/version3/arbo.png}{3cm}{Arborescence des éléments}{fig::v3::arbo}
+
+\begin{itemize}
+	\item data, contenant les données prises en entrée
+	\item results, contenant les données en sortie (exportation CSV, sérialisation)
+\end{itemize}
+
+Les fichiers CSV contiennent tous le même en-tête, tandis que le fichier sérialisé ne contient que du binaire, ne nécessitant donc aucune extension.
+
+\insererfigure{img/version3/apercufichier.png}{8cm}{Aperçu du contenu d'un fichier data}{fig::v3::apercufichier}
 
 \subsection{Nouvelle classe : CountryVisit}
 
@@ -554,20 +575,19 @@ Le code est assez long, et le mettre dans son entièreté ici reviendrait à ino
 \begin{codebox}
 public List<Exchange> getBestExchangesBruteforce() {
     [...]
-	[code permettant de trouver "best", la List<Exchange> qui contient la somme minimale du cout des affectations]
-	
-	// System.out.println("Bruteforce Total Affinity: " + minSum);
-	this.bestExchanges = best;
+	[code permettant de trouver "best", un objet List<Exchange> qui contient la somme minimale du cout des affectations]
+%	
+    this.bestExchanges = best;
+
+	if (this.bestExchanges == null) {
+		this.bestExchanges = new ArrayList<>();
+	}
 	
 	// Cleaning too high affinity scores
 	this.cleanInvalidExchanges();
 	
 	// Remaining exchanges persons are marked as matched and are not available for any other exchange yet.
 	this.markAsUsed();
-	
-	if (this.bestExchanges == null) {
-		this.bestExchanges = new ArrayList<>();
-	}
 	return this.bestExchanges;
 }
 \end{codebox}
@@ -647,6 +667,326 @@ C'en est fini pour les fonctionnalités utiles de cette classe. Cette classe a �
 \subsection{Nouvelle classe : PeopleManager}
 
 Cette classe sera relativement abstraite dans le sens où elle a vocation à être unique. Elle sert principalement d'interaction entre la classe Main et le reste du programme. Comme son nom l'indique, cette classe va gérer les flux de personnes, pour les attribuer à des pays, qui seront attribués à des CountryVisit, qui seront attribués à des Exchange... pour finir par les sauvegarder par sérialisation et exportation CSV.
+
+Il faut voir un objet PeopleManager comme un individu omniscient aux capacités de gestion hors-normes et disposant de nombreux contacts.
+
+Cette classe comprend beaucoup de fonctions. Elles peuvent paraître obscures, mais un scénario ainsi que son résultat seront donnés à la fin de cette sous-section afin de décrire leurs liens.
+
+\tsec{Les attributs}
+
+\begin{codebox}
+// Everyone from the CSV file
+protected List<Person> rawPeople = new ArrayList<Person>();
+
+// A country featuring its people
+protected Map<String, List<Person>> peopleByCountry = new HashMap<String, List<Person>>();
+
+// A country visiting another (first is the guest, second is the host)
+protected Map<String, String> countriesAssociations = new HashMap<String, String>(); 
+
+// Exchanges between people, with their affinity scores
+protected List<CountryVisit> countryVisits = new ArrayList<CountryVisit>();
+
+// History of the past exchanges (Static)
+public static List<Exchange> history = new ArrayList<Exchange>();
+
+// Some file names | file paths
+// Final paths that may not be modified
+
+// Resources path
+final static String MY_PATH = "res/";
+
+// Two sub-directories
+final static String MY_DATA_PATH = MY_PATH + "data/";
+final static String MY_RESULT_PATH = MY_PATH + "results/";
+
+// Serialized exports
+final static String SERIALIZED_VISIT_HISTORY_FILE = "SerializedVisitHistory";
+final static String SERIALIZED_VISIT_HISTORY_PATH = MY_RESULT_PATH + SERIALIZED_VISIT_HISTORY_FILE;
+
+// Readable exports (won't be used in the program further)
+final static String HUMANLY_READABLE_VISIT_HISTORY_FILE = "HumanlyReadableVisitHistory.csv";
+final static String HUMANLY_READABLE_VISIT_HISTORY_PATH = MY_RESULT_PATH + HUMANLY_READABLE_VISIT_HISTORY_FILE;
+
+// Changeable paths (Person database)
+String myPersonFile ; // Called in constructor
+String myPeoplePath ;
+\end{codebox}
+
+\tsec{Lecture du CSV}
+
+La fonction suivante a été réécrite plusieurs fois afin de gérer la totalité des cas auquel le programme peut être confronté. L'utilisation d'un Scanner dans le try rend le programme plus clair. Si l'on détecte une incohérence dans les déclarations de la Person, on ne l'ajoutera pas au jeu effectif de données. Autrement, elle est ajoutée à une liste locale pour pouvoir ensuite être traitée selon les opérations demandées au programme !
+
+\begin{codebox}
+public void readCSV() {
+	try (Scanner scanner = new Scanner(new File(this.myPeoplePath))) {
+		if (!scanner.hasNextLine()) return; // fichier vide
+		String headerLine = scanner.nextLine();
+		String[] headers = headerLine.split(",");
+		while (scanner.hasNextLine()) {
+			String line = scanner.nextLine();
+			String[] values = line.split(",", -1);
+			if (values.length != headers.length) continue;
+			
+			String forename = "";
+			String name = "";
+			HashMap<Criteria, String> criteriaValues = new HashMap<>();
+			ArrayList<String> hobbies = new ArrayList<>();
+			
+			for (int i = 0; i < headers.length; i++) {
+				String col = headers[i].trim().toUpperCase();
+				String val = values[i].trim();
+				if (val.isEmpty()) continue;
+				
+				if (col.equals("FORENAME")) forename = val;
+				else if (col.equals("NAME")) name = val;
+				else if (col.equals("HOBBIES")) {
+					String[] hobbyArr = val.split(";");
+					for (String h : hobbyArr) {
+						if (!h.trim().isEmpty()) hobbies.add(h.trim());
+					}
+				}
+\end{codebox}
+
+\begin{codebox}
+				else {
+						try {
+							Criteria crit = Criteria.valueOf(col);
+							criteriaValues.put(crit, val);
+						} catch (IllegalArgumentException e) {
+							// Ignore unknown columns
+						}
+					}
+				}
+				if (!forename.isEmpty() && !name.isEmpty()) {
+					// Creating the person
+					Person p = new Person(forename, name, criteriaValues, hobbies);
+					
+					// Checking incoherence in the Person criterias (check function doc)
+					// If there is one, we won't add this person to the practical dataset
+					if (p.isThereIncoherence()) {
+						System.out.println("Sorry, but " + p.tinyToString() + " had an animal while being allergic to them... We can't trust this person.");
+					}
+					else { 
+						rawPeople.add(p);
+					}
+				}
+			}
+		} catch (FileNotFoundException e) {
+			System.out.println("File not found : " + e.getMessage());
+		}
+	}
+\end{codebox}
+
+\tsec{Gestion des CountryVisit}
+
+La classe a des relations évidentes avec l'objet précédemment énoncé, CountryVisit. Des attributs de PeopleManager y font alors référence et ils sont exploités dans ces fonctions.
+
+\begin{codebox}
+// Sorting the people by their country using a map
+public void sortByCountry() {
+	for (Person p : this.rawPeople) {
+		String country = p.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
+		if (country == null || country.isEmpty()) continue; // Skip if no country
+		
+		List<Person> countryList = peopleByCountry.getOrDefault(country, new ArrayList<>());
+		countryList.add(p);
+		peopleByCountry.put(country, countryList);
+	}
+}
+
+// A country visiting another
+public void firstWillVisitSecond(String country1, String country2) {
+	try {
+		this.countriesAssociations.put(country1, country2);
+	} catch (NullPointerException e) {
+		System.out.println("One of the countries is associated to a null value : " + e.getMessage());
+	} catch (Exception e) {
+		System.out.println("Error while associating the countries : " + e.getMessage());
+	}   
+}
+
+// Creating country visits based on the associations
+// All the Person from the CSV File will be added to the country visit following the guest | host nature of their country in the visit
+public void createVisits() {
+	for (Map.Entry<String, String> entry : this.countriesAssociations.entrySet()) {
+		String guestCountry = entry.getKey();
+		String hostCountry = entry.getValue();
+		
+		List<Person> guestPersons = this.peopleByCountry.get(guestCountry);
+		List<Person> hostPersons = this.peopleByCountry.get(hostCountry);
+		
+		if (guestPersons != null && hostPersons != null) {
+			CountryVisit visit = new CountryVisit(guestCountry, hostCountry);
+			visit.addGuests(guestPersons);
+			visit.addHosts(hostPersons);
+			this.countryVisits.add(visit);
+		}
+	}
+}
+\end{codebox}
+
+\tsec{La sortie}
+
+\tsecnonum{Exportation CSV (lisible par l'humain)}
+
+Ici, nous exportons les meilleurs échanges au format CSV pour le rendre lisible par l'humain, contrairement au format binaire. Ce fichier n'a pas vocation à être utilisé par le programme. Il doit juste permettre un partage des données en étant lisible par l'humain.
+
+\begin{codebox}
+// CSV Export
+// This method exports the best exchanges for each country visit to a human-readable CSV file.
+// The CSV includes host/guest countries, dates, IDs, and affinity scores for each exchange.
+// It is useful for sharing results or analyzing them outside the program.
+public void exportCSV() {
+	try (FileWriter fw = new FileWriter(HUMANLY_READABLE_VISIT_HISTORY_PATH)) {
+		// Write the CSV header
+		fw.write("HOST_COUNTRY,GUEST_COUNTRY,START_DATE,END_DATE,HOST_ID,GUEST_ID,AFFINITY_SCORE\r\n");
+		// Iterate over all country visits
+		for (CountryVisit visit : this.countryVisits) {
+			String hostCountry = visit.getHostCountry();
+			String guestCountry = visit.getGuestCountry();
+			String startDate = "";
+			if (visit.getStart() != null) startDate = visit.getStart().toString(); // Format start date if present
+			String endDate = "";
+			if (visit.getEnd() != null) endDate = visit.getEnd().toString(); // Format end date if present
+			// For each best exchange in the visit, write a line in the CSV
+			for (Exchange e : visit.getBestExchanges()) {
+				int hostId = e.getHost().getID();
+				int guestId = e.getGuest().getID();
+				double score = e.evaluateAffinity(); // Calculate the affinity score for this exchange
+				fw.write(hostCountry + "," + guestCountry + "," + startDate + "," + endDate + "," +
+				hostId + "," + guestId + "," + String.format("%.2f", score) + "\r\n");
+			}
+		}
+	} 
+	// Handle file not found error (should not happen if path is correct)
+	catch (FileNotFoundException e) {
+		System.out.println("File not found: " + e.getMessage());
+		e.printStackTrace();
+	}
+	// Handle IO errors (disk full, permission denied, etc.)
+	catch (IOException e) {
+		System.out.println("Access error: " + e.getMessage());
+		e.printStackTrace();
+	}
+	// Handle any other unexpected exception
+	catch (Exception e) {
+		System.out.println("Writing error: " + e.getMessage());
+		e.printStackTrace();
+	}
+}
+\end{codebox}
+
+\tsecnonum{Sérialisation binaire}
+
+La sérialisation est un processus d'exportation de données très rapides car nous sauvegardons un objet au format binaire.
+
+En l'occurence, il s'agit de constituer en historique, revenant alors à sauvegarder la liste des échanges passés, revenant alors à sauvegarder la liste des meilleurs échanges (les considérant comme acquis).
+
+Nous allons donc créer un objet List<Exchange> de tous les meilleurs échanges créés par un PeopleManager.
+PeopleManager dispose également d'un objet "local" List<Exchange> history, destiné à contenir l'objet désérialisé après. L'objet history est en mode public static afin d'être accessible partout. Ce n'est pas un secret et tout le monde mérite de pouvoir connaître l'historique.
+
+\begin{codebox}
+// SERIALIZATION 
+
+// We will save exchanges labelled as the best exchanges possible
+// As these best exchanges are done, they are part of history
+// Adding everything on one only stream to do things properly
+/**
+* Serializes all best exchanges from all country visits into a single file.
+* This allows for easy loading of exchange history in future runs.
+*/
+public void serializeExchanges() {
+	List<Exchange> allExchanges = new ArrayList<>();
+	for (CountryVisit visit : this.countryVisits) {
+		for (Exchange e : visit.getBestExchanges()) {
+			System.out.println(e);
+			allExchanges.add(e);
+		}
+	}
+	try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(PeopleManager.SERIALIZED_VISIT_HISTORY_PATH))) {
+		oos.writeObject(allExchanges);
+	} catch (Exception e) {
+		System.out.println(e.getStackTrace());
+	}
+}
+
+// Associating history  
+/**
+* Loads the exchange history from the serialized file and updates the static history list.
+* This is useful for affinity calculations that depend on past exchanges.
+*/
+public void updateLocalHistory() {
+	try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File(PeopleManager.SERIALIZED_VISIT_HISTORY_PATH)))) {
+		// Read the list of exchanges
+		// History is now the list of exchanges read from the file
+		PeopleManager.history = (List<Exchange>) ois.readObject();
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+\end{codebox}
+
+\tsecnonum{Désérialisation}
+
+Afin de remplir l'objet history de PeopleManager, le fichier binaire contenant l'objet précédemment sérialisé sera lu.
+
+\begin{codebox}
+// Associating history  
+/**
+* Loads the exchange history from the serialized file and updates the static history list.
+* This is useful for affinity calculations that depend on past exchanges.
+*/
+public void updateLocalHistory() {
+	try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File(PeopleManager.SERIALIZED_VISIT_HISTORY_PATH)))) {
+		// Read the list of exchanges
+		// History is now the list of exchanges read from the file
+		PeopleManager.history = (List<Exchange>) ois.readObject();
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
+}
+
+\end{codebox}
+
+\tsec{Scénario d'utilisation typique}
+
+Afin que les fonctions précédemment énoncées soient plus claires, il vaut mieux donner le scénario dans lequel elles seront amenées à être utilisées ! 
+
+\begin{codebox}
+// Main example of usage
+public class Main {
+	public static void main(String[] args) {
+		// Classe anonyme concrète pour instancier PersonHandler
+		PeopleManager handler = new PeopleManager("HalfStack") {};
+		handler.readCSV();
+		//PeopleManager.displayPeople(handler.rawPeople);
+		
+		handler.sortByCountry();
+		//System.out.println(handler.peopleByCountry);
+		
+		handler.firstWillVisitSecond("poland", "italy");
+		handler.firstWillVisitSecond("germany", "italy");
+		handler.firstWillVisitSecond("morocco", "italy");
+		handler.createVisits();
+		for (CountryVisit visit : handler.countryVisits) {
+			System.out.println(visit); 
+			// (La meilleure combinaison d'échanges est appelée dans le toString)
+		}
+		handler.serializeExchanges();
+		handler.exportCSV();
+		
+		handler.updateLocalHistory();
+		System.out.println(PeopleManager.history);
+	}
+}
+\end{codebox}
+
+\insererfigure{img/version3/main.png}{9cm}{Résultat du scénario d'utilisation}{fig::v3::main}
+
+\tsec{Les difficultés rencontrées}
+
+Une difficulté récurrente a été de trouver les meilleurs échanges alors que les personnes que l'on marque ici
 
 \subsection{Modifications de Person}
 
@@ -740,6 +1080,10 @@ D'autres méthodes ont été ajoutées, mais elles sont déjà assez implicites 
 
 \subsection{Modifications de Criteria}
 
+L'objectif ici est de pouvoir spécifier si un critère est rédhibitoire ou non.
+
+Un "ratio" est également ajouté, afin de déterminer l'importance attribuée au critère. Ce ratio est appelé lors de la modification du score en conséquence du traitement du critère. Il sera utilisé dans la partie IHM principalement (avec une jauge), donc il ne devrait pas être utilisé ici.
+
 \tsec{Les attributs ajoutés}
 
 \begin{codebox}
@@ -764,10 +1108,6 @@ COUNTRY_OF_ORIGIN('T'),
 HISTORY('T'),
 NEED_ONE_HOBBY('B', true);
 \end{codebox}
-
-\begin{comment}
-	caca
-\end{comment}
 
 \subsection{Modifications de Exchange}
 
@@ -906,6 +1246,49 @@ public boolean foodHandler() {
 }
 \end{codebox}
 
+\tsecnonum{L'écart d'âge}
+
+Cette méthode n'est qu'une traduction du code réalisé en Python lors de la partie graphes.
+
+\begin{codebox}
+/**
+* Calculates a score based on the age difference between host and guest.
+* Returns a value to be added to the affinity score.
+*/
+public double birthDateHandler() {
+	String hostBirth = this.host.getCriteriaValue(Criteria.BIRTH_DATE);
+	String guestBirth = this.guest.getCriteriaValue(Criteria.BIRTH_DATE);
+	if (hostBirth != null && guestBirth != null && !hostBirth.isEmpty() && !guestBirth.isEmpty()) {
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+		LocalDate today = LocalDate.now();
+		LocalDate hostDate = LocalDate.parse(hostBirth, formatter);
+		LocalDate guestDate = LocalDate.parse(guestBirth, formatter);
+		
+		int hostAge = Period.between(hostDate, today).getYears();
+		int guestAge = Period.between(guestDate, today).getYears();
+		double ageMoyen = (hostAge + guestAge) / 2.0;
+		
+		int diffMois = Math.abs((hostDate.getYear() - guestDate.getYear()) * 12 + (hostDate.getMonthValue() - guestDate.getMonthValue()));
+		
+		double scoreAge = 0;
+		if (diffMois <= 18) {
+			scoreAge += (diffMois / 12.0) * Math.pow(0.9, ageMoyen);
+			scoreAge *= 0.9;
+		} else {
+			scoreAge += (diffMois / 12.0) * Math.pow(0.9, ageMoyen);
+			scoreAge *= 1.5;
+		}
+		return scoreAge;
+		// arbitrary weighting
+	}
+	return 0.0;
+}
+\end{codebox}
+
+\tsecnonum{Le nombre de hobbies}
+
+La méthode countCommonHobbies reste inchangée.
+
 \tsec{Le gestionnaire d'historique}
 
 Parcourant une liste désérialisée d'échanges passés, nous pouvons déterminer si les personnes figurant dans l'échange courant ont déjà eu un échange par le passé afin de traiter leurs préférences vis-à-vis de l'historique.
@@ -986,8 +1369,13 @@ public void changeScore(double value, Criteria criteria) {
 
 C'en est tout pour Exchange. Les modifications ont été assez importantes sur cette classe, mais la logique reste la même qu'en Graphes.
 
+\subsection{Conclusion et critiques de ce rendu}
+
+Notre programme répond aux demandes de ce rendu, mais il se peut qu'il ait des vulnérabilités. Les demandes à satisfaire sont faisables, mais mêlées entre elles, elles peuvent mener à des conflits entre les demandes. Une critique à faire porterait sûrement sur notre façon de trouver les échanges qui peut être assez bancale (notamment sur markAsUsed et unmarkAsUsed). Il est bon de critiquer son code et nous avons tâché de le faire en le remettant très souvent en question. Le développement pur n'est pas forcément notre qualité première, donc nous essayons de compenser cela par une conception théorique réfléchie au maximum.
 
 \section{Rendu 4}
+
+\merci
 
 \end{document}
 

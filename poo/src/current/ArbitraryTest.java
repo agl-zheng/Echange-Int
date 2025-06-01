@@ -1,6 +1,6 @@
 package current;
 
-// Cette classe est un test visuel arbitraire.
+// This class is used to run any test to get quick display
 public class ArbitraryTest {
     public static void main(String[] args) {
         Person alice = new Person("Alice", "Smith");
@@ -14,7 +14,7 @@ public class ArbitraryTest {
 
         // One wants "same", the other doesn't care
         alice.addCriteriaValue(Criteria.HISTORY, "same");
-        bob.addCriteriaValue(Criteria.HISTORY, "gugu");
+        bob.addCriteriaValue(Criteria.HISTORY, "");
         System.out.println("One wants same, other doesn't care: " + e1.pastPreferences()); // sameX1
 
         // One wants "other"

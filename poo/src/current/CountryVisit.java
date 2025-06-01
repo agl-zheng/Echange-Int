@@ -18,10 +18,9 @@ public class CountryVisit {
     private LocalDate start ;
     private LocalDate end ;
     
-    private List<Exchange> bestExchanges;
+    private List<Exchange> bestExchanges = new ArrayList<Exchange>();
 
     // Affinity score cleaning threshold
-    
     private final static double AFFINITY_CLEANING_THRESHOLD = 200.0 ;
 
     // First argument is the guest country, second is the host country
@@ -64,6 +63,10 @@ public class CountryVisit {
     }
 
     public List<Exchange> getBestExchanges() {
+        // Everyone is free again as we're searching another time
+        this.unmarkAsUsed();
+
+        // Have the best exchanges been found yet ?
         if (this.bestExchanges.isEmpty() || this.bestExchanges==null) {
             int n = Math.min(this.hostPersons.size(), guestPersons.size());
             if (n > 10) {
@@ -74,6 +77,7 @@ public class CountryVisit {
                 return this.getBestExchangesBruteforce();
             }
         }
+        // There is already one
         return this.bestExchanges;
     }
 
@@ -163,7 +167,7 @@ public class CountryVisit {
                     // If this pairing has a lower total affinity than the current one considered the best, keep it as the best
                     if (sum < minSum) {
                         minSum = sum;
-                        best = new ArrayList<>();
+                        best = new ArrayList<Exchange>();
                         // Recreate the best exchanges list from the last current pairing
                         for (Exchange ex : current) {
                             best.add(new Exchange(ex.getHost(), ex.getGuest()));
@@ -175,15 +179,15 @@ public class CountryVisit {
         // System.out.println("Bruteforce Total Affinity: " + minSum);
         this.bestExchanges = best;
 
+        if (this.bestExchanges == null) {
+            this.bestExchanges = new ArrayList<Exchange>();
+        }
+
         // Cleaning too high affinity scores
         this.cleanInvalidExchanges();
 
-        // Remaining exchanges persons are marked as matched and are not available for any other exchange yet.
+        // Remaining exchanges persons are marked as matched and are not available for any other exchange yet
         this.markAsUsed();
-
-        if (this.bestExchanges == null) {
-            this.bestExchanges = new ArrayList<>();
-        }
         return this.bestExchanges;
     }
 
@@ -243,6 +247,19 @@ public class CountryVisit {
         }
     }
 
+    // Unmarks people at every exchange
+    public void unmarkAsUsed() {
+        try {
+            for (Exchange e : this.bestExchanges) {
+                e.getHost().setMatched(false);
+                e.getGuest().setMatched(false);
+                e.setAffected(false);
+            }
+        } catch (NullPointerException e) {
+            System.out.println("Error while setting matched persons: " + e.getMessage());
+        }
+    }
+
     // Greedy method: fast, but does not guarantee the best matching
     // Use for large groups
     public List<Exchange> getBestExchangesGreedy() {
@@ -287,20 +304,19 @@ public class CountryVisit {
         this.bestExchanges = result;
         
         // Same end logic as bruteforce
+        if (this.bestExchanges == null) {
+            this.bestExchanges = new ArrayList<>();
+        }
 
         this.cleanInvalidExchanges();
 
         this.markAsUsed();
-
-        if (this.bestExchanges == null) {
-            this.bestExchanges = new ArrayList<>();
-        }
         return this.bestExchanges;
     }
 
     // DISPLAY 
     public String toString() {
-        this.getBestExchangesBruteforce(); // Ensure best exchanges are calculated before displaying
+        this.getBestExchanges(); // Ensure best exchanges are calculated before displaying
         if (this.bestExchanges == null) {
             this.bestExchanges = new ArrayList<>();
         }

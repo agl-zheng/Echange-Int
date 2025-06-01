@@ -16,9 +16,11 @@
 \contentsline {subsection}{\numberline {3.1}Attentes}{15}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Réflexion}{15}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}UML}{16}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Nouvelle classe : CountryVisit}{16}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}Nouvelle classe : PeopleManager}{21}{subsection.3.5}%
-\contentsline {subsection}{\numberline {3.6}Modifications de Person}{22}{subsection.3.6}%
-\contentsline {subsection}{\numberline {3.7}Modifications de Criteria}{24}{subsection.3.7}%
-\contentsline {subsection}{\numberline {3.8}Modifications de Exchange}{25}{subsection.3.8}%
-\contentsline {section}{\numberline {4}Rendu 4}{31}{section.4}%
+\contentsline {subsection}{\numberline {3.4}Nouveau dossier : res}{16}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Nouvelle classe : CountryVisit}{17}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Nouvelle classe : PeopleManager}{22}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Modifications de Person}{34}{subsection.3.7}%
+\contentsline {subsection}{\numberline {3.8}Modifications de Criteria}{36}{subsection.3.8}%
+\contentsline {subsection}{\numberline {3.9}Modifications de Exchange}{37}{subsection.3.9}%
+\contentsline {subsection}{\numberline {3.10}Conclusion et critiques de ce rendu}{44}{subsection.3.10}%
+\contentsline {section}{\numberline {4}Rendu 4}{45}{section.4}%

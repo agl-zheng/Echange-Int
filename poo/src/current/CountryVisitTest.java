@@ -12,7 +12,7 @@ public class CountryVisitTest {
 
     @BeforeEach
     public void initTest() {
-        handler = new PeopleManager("StackOfStudents") {};
+        handler = new PeopleManager("StackOfStudents");
         handler.readCSV();
         handler.sortByCountry();
     }
@@ -22,7 +22,7 @@ public class CountryVisitTest {
     Not all the persons from the CSV are added to the effective database because many have incoherences
     10 guests with 10 hosts doesn't always mean 10 exchanges because some are not compatible
 
-    So these tests are more "predicted" and the main objective here is to observe if the expected numbers is still the same.
+    So these tests are more "predicted" and the main objective here is to observe if the expected numbers is still the same, which means the logic didn't change for whatever reason.
     */ 
 
     @Test 
@@ -40,7 +40,7 @@ public class CountryVisitTest {
         // 14 poles
         assertEquals(visit.getGuestPersons().size(), 14);
 
-        // 13 best exchanges (14 polish people visiting 13 italian people) at max
+        // 13 best exchanges (14 poles visiting 13 italians) at max
         // Though some were impossible because of too high affinity.
         assertEquals(visit.getBestExchangesBruteforce().size(), 10);
     }

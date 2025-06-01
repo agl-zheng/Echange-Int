@@ -6,17 +6,32 @@ import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
+/**
+ * The Exchange class represents a pairing between a host and a guest for an exchange program.
+ * It contains all logic for affinity calculation, compatibility checks, and display formatting.
+ * This class is serializable for saving exchange history.
+ */
 public class Exchange implements Serializable {
+    // The host person in the exchange
     private Person host;
+    // The guest person in the exchange
     private Person guest;
+    // A unique label for the exchange, based on year and participant IDs
     private String libelle;
 
+    // The affinity score for this exchange (lower is better)
     private double affinityScore = DEFAULT_AFFINITY_SCORE;
+    // Default affinity score before any calculation
     private static final double DEFAULT_AFFINITY_SCORE = 10.0;
 
+    // Indicates if this exchange has been assigned/used in a solution
     public boolean affected = false ;
 
-    // CONSTRUCTORS 
+    // CONSTRUCTORS
+    /**
+     * Constructs an Exchange between a host and a guest.
+     * The label is generated automatically.
+     */
     public Exchange(Person host, Person guest) {
         this.host = host;
         this.guest = guest;
@@ -25,32 +40,42 @@ public class Exchange implements Serializable {
 
     // GETTERS
 
+    /** Returns the host of the exchange. */
     public Person getHost() {
         return this.host;
     }
 
+    /** Returns the guest of the exchange. */
     public Person getGuest() {
         return this.guest;
     }
 
+    /** Returns the current affinity score of the exchange. */
     public double getAffinityScore() {
         return this.affinityScore;
     }
 
-    // "SETTERS"
+    // SETTERS
 
+    /** Sets the affected status of the exchange (used in assignment algorithms). */
     public void setAffected(boolean affected) {
         this.affected = affected;
     }
 
-    // Change the affinity score of the exchange by adding a value (int) following the ratio of the criteria.
+    /**
+     * Adds a value to the affinity score, weighted by the criteria's ratio.
+     * If the criteria is mandatory, a large penalty is added.
+     */
     public void changeScore(int value, Criteria criteria) {
         // No Integer.MAX_VALUE to avoid problems, not needed
         if (criteria.isMandatory) value+=9999;
         this.affinityScore += value * criteria.getRatio() ; // Default ratio is 1.0 
     }
 
-    // Multiply the affinity score by a factor (double)
+    /**
+     * Multiplies the affinity score by a value, weighted by the criteria's ratio.
+     * If the criteria is mandatory, a large penalty is added.
+     */
     public void changeScore(double value, Criteria criteria) {
         if (criteria.isMandatory) value+=9999;
         this.affinityScore *= (value * criteria.getRatio());
@@ -60,9 +85,11 @@ public class Exchange implements Serializable {
     // Outdated method, but kept for compatibility with the previous version.
     // May be called in the case where a Criteria is mandatory and does not allow the exchange to be made.
 
-    // Evaluates the affinity between the host and the guest
-    // This method is based on version 3 of the graphs.
-    // It is adapted from Python.
+    /**
+     * Evaluates the affinity between the host and the guest.
+     * Applies penalties or bonuses based on various criteria and preferences.
+     * Returns the final affinity score (lower is better).
+     */
     public double evaluateAffinity() {
         // Resetting affinity score
         this.affinityScore = DEFAULT_AFFINITY_SCORE; 
@@ -111,15 +138,18 @@ public class Exchange implements Serializable {
         return this.affinityScore;
     }
 
-    /* Some countries have specific rules
-    For example, a French student must have at least one satisfied criterion with 
-    their pair because otherwise the risk of breakage is too high.
+    /* Some countries have specific rules.
+       For example, a French student must have at least one satisfied criterion with 
+       their pair because otherwise the risk of breakage is too high.
 
-    Returns the number of common interests
-    For the "NEED_ONE_HOBBY" criterion
+       Returns the number of common interests.
+       For the "NEED_ONE_HOBBY" criterion.
     */
 
-    // Calculating
+    /**
+     * Calculates the number of common hobbies between host and guest.
+     * Used for the NEED_ONE_HOBBY criterion and affinity calculation.
+     */
     public int countCommonHobbies(){
         ArrayList<String> hostHobbies = this.host.getHobbies();
         ArrayList<String> guestHobbies = this.guest.getHobbies();
@@ -132,6 +162,10 @@ public class Exchange implements Serializable {
         return commonHobbies;
     }
 
+    /**
+     * Calculates a score based on the age difference between host and guest.
+     * Returns a value to be added to the affinity score.
+     */
     public double birthDateHandler() {
         String hostBirth = this.host.getCriteriaValue(Criteria.BIRTH_DATE);
         String guestBirth = this.guest.getCriteriaValue(Criteria.BIRTH_DATE);
@@ -165,6 +199,10 @@ public class Exchange implements Serializable {
     // They are used to evaluate the compatibility of the exchange and their result is used to calculate the affinity score.
     // They are also used to display the compatibility of the exchange.
 
+    /**
+     * Checks if at least one participant requires a common hobby and if so, verifies if there is at least one.
+     * Returns true if the requirement is not met.
+     */
     public boolean oneHobbyHandler() {
         String hostRule = this.host.getCriteriaValue(Criteria.NEED_ONE_HOBBY);
         String guestRule = this.guest.getCriteriaValue(Criteria.NEED_ONE_HOBBY);    
@@ -175,6 +213,10 @@ public class Exchange implements Serializable {
         return false;
     }
 
+    /**
+     * Checks if the guest has an animal allergy and the host has an animal.
+     * Returns true if there is a conflict.
+     */
     public boolean animalHandler() {
         String hostHasAnimal = this.host.getCriteriaValue(Criteria.HOST_HAS_ANIMAL);
         String guestAllergy = this.guest.getCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY);
@@ -185,6 +227,10 @@ public class Exchange implements Serializable {
         return false;
     }
 
+    /**
+     * Checks if the host's preferred gender for the pair matches the guest's gender.
+     * Returns true if there is a mismatch.
+     */
     public boolean hostGenderHandler() {
         String hostPrefGender = this.host.getCriteriaValue(Criteria.PAIR_GENDER);
         String guestGender = this.guest.getCriteriaValue(Criteria.GENDER);
@@ -200,6 +246,10 @@ public class Exchange implements Serializable {
         return false;
     }
 
+    /**
+     * Checks if the guest's preferred gender for the pair matches the host's gender.
+     * Returns true if there is a mismatch.
+     */
     public boolean guestGenderHandler() {
         String guestPrefGender = this.guest.getCriteriaValue(Criteria.PAIR_GENDER);
         String hostGender = this.host.getCriteriaValue(Criteria.GENDER);
@@ -214,6 +264,10 @@ public class Exchange implements Serializable {
         return false;
     }
 
+    /**
+     * Checks if the host's food and the guest's food constraint are compatible.
+     * Returns true if there is a conflict.
+     */
     public boolean foodHandler() {
         String hostFood = this.host.getCriteriaValue(Criteria.HOST_FOOD);
         String guestFood = this.guest.getCriteriaValue(Criteria.GUEST_FOOD_CONSTRAINT);
@@ -228,8 +282,10 @@ public class Exchange implements Serializable {
         return false;
     }
 
-    // Returning the preference if at least one of the two persons expressed it
-    // Used after in comparison to the serialized history
+    /**
+     * Returns the preference if at least one of the two persons expressed it.
+     * Used for comparison with serialized history.
+     */
     public String pastPreferences() {
         String guestPref = this.getGuest().getCriteriaValue(Criteria.HISTORY);
         String hostPref = this.getHost().getCriteriaValue(Criteria.HISTORY);
@@ -249,7 +305,10 @@ public class Exchange implements Serializable {
         return "";
     }
 
-    // Returning a string qualifying the history handling (empty, same, other)
+    /**
+     * Returns a string qualifying the history handling (empty, same, other).
+     * Checks if the same people have already been paired in the past.
+     */
     public String historyHandler() {
         for (Exchange e : PeopleManager.history) {
             // They have been together before ?
@@ -267,7 +326,10 @@ public class Exchange implements Serializable {
         return "" ;
     }
 
-    // Checking if the same people are featured in the other exchange, in the same roles or reverted
+    /**
+     * Checks if the same people are featured in the other exchange, in the same roles or reversed.
+     * Used for history and duplicate detection.
+     */
     public boolean hasSamePersons(Exchange other) {
         if (other == null) return false;
         // Same host/guest or inverted host/guest
@@ -279,6 +341,10 @@ public class Exchange implements Serializable {
     }
 
     // DISPLAY
+
+    /**
+     * Returns a detailed string representation of the exchange, including affinity score.
+     */
     public String toBigString() {
         // this.evaluateAffinity();
         String res = "Exchange featuring [" +
@@ -293,12 +359,18 @@ public class Exchange implements Serializable {
         return res+= " with a affinity score valued at: " + this.affinityScore + ".";
     }
 
+    /**
+     * Returns a short string representation of the exchange (label only).
+     */
     public String toTinyString() {
         // this.evaluateAffinity();
-        return this.libelle ; 
+        return this.libelle +":"+this.getAffinityScore();
     }
 
+    /**
+     * Returns a compact string representation: label and affinity score.
+     */
     public String toString() {
-        return this.toTinyString()+":"+this.getAffinityScore();
+        return this.toTinyString();
     }
 }

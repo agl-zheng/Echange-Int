@@ -1,19 +1,9 @@
 package current;
 
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class CriteriaTest {
-
-    private Person alice;
-
-    @BeforeEach
-    void setUp() {
-        alice = new Person("Alice", "Smith");
-        alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
-        alice.addCriteriaValue(Criteria.PAIR_GENDER, "Female");
-    }
 
     @Test
     void testCriteriaTypeValid() {
@@ -29,5 +19,12 @@ public class CriteriaTest {
         assertTrue(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "2000-01-01"));
         assertTrue(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "2020-01-01"));
         assertFalse(Criteria.isCriteriaValueValid(Criteria.BIRTH_DATE, "je suis le 8 mai 1212 et je suis mal écrit"));
+    }
+
+    @Test
+    void testHistoryValid() {
+        assertTrue(Criteria.isCriteriaValueValid(Criteria.HISTORY, ""));
+        assertTrue(Criteria.isCriteriaValueValid(Criteria.PAIR_GENDER, "other"));
+        assertFalse(Criteria.isCriteriaValueValid(Criteria.HISTORY, "je sais pas trop"));
     }
 }
