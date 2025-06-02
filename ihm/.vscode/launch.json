@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "FXMLdemo",
+            "request": "launch",
+            "mainClass": "current.FXMLdemo",
+            "projectName": "ihm_7b8ecd16",
+            "vmArgs": "--module-path /home/public/javafx-sdk-21.0.7/lib --add-modules=javafx.controls,javafx.fxml"
+        },
+        {
+            "name": "Run current file",
+            "type": "java",
+            "request": "launch",
+            "mainClass": "${file}",
+            "vmArgs": "--module-path /home/public/javafx-sdk-21.0.7/lib --add-modules=javafx.controls,javafx.fxml"
+        }
+    ]
+}
