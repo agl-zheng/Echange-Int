@@ -1,25 +1,23 @@
 package current ;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class MonController {
     @FXML
-    Label monLabel;
+    private ListView<String> exchangeList;
 
     public void initialize() {
-        // Création de deux personnes vides
-        Person alice = new Person("Alice", "Smith");
-        Person bob = new Person("Bob", "Marley");
-        Exchange e = new Exchange(alice, bob);
+        // Désérialise l'historique si besoin
+        PeopleManager manager = new PeopleManager("StackOfStudents");
+        manager.updateLocalHistory();
 
-        // Affichage de l'échange dans le label
-        monLabel.setText(e.toString());
+        ObservableList<String> items = FXCollections.observableArrayList();
+        for (Exchange e : PeopleManager.history) {
+            items.add(e.toString()); // ou e.toBigString() pour plus de détails
+        }
+        exchangeList.setItems(items);
     }
-
-    // public void pressedButtonPlus(ActionEvent event) {
-    //     int newValue = Integer.parseInt(monLabel.getText()) + 1;
-    //     monLabel.setText("" + newValue);
-    // }
 }

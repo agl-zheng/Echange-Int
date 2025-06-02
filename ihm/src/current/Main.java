@@ -4,7 +4,7 @@ package current ;
 public class Main {
     public static void main(String[] args) {
         // Classe anonyme concrète pour instancier PersonHandler
-        FXManager handler = new FXManager("HalfStack") {};
+        FXManager handler = new FXManager("StackOfStudents") {};
         handler.readCSV();
         //PeopleManager.displayPeople(handler.rawPeople);
 
@@ -12,19 +12,19 @@ public class Main {
         //System.out.println(handler.peopleByCountry);
 
         handler.firstWillVisitSecond("poland", "italy");
-        handler.firstWillVisitSecond("germany", "italy");
-        handler.firstWillVisitSecond("morocco", "italy");
+        handler.firstWillVisitSecond("japan", "iran");
+        handler.firstWillVisitSecond("germany", "morocco");
         handler.createVisits();
-        for (CountryVisit visit : handler.countryVisits) {
-            System.out.println(visit); 
-        }
+        // for (CountryVisit visit : handler.countryVisits) {
+        //     System.out.println(visit); 
+        // }
         handler.serializeExchanges();
         handler.exportCSV();
 
         // Mettre le noticing ?
         handler.updateLocalHistory();
-        System.out.println(PeopleManager.history);
+        //System.out.println(PeopleManager.history);
 
-        handler.displayCurrentExchanges();
+        //handler.displayCurrentExchanges();
     }
 }
