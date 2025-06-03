@@ -3,10 +3,19 @@
     "configurations": [
         {
             "type": "java",
+            "name": "FXMLdemo",
+            "request": "launch",
+            "mainClass": "current.FXMLdemo",
+            "projectName": "ihm_3cce4a43",
+            "vmArgs": "--module-path /home/public/javafx-sdk-21.0.7/lib --add-modules=javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
             "name": "Main",
             "request": "launch",
             "mainClass": "current.Main",
-            "projectName": "ihm_7b8ecd16"
+            "projectName": "ihm_7b8ecd16",
+            "vmArgs": "--module-path /home/public/javafx-sdk-21.0.7/lib --add-modules=javafx.controls,javafx.fxml"
         },
         {
             "type": "java",
