@@ -18,6 +18,8 @@ public class Exchange implements Serializable {
     private Person guest;
     // A unique label for the exchange, based on year and participant IDs
     private String libelle;
+    // Year of the exchange (used for equals and history handling)
+    private int year;
 
     // The affinity score for this exchange (lower is better)
     private double affinityScore = DEFAULT_AFFINITY_SCORE;
@@ -35,13 +37,19 @@ public class Exchange implements Serializable {
      * The label is generated automatically.
      */
     public Exchange(Person host, Person guest) {
+        this(LocalDate.now().getYear(), host, guest);
+    }
+
+    public Exchange(int year, Person host, Person guest) {
+        this.year = year ;
         this.host = host;
         this.guest = guest;
-        this.libelle = guest.getShortCountry() + guest.getID() + "->" + host.getShortCountry() + host.getID();
+        this.libelle = "" + year + ":" + this.guest.getShortCountry() + guest.getID() + "->" + host.getShortCountry() + host.getID();
         
         // Calculating it only one time
         this.affinityScore = this.evaluateAffinity() ;
     }
+
 
     // GETTERS
 
@@ -53,6 +61,10 @@ public class Exchange implements Serializable {
     /** Returns the guest of the exchange. */
     public Person getGuest() {
         return this.guest;
+    }
+
+    public int getYear() {
+        return this.year ;
     }
 
     /** Returns the current affinity score of the exchange. */
@@ -317,14 +329,18 @@ public class Exchange implements Serializable {
     public String historyHandler() {
         for (Exchange e : PeopleManager.history) {
             // They have been together before ?
-            if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX1"))) {
-                return "sameX1";
-            }
-            if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX2"))) {
-                return "sameX2";
-            }
-            if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("other"))) {
-                return "other";
+
+            // This person exchange shall be in the past
+            if (e.isBefore(this)) {
+                if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX1"))) {
+                    return "sameX1";
+                }
+                if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX2"))) {
+                    return "sameX2";
+                }
+                if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("other"))) {
+                    return "other";
+                }
             }
         }
         // They have never been together before, then it doesn't matter, it's skipped anyway
@@ -381,7 +397,18 @@ public class Exchange implements Serializable {
 
     // Equals method
 
-    public boolean equals(Exchange other) {
-        return other.getYear() == this.getYear() ; //etc
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Exchange other = (Exchange) obj;
+        // On considère deux échanges égaux si host et guest sont égaux (dans le même sens ou inversés)
+        boolean samePeople = this.host.equals(other.host) && this.guest.equals(other.guest);
+        boolean sameYear = this.getYear() == other.getYear() ; 
+        return samePeople && sameYear ;
+    }
+
+    public boolean isBefore(Exchange other) {
+        return this.getYear() < other.getYear() ;
     }
 }

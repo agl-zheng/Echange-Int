@@ -56,6 +56,10 @@ public class CountryVisit {
         return this.year ;
     }
 
+    public List<Exchange> getExchanges() {
+        return this.bestExchanges;
+    }
+
     // Re-searching the best exchanges every time as the persons inside may have changed elsewhere
     public List<Exchange> getBestExchanges() {
         // Everyone is free again as we're searching another time
@@ -92,7 +96,7 @@ public class CountryVisit {
     // "SETTERS"
 
     public void addArbitraryExchange(Person p1, Person p2) {
-        Exchange e = new Exchange(p1, p2);
+        Exchange e = new Exchange(this.getYear(), p1, p2);
         e.getAffinityScore();
         this.bestExchanges.add(e);
     }
@@ -163,9 +167,22 @@ public class CountryVisit {
                     for (int i = 0; i < n; i++) {
                         // Are they both available and can be matched?
                         if (hostCombo.get(i).canBeMatched(this.getYear()) && permutedGuests.get(i).canBeMatched(this.getYear())) {
-                            Exchange e = new Exchange(hostCombo.get(i), permutedGuests.get(i));
+                            Exchange e = new Exchange(this.getYear(), hostCombo.get(i), permutedGuests.get(i));
+                            // The current exchange being in history has no real sense :
+                            // It just means the user has loaded it twice at least
+                            // This way we'll ignore because there's only one country visit between two countries possible per year.
+                            // It is hard to conceive this fact
+                            boolean alreadyExists = PeopleManager.history.stream()
+                                .anyMatch(hist -> hist.equals(e));
+                            //System.out.println(e) ;
+                            if (alreadyExists) {
+                                sum = Double.MAX_VALUE;
+                                break;
+                            } else {
+                                current.add(e);
+                            }
                             sum += e.getAffinityScore();
-                            current.add(e);
+
                         } else {
                             // If one of the persons cannot be matched, skip this pairing
                             sum = Double.MAX_VALUE;
@@ -178,7 +195,7 @@ public class CountryVisit {
                         best = new ArrayList<Exchange>();
                         // Recreate the best exchanges list from the last current pairing
                         for (Exchange ex : current) {
-                            best.add(new Exchange(ex.getHost(), ex.getGuest()));
+                            best.add(new Exchange(this.getYear(), ex.getHost(), ex.getGuest()));
                         }
                     }
                 }
@@ -288,7 +305,9 @@ public class CountryVisit {
                 for (Person guest : guestPersons) {
                     if (usedGuests.contains(guest)) continue;
                     if (!host.canBeMatched(this.getYear()) || !guest.canBeMatched(this.getYear())) continue; // Skip if either cannot be matched
-                    Exchange e = new Exchange(host, guest);
+                    Exchange e = new Exchange(this.getYear(), host, guest);
+                    // Utilise la méthode statique pour vérifier l'historique
+                    if (PeopleManager.isInHistory(e)) continue;
                     double affinity = e.getAffinityScore();
                     if (affinity < minAffinity) {
                         minAffinity = affinity;

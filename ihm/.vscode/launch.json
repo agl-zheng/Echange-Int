@@ -3,6 +3,20 @@
     "configurations": [
         {
             "type": "java",
+            "name": "GoodExample",
+            "request": "launch",
+            "mainClass": "current.GoodExample",
+            "projectName": "ihm_7a7f6d8e"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "current.Main",
+            "projectName": "ihm_7a7f6d8e"
+        },
+        {
+            "type": "java",
             "name": "FXMLdemo",
             "request": "launch",
             "mainClass": "current.FXMLdemo",

@@ -242,5 +242,15 @@ public class Person implements Serializable {
         return this.firstName + " " + this.lastName + " (ID: " + this.ID + ")";
     }
 
+    // Equals method
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Person other = (Person) obj;
+        return this.ID==other.ID;
+    }
+
     // Validity check methods may be found in the Criteria class as static methods 
 }

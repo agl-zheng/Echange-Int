@@ -156,29 +156,27 @@ public class PeopleManager {
     // This method exports the best exchanges for each country visit to a human-readable CSV file.
     // The CSV includes host/guest countries, dates, IDs, and affinity scores for each exchange.
     // It is useful for sharing results or analyzing them outside the program.
+    // To get things done faster, we use the serialized history ; after all, the CSV is only the readable serialized history.
     public void exportCSV() {
         try (FileWriter fw = new FileWriter(HUMANLY_READABLE_VISIT_HISTORY_PATH)) {
             // Write the CSV header
             fw.write("YEAR,HOST_COUNTRY,GUEST_COUNTRY,HOST_ID,GUEST_ID,AFFINITY_SCORE\r\n");
-            // Iterate over all country visits
-            for (CountryVisit visit : this.countryVisits) {
-                String hostCountry = visit.getHostCountry();
-                String guestCountry = visit.getGuestCountry();
-                int year = visit.getYear(); // Now only year, no start/end dates
-                // For each best exchange in the visit, write a line in the CSV
-                for (Exchange e : visit.getBestExchanges()) {
-                    int hostId = e.getHost().getID();
-                    int guestId = e.getGuest().getID();
-                    double score = e.getAffinityScore();
-                    fw.write(
-                        year + "," +
-                        hostCountry + "," +
-                        guestCountry + "," +
-                        hostId + "," +
-                        guestId + "," +
-                        String.format(Locale.US, "%.2f", score) + "\r\n"
-                    );
-                }
+            // Utilise l'historique sérialisé
+            for (Exchange e : PeopleManager.history) {
+                int year = e.getYear();
+                String hostCountry = e.getHost().getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
+                String guestCountry = e.getGuest().getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
+                int hostId = e.getHost().getID();
+                int guestId = e.getGuest().getID();
+                double score = e.getAffinityScore();
+                fw.write(
+                    year + "," +
+                    hostCountry + "," +
+                    guestCountry + "," +
+                    hostId + "," +
+                    guestId + "," +
+                    String.format(Locale.US, "%.2f", score) + "\r\n"
+                );
             }
         } 
         catch (FileNotFoundException e) {
@@ -205,21 +203,35 @@ public class PeopleManager {
      * This allows for easy loading of exchange history in future runs.
      */
     public void serializeExchanges() {
-        List<Exchange> allExchanges = new ArrayList<>();
+        //List<Exchange> allExchanges = new ArrayList<>();
+        List<Exchange> allExchanges = history ;
         for (CountryVisit visit : this.countryVisits) {
-            for (Exchange e : visit.getBestExchanges()) {
+            for (Exchange e : visit.getExchanges()) {
                 //System.out.println(e);
+
+                // Won't add the same exchange twice
+                if (PeopleManager.isInHistory(e)) continue ;
+
+                // Else, add
                 allExchanges.add(e);
             }
         }
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(PeopleManager.SERIALIZED_VISIT_HISTORY_PATH))) {
+            //System.out.println(allExchanges);
             oos.writeObject(allExchanges);
         } catch (Exception e) {
             System.out.println(e.getStackTrace());
         } 
-        finally {
-            this.updateLocalHistory();
+        this.updateLocalHistory();
+    }
+
+    // Is the exchange in the history ?
+    // Static as to be used in CountryVisit
+    public static boolean isInHistory(Exchange e1) {
+        for (Exchange e2 : PeopleManager.history) {
+            if (e1.equals(e2)) return true ;
         }
+        return false ;
     }
 
     // Associating history  
