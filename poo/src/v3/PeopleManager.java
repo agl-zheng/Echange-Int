@@ -8,6 +8,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -185,7 +186,7 @@ public class PeopleManager {
         }
     }
 
-    // SERIALIZATION 
+    // SERIALIZATION
 
     // We will save exchanges labelled as the best exchanges possible
     // As these best exchanges are done, they are part of history
@@ -223,6 +224,7 @@ public class PeopleManager {
             e.printStackTrace();
         }
     }
+
 
     // SORTING
 

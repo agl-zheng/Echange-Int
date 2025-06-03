@@ -1,4 +1,4 @@
-package current;
+package current ;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -20,25 +20,27 @@ public class PersonTest {
 
     @Test
     public void testAvailabilityAndMatching() {
+        int year = 2024;
+
         // By default, a person is available and not matched
         assertTrue(alice.isAvailable());
-        assertFalse(alice.isMatched());
-        assertTrue(alice.canBeMatched());
+        assertFalse(alice.isMatched(year));
+        assertTrue(alice.canBeMatched(year));
 
-        // Set as matched, should not be available for new matches
-        alice.setMatched(true);
-        assertTrue(alice.isMatched());
-        assertFalse(alice.canBeMatched());
+        // Set as matched, should not be available for new matches for this year
+        alice.setMatched(year, true);
+        assertTrue(alice.isMatched(year));
+        assertFalse(alice.canBeMatched(year));
 
         // Set as unavailable, should not be available for new matches
-        alice.setMatched(false);
+        alice.setMatched(year, false);
         alice.setAvailability(false);
         assertFalse(alice.isAvailable());
-        assertFalse(alice.canBeMatched());
+        assertFalse(alice.canBeMatched(year));
 
         // Set as available again, should be available for matching
         alice.setAvailability(true);
-        assertTrue(alice.canBeMatched());
+        assertTrue(alice.canBeMatched(year));
     }
 
     @Test
@@ -69,8 +71,8 @@ public class PersonTest {
         charlie.addHobby("Basketball");
         charlie.addHobby("Read");
 
-        assertEquals("Basketball", alice.getHobbies().get(0));
-        assertEquals("Read", alice.getHobbies().get(1));
+        assertEquals("Basketball", charlie.getHobbies().get(0));
+        assertEquals("Read", charlie.getHobbies().get(1));
     }
 
     @Test

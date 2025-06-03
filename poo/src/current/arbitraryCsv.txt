@@ -1,7 +1,0 @@
-on a un csv avec des futurs Person.
-
-Leur valeur des critères sera utilisée dans addCriteriaValue
-
-D'autres comme les Hobbies, n'étant pas réellement des critères, seront ajouté à l'ArrayList.
-
-Les valeurs vides, ou nulles, ne seront pas utilisées.

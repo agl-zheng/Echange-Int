@@ -1,4 +1,4 @@
-package current;
+package current ;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -27,7 +27,7 @@ public class Person implements Serializable {
 
     // Matched in the lowest weight graph
     // A matched person is still available, but is not available for new exchanges
-    private boolean isMatched = false ; 
+    private Map<Integer, Boolean> isMatched = new HashMap<Integer, Boolean>() ;
 
     // Birth date is stored as a String in the format "dd/MM/yyyy" in the Criterias.
 
@@ -89,8 +89,8 @@ public class Person implements Serializable {
         this.isAvailable = isAvailable;
     }
 
-    public void setMatched(boolean isMatched) {
-        this.isMatched = isMatched;
+    public void setMatched(int year, boolean isMatched) {
+        this.isMatched.put(year, isMatched);
     }
 
     // Associating a criteria with a value in the criteriaValues map.
@@ -122,13 +122,14 @@ public class Person implements Serializable {
     }
 
     // Is this person matched?
-    public boolean isMatched() {
-        return this.isMatched;
+    public boolean isMatched(int year) {
+        Boolean matched = this.isMatched.get(year);
+        return matched != null && matched;
     }
 
-    public boolean canBeMatched() {
+    public boolean canBeMatched(int year) {
         // A person can be matched if it is available and not already matched
-        return this.isAvailable && !this.isMatched;
+        return this.isAvailable && !this.isMatched(year);
     }
 
     // Get the value associated with a specific criteria
@@ -239,6 +240,16 @@ public class Person implements Serializable {
     // A shorter version of the toString method, for quick display (used in Exchange)
     public String tinyToString() {
         return this.firstName + " " + this.lastName + " (ID: " + this.ID + ")";
+    }
+
+    // Equals method
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Person other = (Person) obj;
+        return this.ID==other.ID;
     }
 
     // Validity check methods may be found in the Criteria class as static methods 

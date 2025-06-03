@@ -1,4 +1,4 @@
-package current;
+package current ;
 
 // This class is used to run any test to get quick display
 public class ArbitraryTest {

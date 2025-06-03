@@ -1,5 +1,6 @@
-package current;
+package current ;
 
+import static org.junit.jupiter.api.Assertions.assertFalse ;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -81,8 +82,52 @@ public class ExchangeTest {
         assertTrue(e1.pastPreferences().equals(""));
     }
 
+    // Testing preferences as before
     @Test
     public void testHistoryHandlerWithPastExchanges() {
+        // Préparation
+        PeopleManager.history.clear();
+
+        // Cas "other" dans le passé
+        alice.addCriteriaValue(Criteria.HISTORY, "other");
+        bob.addCriteriaValue(Criteria.HISTORY, "");
+        Exchange past = new Exchange(2014, alice, bob); // passé
+        PeopleManager.history.add(past);
+        Exchange eNow = new Exchange(2015, alice, bob); // présent
+        assertTrue(eNow.historyHandler().equals("other"));
+
+        // Cas "sameX2" dans le passé
+        PeopleManager.history.clear();
+        alice.addCriteriaValue(Criteria.HISTORY, "same");
+        bob.addCriteriaValue(Criteria.HISTORY, "same");
+        Exchange past2 = new Exchange(2010, alice, bob); // passé
+        PeopleManager.history.add(past2);
+        Exchange eNow2 = new Exchange(2012, alice, bob); // présent
+        assertTrue(eNow2.historyHandler().equals("sameX2"));
+
+        // Cas "sameX1" dans le passé
+        PeopleManager.history.clear();
+        alice.addCriteriaValue(Criteria.HISTORY, "same");
+        bob.addCriteriaValue(Criteria.HISTORY, "");
+        Exchange past3 = new Exchange(2000, alice, bob); // passé
+        PeopleManager.history.add(past3);
+        Exchange eNow3 = new Exchange(2001, alice, bob); // présent
+        assertTrue(eNow3.historyHandler().equals("sameX1"));
+
+        // Cas "" (aucun historique dans le passé)
+        PeopleManager.history.clear();
+        alice.addCriteriaValue(Criteria.HISTORY, "");
+        bob.addCriteriaValue(Criteria.HISTORY, "");
+        Exchange past4 = new Exchange(2010, alice, bob); // passé
+        PeopleManager.history.add(past4);
+        Exchange eNow4 = new Exchange(2011, alice, bob); // présent
+        assertTrue(eNow4.historyHandler().equals(""));
+    }
+
+
+    // Testing if there is correct exit in the case where the exchange is already in the history
+    @Test
+    public void testHistoryHandlerAlreadyThereBefore() {
         // Preparing
         PeopleManager.history.clear();
 
@@ -91,7 +136,7 @@ public class ExchangeTest {
         bob.addCriteriaValue(Criteria.HISTORY, "");
         Exchange past = new Exchange(alice, bob);
         PeopleManager.history.add(past);
-        assertTrue(e1.historyHandler().equals("other"));
+        assertTrue(e1.historyHandler().equals(""));
 
         // Case "sameX2"
         PeopleManager.history.clear();
@@ -99,7 +144,7 @@ public class ExchangeTest {
         bob.addCriteriaValue(Criteria.HISTORY, "same");
         Exchange past2 = new Exchange(alice, bob);
         PeopleManager.history.add(past2);
-        assertTrue(e1.historyHandler().equals("sameX2"));
+        assertTrue(e1.historyHandler().equals(""));
 
         // Case "sameX1"
         PeopleManager.history.clear();
@@ -107,7 +152,7 @@ public class ExchangeTest {
         bob.addCriteriaValue(Criteria.HISTORY, "");
         Exchange past3 = new Exchange(alice, bob);
         PeopleManager.history.add(past3);
-        assertTrue(e1.historyHandler().equals("sameX1"));
+        assertTrue(e1.historyHandler().equals(""));
 
         // Case ""
         PeopleManager.history.clear();
@@ -116,5 +161,16 @@ public class ExchangeTest {
         Exchange past4 = new Exchange(alice, bob);
         PeopleManager.history.add(past4);
         assertTrue(e1.historyHandler().equals(""));
+    }
+
+    @Test
+    public void testEquals() {
+        Exchange e1 = new Exchange(2022, alice, bob) ;
+        Exchange e2 = new Exchange(2023, alice, bob) ;
+        Exchange e3 = new Exchange(2023, alice, bob) ;
+    
+        assertFalse(e1.equals(e2));
+        assertTrue(e2.equals(e3));
+    
     }
 }

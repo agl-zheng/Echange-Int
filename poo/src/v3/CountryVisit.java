@@ -96,12 +96,6 @@ public class CountryVisit {
     }
 
     // "SETTERS"
-
-    public void addArbitraryExchange(Person p1, Person p2) {
-        Exchange e = new Exchange(p1, p2);
-        e.evaluateAffinity();
-        this.bestExchanges.add(e);
-    }
     
     // Adding guests
     public void addGuests(List<Person> guests) {

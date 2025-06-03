@@ -1,8 +1,9 @@
 {
     "java.project.sourcePaths": [
-        "src"
+        "."
     ],
     "java.project.referencedLibraries": [
+<<<<<<< HEAD
         "/home/public/javafx-sdk-21.0.7/lib/javafx.base.jar",
         "/home/public/javafx-sdk-21.0.7/lib/javafx.controls.jar",
         "/home/public/javafx-sdk-21.0.7/lib/javafx.fxml.jar",
@@ -14,4 +15,15 @@
         "lib/junit-platform-console-standalone-1.10.2.jar"
     ],
     "java.debug.settings.onBuildFailureProceed": true
+=======
+        "javafx-sdk-21.0.7\\lib\\javafx.base.jar",
+        "javafx-sdk-21.0.7\\lib\\javafx.controls.jar",
+        "javafx-sdk-21.0.7\\lib\\javafx.fxml.jar",
+        "javafx-sdk-21.0.7\\lib\\javafx.graphics.jar",
+        "javafx-sdk-21.0.7\\lib\\javafx.media.jar",
+        "javafx-sdk-21.0.7\\lib\\javafx.swing.jar",
+        "javafx-sdk-21.0.7\\lib\\javafx.web.jar",
+        "javafx-sdk-21.0.7\\lib\\javafx-swt.jar"
+    ]
+>>>>>>> dd5590943665d7f20fdfb2bab68007c8fa8213fa
 }

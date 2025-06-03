@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
     "version": "0.2.0",
     "configurations": [
         {
@@ -47,4 +48,16 @@
             "vmArgs": "--module-path /home/public/javafx-sdk-21.0.7/lib --add-modules=javafx.controls,javafx.fxml"
         }
     ]
+=======
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Lancer FXMLdemo",
+      "request": "launch",
+      "mainClass": "src.FXMLdemo",
+      "vmArgs": "--module-path javafx-sdk-21.0.7/lib --add-modules javafx.controls,javafx.fxml"
+    }
+  ]
+>>>>>>> dd5590943665d7f20fdfb2bab68007c8fa8213fa
 }
