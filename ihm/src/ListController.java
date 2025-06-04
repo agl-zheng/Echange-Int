@@ -16,9 +16,15 @@ public class ListController {
     @FXML
     private ListView<String> listHistoAccueil;
     @FXML
+    private ListView<String> listEnCoursAccueil1;
+    @FXML
+    private ListView<String> listEnCours;
+    @FXML
     private ListView<String> listPaires;
     @FXML
     private Label pageNumber;
+    @FXML
+    private Label pageNumber1;
     @FXML
     private Pane home;
     @FXML
@@ -26,25 +32,33 @@ public class ListController {
     @FXML
     private VBox histo;
     @FXML
-    private Label nomEchangeHisto;
+    private VBox enCours;
+    @FXML
+    private Label nomEchange;
 
     private ArrayList<String> listeEchange = new ArrayList<>();
     private ArrayList<String> listePairesARemplir = new ArrayList<>();
+    private ExpandingCell currentlyExpandedCell = null;
 
     public void initialize() {
         this.fillListEchange();
         this.fillListPaires();
         
         listHistoAccueil.setItems(FXCollections.observableList(listeEchange.subList(0, 4)));
+        listEnCoursAccueil1.setItems(FXCollections.observableList(listeEchange.subList(0, 4)));
 
-        listHisto.setCellFactory(list -> new ExpandingCell(this));
-        listHistoAccueil.setCellFactory(list -> new ExpandingCell(this));
 
-        listPaires.setCellFactory(list -> new ExpandingCell(this));
-        
+        listHistoAccueil.setCellFactory(list -> new ExpandingCell(this, true));
+        listEnCoursAccueil1.setCellFactory(list -> new ExpandingCell(this, true));
+        listHisto.setCellFactory(list -> new ExpandingCell(this, true));
+        listPaires.setCellFactory(list -> new ExpandingCell(this, false ));
+        listEnCours.setCellFactory(list -> new ExpandingCell(this, true ));
+
+
         home.setVisible(true);
         echange.setVisible(false);
         histo.setVisible(false);
+        enCours.setVisible(false);
     }
 
     //Fonction temporaire à remplacer aavec les valeurs finals
@@ -62,10 +76,13 @@ public class ListController {
     }
     
     public void buttonHome(ActionEvent event) {
-        pageNumber.setText("1");
         home.setVisible(true);
         echange.setVisible(false);
         histo.setVisible(false);
+        enCours.setVisible(false);
+        resetExpendingCell(currentlyExpandedCell);
+        listHistoAccueil.setItems(FXCollections.observableList(listeEchange.subList(0, 4)));
+        listEnCoursAccueil1.setItems(FXCollections.observableList(listeEchange.subList(0, 4)));
     }
 
     public void buttonHisto(ActionEvent event) {
@@ -74,15 +91,29 @@ public class ListController {
         home.setVisible(false);
         echange.setVisible(false);
         histo.setVisible(true);
+        enCours.setVisible(false);
+        resetExpendingCell(currentlyExpandedCell);
     }
 
-    public void buttonEchange(ActionEvent event,String nomEchange){
-        listPaires.setItems(FXCollections.observableList(listePairesARemplir.subList(0, 10)));
+    public void buttonEnCours(ActionEvent event) {
         pageNumber.setText("1");
+        listEnCours.setItems(FXCollections.observableList(listeEchange.subList(0, 10)));//TODO à modifier
+        home.setVisible(false);
+        echange.setVisible(false);
+        histo.setVisible(false);
+        enCours.setVisible(true);
+        resetExpendingCell(currentlyExpandedCell);
+    }
+
+    public void buttonEchange(ActionEvent event,String nomEchangeSelect){
+        listPaires.setItems(FXCollections.observableList(listePairesARemplir.subList(0, 10)));
+        pageNumber1.setText("1");
         home.setVisible(false);
         echange.setVisible(true);
         histo.setVisible(false);
-        nomEchangeHisto.setText(nomEchange);
+        enCours.setVisible(false);
+        nomEchange.setText(nomEchangeSelect);
+        resetExpendingCell(currentlyExpandedCell);
     }
 
     public void pressedButtonPlusHisto(ActionEvent event) {
@@ -95,6 +126,7 @@ public class ListController {
                 listHisto.setItems(FXCollections.observableList(listeEchange.subList(newValue*10, this.listeEchange.size())));
             }
         }
+        resetExpendingCell(currentlyExpandedCell);
     }
 
     public void pressedButtonMinusHisto(ActionEvent event) {
@@ -105,27 +137,43 @@ public class ListController {
                 listHisto.setItems(FXCollections.observableList(listeEchange.subList((newValue-1)*10,(newValue-1)*10 + 10)));
             }
         }
+        resetExpendingCell(currentlyExpandedCell);
     }
 
     public void pressedButtonPlusEchange(ActionEvent event) {
-        int newValue = Integer.parseInt(pageNumber.getText()) + 1;
+        int newValue = Integer.parseInt(pageNumber1.getText()) + 1;
         if(newValue*10 < listePairesARemplir.size()){
-            pageNumber.setText("" + newValue);
+            pageNumber1.setText("" + newValue);
             if(newValue*10 + 10 < listeEchange.size()){
                 listPaires.setItems(FXCollections.observableList(listePairesARemplir.subList(newValue*10, newValue*10 + 10)));
             }else{
                 listPaires.setItems(FXCollections.observableList(listePairesARemplir.subList(newValue*10, this.listeEchange.size())));
             }
         }
+        resetExpendingCell(currentlyExpandedCell);
     }
 
     public void pressedButtonMinusEchange(ActionEvent event) {
-        int newValue = Integer.parseInt(pageNumber.getText()) - 1;
+        int newValue = Integer.parseInt(pageNumber1.getText()) - 1;
         if(newValue*10 < listePairesARemplir.size() && newValue != 0){
-            pageNumber.setText("" + newValue);
+            pageNumber1.setText("" + newValue);
             if(newValue*10 + 10 < listeEchange.size()){
                 listPaires.setItems(FXCollections.observableList(listePairesARemplir.subList((newValue-1)*10,(newValue-1)*10 + 10)));
             }
+        }
+        resetExpendingCell(currentlyExpandedCell);
+    }
+
+    public void registerExpandedCell(ExpandingCell cell) {
+        if (currentlyExpandedCell != null && currentlyExpandedCell != cell) {
+            currentlyExpandedCell.unToggleExpanded(); // Ferme l’ancienne cellule
+        }
+        currentlyExpandedCell = cell;
+    }
+    
+    public void resetExpendingCell(ExpandingCell cell){
+        if (currentlyExpandedCell != null) {
+            currentlyExpandedCell.unToggleExpanded(); // Ferme l’ancienne cellule
         }
     }
 }

@@ -14,40 +14,45 @@ public class ExpandingCell extends ListCell<String> {
         private Label titleLabel = new Label();
         private VBox detailsBox = new VBox();
         private Label detailsLabel = new Label();
-        private Button actionButton = new Button("Action");
+        private Button actionButton = null;
         private boolean expanded = false;
         private final ListController controller;
         
 
-        public ExpandingCell(ListController controller) {
+        public ExpandingCell(ListController controller,boolean haveButton) {
             super();
 
-            // Configure header
-            header.getChildren().add(titleLabel);
-            header.setOnMouseClicked(e -> toggleExpanded());
+            this.header.getChildren().add(titleLabel);
+            this.header.setOnMouseClicked(e -> toggleExpanded());
+            
+            this.detailsBox.setStyle("-fx-padding: 0 0 0 20;");
+            this.detailsBox.setSpacing(10);
 
-            // Configure details
-            detailsLabel.setStyle("-fx-text-fill: gray;");
-            actionButton.setOnAction(e -> controller.buttonEchange(e, titleLabel.getText()));
-
-            detailsBox.setStyle("-fx-padding: 0 0 0 20;");
-            detailsBox.setSpacing(5);
-            detailsBox.getChildren().addAll(detailsLabel, actionButton);
+            this.detailsBox.getChildren().add(detailsLabel);
+            if(haveButton){
+                actionButton = new Button("Plus de détails");
+                this.actionButton.setOnAction(e -> controller.buttonEchange(e, titleLabel.getText())); // TODO à modifier pour rendre fonctionnelle l'app
+                this.detailsBox.getChildren().add(actionButton);
+            }
 
             cellContainer.getChildren().add(header);
             this.controller = controller;
         }
 
         private void toggleExpanded() {
-            expanded = !expanded;
-            if (expanded) {
-                if (!cellContainer.getChildren().contains(detailsBox)) {
-                    cellContainer.getChildren().add(detailsBox);
+            if (!this.expanded) {
+                controller.registerExpandedCell(this);
+            }
+            this.expanded = !this.expanded;
+            if (this.expanded) {
+                if (!this.cellContainer.getChildren().contains(this.detailsBox)) {
+                    this.cellContainer.getChildren().add(this.detailsBox);
                 }
             } else {
-                cellContainer.getChildren().remove(detailsBox);
+                this.cellContainer.getChildren().remove(this.detailsBox);
             }
         }
+
 
         @Override
         protected void updateItem(String item, boolean empty) {
@@ -55,12 +60,18 @@ public class ExpandingCell extends ListCell<String> {
             if (empty || item == null) {
                 setGraphic(null);
             } else {
-                titleLabel.setText(item);
-                detailsLabel.setText("Détails pour " + item);
-                if (!expanded && cellContainer.getChildren().contains(detailsBox)) {
-                    cellContainer.getChildren().remove(detailsBox);
+                this.titleLabel.setText(item);
+                this.detailsLabel.setText("Détails pour " + item);
+                if (!this.expanded && this.cellContainer.getChildren().contains(this.detailsBox)) {
+                    this.cellContainer.getChildren().remove(this.detailsBox);
                 }
-                setGraphic(cellContainer);
+                setGraphic(this.cellContainer);
             }
         }
+
+        public void unToggleExpanded() {
+            expanded = false;
+            cellContainer.getChildren().remove(detailsBox);
+        }
+        // TODO public void ajouteRedirectionAboutton() à implementer pour rendre fonctionnelle l'app
     }
