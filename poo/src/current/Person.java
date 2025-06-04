@@ -27,6 +27,7 @@ public class Person implements Serializable {
 
     // Matched in the lowest weight graph
     // A matched person is still available, but is not available for new exchanges
+    // Being matched depends of the year, because it only happens once a year
     private Map<Integer, Boolean> isMatched = new HashMap<Integer, Boolean>() ;
 
     // Birth date is stored as a String in the format "dd/MM/yyyy" in the Criterias.

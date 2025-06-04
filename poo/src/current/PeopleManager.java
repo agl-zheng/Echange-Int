@@ -68,6 +68,9 @@ public class PeopleManager {
     final static String HUMANLY_READABLE_VISIT_HISTORY_FILE = "HumanlyReadableVisitHistory.csv";
     final static String HUMANLY_READABLE_VISIT_HISTORY_PATH = MY_RESULT_PATH + HUMANLY_READABLE_VISIT_HISTORY_FILE;
 
+    // Scanner for Systemin
+    private static final Scanner SCANNER_SYSTEM_IN = new Scanner(System.in);
+
     // File name and path for the person database (modifiable)
     String myPersonFile ; // Set in constructor
     String myPeoplePath ;
@@ -148,9 +151,19 @@ public class PeopleManager {
                     Person p = new Person(forename, name, criteriaValues, hobbies);
 
                     // Checking incoherence in the Person criterias (check function doc)
-                    // If there is one, we won't add this person to the practical dataset
+                    // If there is one, ask the user if they want to add this person anyway
                     if (p.isThereIncoherence()) {
-                        System.out.println("Sorry, but " + p.tinyToString() + " had an animal while being allergic to them... We can't trust this person.");
+                        System.out.println("Warning: " + p.tinyToString() + " had an animal while being allergic to them...");
+                        System.out.print("Do you want to add this person anyway? (Yes/No): ");
+                        String response = SCANNER_SYSTEM_IN.nextLine().trim().toLowerCase();
+                        if (response.equals("yes") || response.equals("y")) {
+                            rawPeople.add(p);
+                            System.out.println("Person added.");
+                        } else {
+                            System.out.println("Person not added.");
+                        }
+                        System.out.println();
+                        // Do not close inputScanner here, as it would close System.in for the rest of the program
                     }
                     else { 
                         rawPeople.add(p);
