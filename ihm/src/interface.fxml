@@ -25,14 +25,15 @@
             <Button layoutX="596.0" layoutY="399.0" mnemonicParsing="false" onAction="#buttonHisto" text="Voir l'historique" />
          </children>
       </Pane>
-      <VBox fx:id="liste1" alignment="CENTER" prefHeight="458.0" prefWidth="665.0" spacing="10">
+      <VBox fx:id="histo" alignment="CENTER" prefHeight="458.0" prefWidth="665.0" spacing="10">
          <children>
             <Pane prefHeight="200.0" prefWidth="751.0">
                <children>
                   <Label layoutX="302.0" layoutY="12.0" prefHeight="33.0" prefWidth="142.0" text="Historique">
                      <font>
                         <Font size="24.0" />
-                     </font></Label>
+                     </font>
+                  </Label>
                   <Button layoutX="14.0" layoutY="12.0" mnemonicParsing="false" onAction="#buttonHome" prefHeight="33.0" prefWidth="105.0" text="Accueil" />
                </children>
             </Pane>
@@ -40,13 +41,13 @@
             <Pane prefHeight="222.0" prefWidth="665.0">
                <children>
                   <Button layoutX="638.0" layoutY="21.0" mnemonicParsing="false" onAction="#pressedButtonMinusHisto" text="&lt;" />
-                  <Button fx:id="pageMinus" layoutX="703.0" layoutY="21.0" mnemonicParsing="false" onAction="#pressedButtonPlusHisto" text="&gt;" />
+                  <Button layoutX="703.0" layoutY="21.0" mnemonicParsing="false" onAction="#pressedButtonPlusHisto" text="&gt;" />
                   <Label fx:id="pageNumber" layoutX="680.0" layoutY="25.0" text="1" />
                </children>
             </Pane>
          </children>
       </VBox>
-      <VBox fx:id="histo" alignment="CENTER" prefHeight="458.0" prefWidth="665.0" spacing="10">
+      <VBox fx:id="echange" alignment="CENTER" prefHeight="458.0" prefWidth="665.0" spacing="10">
          <children>
             <Pane prefHeight="200.0" prefWidth="751.0">
                <children>
@@ -58,11 +59,11 @@
                   <Button layoutX="14.0" layoutY="12.0" mnemonicParsing="false" onAction="#buttonHome" prefHeight="33.0" prefWidth="105.0" text="Accueil" />
                </children>
             </Pane>
-            <ListView fx:id="listView1" prefHeight="505.0" prefWidth="665.0" />
+            <ListView fx:id="listPaires" prefHeight="505.0" prefWidth="665.0" />
             <Pane prefHeight="222.0" prefWidth="665.0">
                <children>
-                  <Button layoutX="638.0" layoutY="21.0" mnemonicParsing="false" onAction="#pressedButtonMinusHisto" text="&lt;" />
-                  <Button layoutX="703.0" layoutY="21.0" mnemonicParsing="false" onAction="#pressedButtonPlusHisto" text="&gt;" />
+                  <Button layoutX="638.0" layoutY="21.0" mnemonicParsing="false" onAction="#pressedButtonMinusEchange" text="&lt;" />
+                  <Button layoutX="703.0" layoutY="21.0" mnemonicParsing="false" onAction="#pressedButtonPlusEchange" text="&gt;" />
                   <Label fx:id="pageNumber1" layoutX="680.0" layoutY="25.0" text="1" />
                </children>
             </Pane>
