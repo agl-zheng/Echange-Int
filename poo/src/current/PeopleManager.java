@@ -39,8 +39,12 @@ public class PeopleManager {
     // List of all country visits (each visit contains its own guest/host lists and exchanges)
     protected List<CountryVisit> countryVisits = new ArrayList<CountryVisit>();
 
+    // Two followings lists are based on serialized files
     // Static list of all past exchanges (used as history for affinity calculations)
     public static List<Exchange> history = new ArrayList<Exchange>();
+
+    // Static list of bans
+    public static List<Exchange> bans = new ArrayList<Exchange>() ;
     
     // Some file names | file paths
     // Final paths that may not be modified
@@ -56,6 +60,11 @@ public class PeopleManager {
     final static String SERIALIZED_VISIT_HISTORY_FILE = "SerializedVisitHistory";
     final static String SERIALIZED_VISIT_HISTORY_PATH = MY_RESULT_PATH + SERIALIZED_VISIT_HISTORY_FILE;
 
+    // Serialized banned exchanges
+    final static String SERIALIZED_BANNED_EXCHANGES_FILE = "SerializedBannedExchanges";
+    final static String SERIALIZED_BANNED_EXCHANGES_PATH = MY_RESULT_PATH + SERIALIZED_BANNED_EXCHANGES_FILE;
+
+    // CSV Readable export
     final static String HUMANLY_READABLE_VISIT_HISTORY_FILE = "HumanlyReadableVisitHistory.csv";
     final static String HUMANLY_READABLE_VISIT_HISTORY_PATH = MY_RESULT_PATH + HUMANLY_READABLE_VISIT_HISTORY_FILE;
 
@@ -83,8 +92,9 @@ public class PeopleManager {
         this.myPersonFile = fileName+".csv";
         this.myPeoplePath = MY_DATA_PATH + this.myPersonFile;
 
-        // Updating history right after creation
+        // Updating history / bans right after creation
         this.updateLocalHistory();
+        this.updateLocalBans();
     }
 
     // CSV Import
@@ -253,13 +263,57 @@ public class PeopleManager {
     // Adding an arbitrary exchange is actually the same as adding one to the history
     public void addArbitraryExchange(int year, Person p1, Person p2) {
         Exchange e = new Exchange(year, p1, p2);
-        e.evaluateAffinity();
         PeopleManager.history.add(e);
     }
 
     // Overloading
     public void addArbitraryExchange(Person p1, Person p2) {
         this.addArbitraryExchange(LocalDate.now().getYear(), p1, p2);
+    }
+
+    // Banning logics
+
+    // Banning an exchange with two persons as parameters
+    public void banExchange(Person p1, Person p2) {
+        // Year doesn't matter, only the IDs of the persons (used in hasSamePersons)
+        this.banExchange(new Exchange(p1, p2));
+    }
+
+    // Banning an exchange with an exchange as parameter
+    public void banExchange(Exchange e) {
+        // Year doesn't matter, only the IDs of the persons (used in hasSamePersons)
+        System.out.println(e);
+        PeopleManager.bans.add(e);
+        this.serializeBans();
+    }
+
+    // Is the exchange banned ?
+    // Static as to be used in CountryVisit
+    public static boolean isBanned(Exchange e1) {
+        for (Exchange e2 : PeopleManager.bans) {
+            if (e1.hasSamePersons(e2)) return true ;
+        }
+        return false ;
+    }
+
+    // Same logic as history adapted to bans
+    public void serializeBans() {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(PeopleManager.SERIALIZED_BANNED_EXCHANGES_PATH))) {
+            oos.writeObject(bans);
+        } catch (Exception e) {
+            System.out.println(e.getStackTrace());
+        } 
+        this.updateLocalBans();
+    }
+    // Updating local bans
+    public void updateLocalBans() {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File(PeopleManager.SERIALIZED_BANNED_EXCHANGES_PATH)))) {
+            // Read the list of exchanges
+            // Bans is now the list of exchanges read from the file
+            PeopleManager.bans = (List<Exchange>) ois.readObject();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     // SORTING

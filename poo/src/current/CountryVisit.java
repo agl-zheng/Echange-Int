@@ -166,10 +166,8 @@ public class CountryVisit {
                             // It just means the user has loaded it twice at least
                             // This way we'll ignore because there's only one country visit between two countries possible per year.
                             // It is hard to conceive this fact
-                            boolean alreadyExists = PeopleManager.history.stream()
-                                .anyMatch(hist -> hist.equals(e));
                             //System.out.println(e) ;
-                            if (alreadyExists) {
+                            if (PeopleManager.isInHistory(e)) {
                                 sum = Double.MAX_VALUE;
                                 break;
                             } else {
@@ -300,8 +298,10 @@ public class CountryVisit {
                     if (usedGuests.contains(guest)) continue;
                     if (!host.canBeMatched(this.getYear()) || !guest.canBeMatched(this.getYear())) continue; // Skip if either cannot be matched
                     Exchange e = new Exchange(this.getYear(), host, guest);
-                    // Utilise la méthode statique pour vérifier l'historique
+                    // Use static method to verify if already in history
                     if (PeopleManager.isInHistory(e)) continue;
+
+                    // Checking score
                     double affinity = e.getAffinityScore();
                     if (affinity < minAffinity) {
                         minAffinity = affinity;

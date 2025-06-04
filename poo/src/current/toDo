@@ -5,3 +5,5 @@
 - map<integer, List<CountryVisit>>
 
 mettre qu'on a mis en plus la notion que les autres ne sont pas appareillables après
+
+afficher les échanges en lien avec une country visit
