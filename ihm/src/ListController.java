@@ -3,13 +3,18 @@ package src;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+
+import java.util.ArrayList;
+
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 
 public class ListController {
 
     @FXML
-    private ListView<String> listView;
+    private ListView<String> listHisto;
+    @FXML
+    private ListView<String> listHistoAccueil;
     @FXML
     private Label pageNumber;
     @FXML
@@ -21,14 +26,25 @@ public class ListController {
     @FXML
     private Label nomEchangeHisto;
 
+    private ArrayList<String> listeEchange = new ArrayList<>();
+
     public void initialize() {
-        listView.setItems(FXCollections.observableArrayList("Échange 1", "Échange 2", "Échange 2"));
-        listView.setCellFactory(list -> new ExpandingCell());
+        this.fillListEchange();
+        
+        listHistoAccueil.setItems(FXCollections.observableList(listeEchange.subList(0, 4)));
+        listHisto.setCellFactory(list -> new ExpandingCell(this));
+        listHistoAccueil.setCellFactory(list -> new ExpandingCell(this));
         home.setVisible(true);
         liste1.setVisible(false);
         histo.setVisible(false);
     }
-
+    
+    //Fonction temporaire à remplacer aavec les valeurs finals
+    public void fillListEchange(){
+        for(int i = 1; i < 40 ; i++){
+            listeEchange.add("Echange "+ i);
+        }
+    }
     
     public void buttonHome(ActionEvent event) {
         home.setVisible(true);
@@ -36,84 +52,39 @@ public class ListController {
         histo.setVisible(false);
     }
 
-    public void buttonListe1(ActionEvent event) {
+    public void buttonHisto(ActionEvent event) {
+        listHisto.setItems(FXCollections.observableList(listeEchange.subList(0, 10)));
         home.setVisible(false);
         liste1.setVisible(true);
         histo.setVisible(false);
     }
 
-    public void pressedButtonPlus(ActionEvent event) {
+    public void pressedButtonPlusHisto(ActionEvent event) {
         int newValue = Integer.parseInt(pageNumber.getText()) + 1;
-        pageNumber.setText("" + newValue);
-    }
-
-    public void pressedButtonMinus(ActionEvent event) {
-        int newValue = Integer.parseInt(pageNumber.getText()) - 1;
-        if(newValue>0){
+        if(newValue*10 < listeEchange.size()){
             pageNumber.setText("" + newValue);
+            if(newValue*10 + 10 < listeEchange.size()){
+                listHisto.setItems(FXCollections.observableList(listeEchange.subList(newValue*10, newValue*10 + 10)));
+            }else{
+                listHisto.setItems(FXCollections.observableList(listeEchange.subList(newValue*10, this.listeEchange.size())));
+            }
         }
     }
 
-    public void buttonHisto(ActionEvent event,String nomEchange){
+    public void pressedButtonMinusHisto(ActionEvent event) {
+        int newValue = Integer.parseInt(pageNumber.getText()) - 1;
+        if(newValue*10 < listeEchange.size() && newValue != 0){
+            pageNumber.setText("" + newValue);
+            if(newValue*10 + 10 < listeEchange.size()){
+                listHisto.setItems(FXCollections.observableList(listeEchange.subList((newValue-1)*10,(newValue-1)*10 + 10)));
+            }
+        }
+    }
+
+    public void buttonEchange(ActionEvent event,String nomEchange){
         home.setVisible(false);
         liste1.setVisible(false);
         histo.setVisible(true);
         nomEchangeHisto.setText(nomEchange);
-    }
-    
-    private class ExpandingCell extends ListCell<String> {
-        private VBox cellContainer = new VBox();
-        private HBox header = new HBox();
-        private Label titleLabel = new Label();
-        private VBox detailsBox = new VBox();
-        private Label detailsLabel = new Label();
-        private Button actionButton = new Button("Action");
-        private boolean expanded = false;
-
-        
-
-        public ExpandingCell() {
-            super();
-
-            // Configure header
-            header.getChildren().add(titleLabel);
-            header.setOnMouseClicked(e -> toggleExpanded());
-
-            // Configure details
-            detailsLabel.setStyle("-fx-text-fill: gray;");
-            actionButton.setOnAction(e -> buttonHisto(e,titleLabel.getText()));
-
-            detailsBox.setStyle("-fx-padding: 0 0 0 20;");
-            detailsBox.setSpacing(5);
-            detailsBox.getChildren().addAll(detailsLabel, actionButton);
-
-            cellContainer.getChildren().add(header);
-        }
-
-        private void toggleExpanded() {
-            expanded = !expanded;
-            if (expanded) {
-                if (!cellContainer.getChildren().contains(detailsBox)) {
-                    cellContainer.getChildren().add(detailsBox);
-                }
-            } else {
-                cellContainer.getChildren().remove(detailsBox);
-            }
-        }
-
-        @Override
-        protected void updateItem(String item, boolean empty) {
-            super.updateItem(item, empty);
-            if (empty || item == null) {
-                setGraphic(null);
-            } else {
-                titleLabel.setText(item);
-                detailsLabel.setText("Détails pour " + item);
-                if (!expanded && cellContainer.getChildren().contains(detailsBox)) {
-                    cellContainer.getChildren().remove(detailsBox);
-                }
-                setGraphic(cellContainer);
-            }
-        }
     }
 }
