@@ -1,0 +1,8 @@
+{
+    "java.project.sourcePaths": [
+        "poo/src"
+    ],
+    "java.project.referencedLibraries": [
+        "poo/lib/junit-platform-console-standalone-1.10.2.jar"
+    ]
+}
