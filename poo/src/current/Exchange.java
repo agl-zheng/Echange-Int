@@ -1,4 +1,4 @@
-package current;
+package current ;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -18,6 +18,8 @@ public class Exchange implements Serializable {
     private Person guest;
     // A unique label for the exchange, based on year and participant IDs
     private String libelle;
+    // Year of the exchange (used for equals and history handling)
+    private int year;
 
     // The affinity score for this exchange (lower is better)
     private double affinityScore = DEFAULT_AFFINITY_SCORE;
@@ -27,16 +29,27 @@ public class Exchange implements Serializable {
     // Indicates if this exchange has been assigned/used in a solution
     public boolean affected = false ;
 
+    // Score only calculates once
+    
     // CONSTRUCTORS
     /**
      * Constructs an Exchange between a host and a guest.
      * The label is generated automatically.
      */
     public Exchange(Person host, Person guest) {
+        this(LocalDate.now().getYear(), host, guest);
+    }
+
+    public Exchange(int year, Person host, Person guest) {
+        this.year = year ;
         this.host = host;
         this.guest = guest;
-        this.libelle = "" + LocalDate.now().getYear() + "_" + guest.getShortCountry() + guest.getID() + "->" + host.getShortCountry() + host.getID();
+        this.libelle = "" + year + ":" + this.guest.getShortCountry() + guest.getID() + "->" + host.getShortCountry() + host.getID();
+        
+        // Calculating it only one time
+        this.affinityScore = this.evaluateAffinity() ;
     }
+
 
     // GETTERS
 
@@ -50,9 +63,13 @@ public class Exchange implements Serializable {
         return this.guest;
     }
 
+    public int getYear() {
+        return this.year ;
+    }
+
     /** Returns the current affinity score of the exchange. */
     public double getAffinityScore() {
-        return this.affinityScore;
+        return this.evaluateAffinity();
     }
 
     // SETTERS
@@ -90,7 +107,7 @@ public class Exchange implements Serializable {
      * Applies penalties or bonuses based on various criteria and preferences.
      * Returns the final affinity score (lower is better).
      */
-    public double evaluateAffinity() {
+    public double evaluateAffinity() { 
         // Resetting affinity score
         this.affinityScore = DEFAULT_AFFINITY_SCORE; 
         // Following handlers treat "boolean" preferences
@@ -312,14 +329,18 @@ public class Exchange implements Serializable {
     public String historyHandler() {
         for (Exchange e : PeopleManager.history) {
             // They have been together before ?
-            if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX1"))) {
-                return "sameX1";
-            }
-            if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX2"))) {
-                return "sameX2";
-            }
-            if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("other"))) {
-                return "other";
+
+            // This person exchange shall be in the past
+            if (e.isBefore(this)) {
+                if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX1"))) {
+                    return "sameX1";
+                }
+                if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX2"))) {
+                    return "sameX2";
+                }
+                if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("other"))) {
+                    return "other";
+                }
             }
         }
         // They have never been together before, then it doesn't matter, it's skipped anyway
@@ -364,7 +385,7 @@ public class Exchange implements Serializable {
      */
     public String toTinyString() {
         // this.evaluateAffinity();
-        return this.libelle +":"+this.getAffinityScore();
+        return this.libelle +":"+this.affinityScore;
     }
 
     /**
@@ -372,5 +393,22 @@ public class Exchange implements Serializable {
      */
     public String toString() {
         return this.toTinyString();
+    }
+
+    // Equals method
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Exchange other = (Exchange) obj;
+        // On considère deux échanges égaux si host et guest sont égaux (dans le même sens ou inversés)
+        boolean samePeople = this.host.equals(other.host) && this.guest.equals(other.guest);
+        boolean sameYear = this.getYear() == other.getYear() ; 
+        return samePeople && sameYear ;
+    }
+
+    public boolean isBefore(Exchange other) {
+        return this.getYear() < other.getYear() ;
     }
 }

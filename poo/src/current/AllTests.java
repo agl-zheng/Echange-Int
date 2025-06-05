@@ -1,4 +1,4 @@
-package v3;
+package current ;
 
 import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;

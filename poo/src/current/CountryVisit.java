@@ -1,4 +1,4 @@
-package current;
+package current ;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -15,8 +15,7 @@ public class CountryVisit {
     private List<Person> hostPersons = new ArrayList<>();
 
     // Start and end dates of the exchange
-    private LocalDate start ;
-    private LocalDate end ;
+    private int year ;
     
     private List<Exchange> bestExchanges = new ArrayList<Exchange>();
 
@@ -26,14 +25,13 @@ public class CountryVisit {
     // First argument is the guest country, second is the host country
     public CountryVisit(String guestCountry, String hostCountry) {
         // Default duration is 7 days from today
-        this(guestCountry, hostCountry, LocalDate.now(), LocalDate.now().plusDays(7));
+        this(2022, guestCountry, hostCountry);
     }
 
-    public CountryVisit(String guestCountry, String hostCountry, LocalDate start, LocalDate end) {
+    public CountryVisit(int year, String guestCountry, String hostCountry) {
+        this.year = year ;
         this.guestCountry = guestCountry.toLowerCase();
         this.hostCountry = hostCountry.toLowerCase();
-        this.start = start;
-        this.end = end;
     }
 
     // GETTERS
@@ -54,12 +52,12 @@ public class CountryVisit {
         return this.hostPersons;
     }
 
-    public LocalDate getStart() {
-        return this.start;
+    public int getYear() {
+        return this.year ;
     }
 
-    public LocalDate getEnd() {
-        return this.end;
+    public List<Exchange> getExchanges() {
+        return this.bestExchanges;
     }
 
     // Re-searching the best exchanges every time as the persons inside may have changed elsewhere
@@ -95,13 +93,7 @@ public class CountryVisit {
         return this.bestExchanges;
     }
 
-    // "SETTERS"
-
-    public void addArbitraryExchange(Person p1, Person p2) {
-        Exchange e = new Exchange(p1, p2);
-        e.evaluateAffinity();
-        this.bestExchanges.add(e);
-    }
+    // "SETTERS" 
     
     // Adding guests
     public void addGuests(List<Person> guests) {
@@ -168,10 +160,21 @@ public class CountryVisit {
                     // Pair each host with the corresponding guest in the permutation
                     for (int i = 0; i < n; i++) {
                         // Are they both available and can be matched?
-                        if (hostCombo.get(i).canBeMatched() && permutedGuests.get(i).canBeMatched()) {
-                            Exchange e = new Exchange(hostCombo.get(i), permutedGuests.get(i));
-                            sum += e.evaluateAffinity();
-                            current.add(e);
+                        if (hostCombo.get(i).canBeMatched(this.getYear()) && permutedGuests.get(i).canBeMatched(this.getYear())) {
+                            Exchange e = new Exchange(this.getYear(), hostCombo.get(i), permutedGuests.get(i));
+                            // The current exchange being in history has no real sense :
+                            // It just means the user has loaded it twice at least
+                            // This way we'll ignore because there's only one country visit between two countries possible per year.
+                            // It is hard to conceive this fact
+                            //System.out.println(e) ;
+                            if (PeopleManager.isInHistory(e)) {
+                                sum = Double.MAX_VALUE;
+                                break;
+                            } else {
+                                current.add(e);
+                            }
+                            sum += e.getAffinityScore();
+
                         } else {
                             // If one of the persons cannot be matched, skip this pairing
                             sum = Double.MAX_VALUE;
@@ -184,7 +187,7 @@ public class CountryVisit {
                         best = new ArrayList<Exchange>();
                         // Recreate the best exchanges list from the last current pairing
                         for (Exchange ex : current) {
-                            best.add(new Exchange(ex.getHost(), ex.getGuest()));
+                            best.add(new Exchange(this.getYear(), ex.getHost(), ex.getGuest()));
                         }
                     }
                 }
@@ -240,7 +243,7 @@ public class CountryVisit {
         if (this.bestExchanges == null) return;
         List<Exchange> exchangesToRemove = new ArrayList<>();
         for (Exchange e : this.bestExchanges) {
-            if (e.evaluateAffinity() > CountryVisit.AFFINITY_CLEANING_THRESHOLD) {
+            if (e.getAffinityScore() > CountryVisit.AFFINITY_CLEANING_THRESHOLD) {
                 exchangesToRemove.add(e);
             }
         }
@@ -252,8 +255,8 @@ public class CountryVisit {
     public void markAsUsed() {
         try {
             for (Exchange e : this.bestExchanges) {
-                e.getHost().setMatched(true);
-                e.getGuest().setMatched(true);
+                e.getHost().setMatched(this.getYear(), true);
+                e.getGuest().setMatched(this.getYear(), true);
                 e.setAffected(true);
             }
         } catch (NullPointerException e) {
@@ -265,8 +268,8 @@ public class CountryVisit {
     public void unmarkAsUsed() {
         try {
             for (Exchange e : this.bestExchanges) {
-                e.getHost().setMatched(false);
-                e.getGuest().setMatched(false);
+                e.getHost().setMatched(this.getYear(), false);
+                e.getGuest().setMatched(this.getYear(), false);
                 e.setAffected(false);
             }
         } catch (NullPointerException e) {
@@ -293,9 +296,13 @@ public class CountryVisit {
                 if (usedHosts.contains(host)) continue;
                 for (Person guest : guestPersons) {
                     if (usedGuests.contains(guest)) continue;
-                    if (!host.canBeMatched() || !guest.canBeMatched()) continue; // Skip if either cannot be matched
-                    Exchange e = new Exchange(host, guest);
-                    double affinity = e.evaluateAffinity();
+                    if (!host.canBeMatched(this.getYear()) || !guest.canBeMatched(this.getYear())) continue; // Skip if either cannot be matched
+                    Exchange e = new Exchange(this.getYear(), host, guest);
+                    // Use static method to verify if already in history
+                    if (PeopleManager.isInHistory(e)) continue;
+
+                    // Checking score
+                    double affinity = e.getAffinityScore();
                     if (affinity < minAffinity) {
                         minAffinity = affinity;
                         best = e;
@@ -313,7 +320,7 @@ public class CountryVisit {
                 break; // no more possible pairs
             }
         }
-        // double totalAffinity = result.stream().mapToDouble(Exchange::evaluateAffinity).sum();
+        // double totalAffinity = result.stream().mapToDouble(Exchange::getAffinityScore).sum();
         // System.out.println("Greedy Total Affinity: " + totalAffinity);
         this.bestExchanges = result;
         
@@ -334,8 +341,8 @@ public class CountryVisit {
         if (this.bestExchanges == null) {
             this.bestExchanges = new ArrayList<>();
         }
-        String res = "CountryVisit from " + this.guestCountry + " to " + this.hostCountry + "\n";
-        res+= "Start date: " + this.start + ", End date: " + this.end + "\n";
+        String res = "CountryVisit from " + this.getGuestCountry() + " to " + this.getHostCountry() + "\n";
+        res+= "Happening in the year: " + this.getYear() + "\n";
         res+= "The best exchanges are:\n";
         if (this.bestExchanges == null || this.bestExchanges.isEmpty()) {
             res += "No exchanges found (yet?). Likely because of no people left available, or the only exchanges had horrible affinity. \n";

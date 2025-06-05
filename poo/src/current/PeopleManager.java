@@ -1,4 +1,4 @@
-package current;
+package current ;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -8,9 +8,11 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -30,13 +32,19 @@ public class PeopleManager {
     protected Map<String, List<Person>> peopleByCountry = new HashMap<String, List<Person>>();
 
     // Map of guest country to host country (defines which country visits which)
-    protected Map<String, String> countriesAssociations = new HashMap<String, String>(); 
+    // This map is contained in a map with Integer keys (year)
+    // Countries associations depend of a year
+    protected Map<Integer, Map<String, String>> countriesAssociations = new HashMap<>(); 
 
     // List of all country visits (each visit contains its own guest/host lists and exchanges)
     protected List<CountryVisit> countryVisits = new ArrayList<CountryVisit>();
 
+    // Two followings lists are based on serialized files
     // Static list of all past exchanges (used as history for affinity calculations)
     public static List<Exchange> history = new ArrayList<Exchange>();
+
+    // Static list of bans
+    public static List<Exchange> bans = new ArrayList<Exchange>() ;
     
     // Some file names | file paths
     // Final paths that may not be modified
@@ -52,8 +60,16 @@ public class PeopleManager {
     final static String SERIALIZED_VISIT_HISTORY_FILE = "SerializedVisitHistory";
     final static String SERIALIZED_VISIT_HISTORY_PATH = MY_RESULT_PATH + SERIALIZED_VISIT_HISTORY_FILE;
 
+    // Serialized banned exchanges
+    final static String SERIALIZED_BANNED_EXCHANGES_FILE = "SerializedBannedExchanges";
+    final static String SERIALIZED_BANNED_EXCHANGES_PATH = MY_RESULT_PATH + SERIALIZED_BANNED_EXCHANGES_FILE;
+
+    // CSV Readable export
     final static String HUMANLY_READABLE_VISIT_HISTORY_FILE = "HumanlyReadableVisitHistory.csv";
     final static String HUMANLY_READABLE_VISIT_HISTORY_PATH = MY_RESULT_PATH + HUMANLY_READABLE_VISIT_HISTORY_FILE;
+
+    // Scanner for Systemin
+    private static final Scanner SCANNER_SYSTEM_IN = new Scanner(System.in);
 
     // File name and path for the person database (modifiable)
     String myPersonFile ; // Set in constructor
@@ -70,11 +86,18 @@ public class PeopleManager {
 
     /**
      * Constructor with a custom file name (without extension).
-     * @param fileName The base name of the CSV file (without ".csv")
+     * @param fileName The base this.guestCountry = guestCountry.toLowerCase();
+        this.hostCountry = hostCountry.toLowerCase();
+        this.exchanges = new ArrayList<Exchange>();
+    } name of the CSV file (without ".csv")
      */
     public PeopleManager(String fileName) {
         this.myPersonFile = fileName+".csv";
         this.myPeoplePath = MY_DATA_PATH + this.myPersonFile;
+
+        // Updating history / bans right after creation
+        this.updateLocalHistory();
+        this.updateLocalBans();
     }
 
     // CSV Import
@@ -128,9 +151,19 @@ public class PeopleManager {
                     Person p = new Person(forename, name, criteriaValues, hobbies);
 
                     // Checking incoherence in the Person criterias (check function doc)
-                    // If there is one, we won't add this person to the practical dataset
+                    // If there is one, ask the user if they want to add this person anyway
                     if (p.isThereIncoherence()) {
-                        System.out.println("Sorry, but " + p.tinyToString() + " had an animal while being allergic to them... We can't trust this person.");
+                        System.out.println("Warning: " + p.tinyToString() + " had an animal while being allergic to them...");
+                        System.out.print("Do you want to add this person anyway? (Yes/No): ");
+                        String response = SCANNER_SYSTEM_IN.nextLine().trim().toLowerCase();
+                        if (response.equals("yes") || response.equals("y")) {
+                            rawPeople.add(p);
+                            System.out.println("Person added.");
+                        } else {
+                            System.out.println("Person not added.");
+                        }
+                        System.out.println();
+                        // Do not close inputScanner here, as it would close System.in for the rest of the program
                     }
                     else { 
                         rawPeople.add(p);
@@ -146,46 +179,44 @@ public class PeopleManager {
     // This method exports the best exchanges for each country visit to a human-readable CSV file.
     // The CSV includes host/guest countries, dates, IDs, and affinity scores for each exchange.
     // It is useful for sharing results or analyzing them outside the program.
+    // To get things done faster, we use the serialized history ; after all, the CSV is only the readable serialized history.
     public void exportCSV() {
         try (FileWriter fw = new FileWriter(HUMANLY_READABLE_VISIT_HISTORY_PATH)) {
             // Write the CSV header
-            fw.write("HOST_COUNTRY,GUEST_COUNTRY,START_DATE,END_DATE,HOST_ID,GUEST_ID,AFFINITY_SCORE\r\n");
-            // Iterate over all country visits
-            for (CountryVisit visit : this.countryVisits) {
-                String hostCountry = visit.getHostCountry();
-                String guestCountry = visit.getGuestCountry();
-                String startDate = "";
-                if (visit.getStart() != null) startDate = visit.getStart().toString(); // Format start date if present
-                String endDate = "";
-                if (visit.getEnd() != null) endDate = visit.getEnd().toString(); // Format end date if present
-                // For each best exchange in the visit, write a line in the CSV
-                for (Exchange e : visit.getBestExchanges()) {
-                    int hostId = e.getHost().getID();
-                    int guestId = e.getGuest().getID();
-                    double score = e.evaluateAffinity(); // Calculate the affinity score for this exchange
-                    fw.write(hostCountry + "," + guestCountry + "," + startDate + "," + endDate + "," +
-                            hostId + "," + guestId + "," + String.format("%.2f", score) + "\r\n");
-                }
+            fw.write("YEAR,HOST_COUNTRY,GUEST_COUNTRY,HOST_ID,GUEST_ID,AFFINITY_SCORE\r\n");
+            // Utilise l'historique sérialisé
+            for (Exchange e : PeopleManager.history) {
+                int year = e.getYear();
+                String hostCountry = e.getHost().getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
+                String guestCountry = e.getGuest().getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
+                int hostId = e.getHost().getID();
+                int guestId = e.getGuest().getID();
+                double score = e.getAffinityScore();
+                fw.write(
+                    year + "," +
+                    hostCountry + "," +
+                    guestCountry + "," +
+                    hostId + "," +
+                    guestId + "," +
+                    String.format(Locale.US, "%.2f", score) + "\r\n"
+                );
             }
         } 
-        // Handle file not found error (should not happen if path is correct)
         catch (FileNotFoundException e) {
             System.out.println("File not found: " + e.getMessage());
             e.printStackTrace();
         }
-        // Handle IO errors (disk full, permission denied, etc.)
         catch (IOException e) {
             System.out.println("Access error: " + e.getMessage());
             e.printStackTrace();
         }
-        // Handle any other unexpected exception
         catch (Exception e) {
             System.out.println("Writing error: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
-    // SERIALIZATION 
+    // SERIALIZATION || HISTORY MANAGING
 
     // We will save exchanges labelled as the best exchanges possible
     // As these best exchanges are done, they are part of history
@@ -195,18 +226,35 @@ public class PeopleManager {
      * This allows for easy loading of exchange history in future runs.
      */
     public void serializeExchanges() {
-        List<Exchange> allExchanges = new ArrayList<>();
+        //List<Exchange> allExchanges = new ArrayList<>();
+        List<Exchange> allExchanges = history ;
         for (CountryVisit visit : this.countryVisits) {
-            for (Exchange e : visit.getBestExchanges()) {
-                System.out.println(e);
+            for (Exchange e : visit.getExchanges()) {
+                //System.out.println(e);
+
+                // Won't add the same exchange twice
+                if (PeopleManager.isInHistory(e)) continue ;
+
+                // Else, add
                 allExchanges.add(e);
             }
         }
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(PeopleManager.SERIALIZED_VISIT_HISTORY_PATH))) {
+            //System.out.println(allExchanges);
             oos.writeObject(allExchanges);
         } catch (Exception e) {
             System.out.println(e.getStackTrace());
+        } 
+        this.updateLocalHistory();
+    }
+
+    // Is the exchange in the history ?
+    // Static as to be used in CountryVisit
+    public static boolean isInHistory(Exchange e1) {
+        for (Exchange e2 : PeopleManager.history) {
+            if (e1.equals(e2)) return true ;
         }
+        return false ;
     }
 
     // Associating history  
@@ -219,6 +267,63 @@ public class PeopleManager {
             // Read the list of exchanges
             // History is now the list of exchanges read from the file
             PeopleManager.history = (List<Exchange>) ois.readObject();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    // Adding an arbitrary exchange is actually the same as adding one to the history
+    public void addArbitraryExchange(int year, Person p1, Person p2) {
+        Exchange e = new Exchange(year, p1, p2);
+        PeopleManager.history.add(e);
+    }
+
+    // Overloading
+    public void addArbitraryExchange(Person p1, Person p2) {
+        this.addArbitraryExchange(LocalDate.now().getYear(), p1, p2);
+    }
+
+    // Banning logics
+
+    // Banning an exchange with two persons as parameters
+    public void banExchange(Person p1, Person p2) {
+        // Year doesn't matter, only the IDs of the persons (used in hasSamePersons)
+        this.banExchange(new Exchange(p1, p2));
+    }
+
+    // Banning an exchange with an exchange as parameter
+    public void banExchange(Exchange e) {
+        // Year doesn't matter, only the IDs of the persons (used in hasSamePersons)
+        System.out.println(e);
+        PeopleManager.bans.add(e);
+        this.serializeBans();
+    }
+
+    // Is the exchange banned ?
+    // Static as to be used in CountryVisit
+    public static boolean isBanned(Exchange e1) {
+        for (Exchange e2 : PeopleManager.bans) {
+            if (e1.hasSamePersons(e2)) return true ;
+        }
+        return false ;
+    }
+
+    // Same logic as history adapted to bans
+    public void serializeBans() {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(PeopleManager.SERIALIZED_BANNED_EXCHANGES_PATH))) {
+            oos.writeObject(bans);
+        } catch (Exception e) {
+            System.out.println(e.getStackTrace());
+        } 
+        this.updateLocalBans();
+    }
+    // Updating local bans
+    public void updateLocalBans() {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File(PeopleManager.SERIALIZED_BANNED_EXCHANGES_PATH)))) {
+            // Read the list of exchanges
+            // Bans is now the list of exchanges read from the file
+            PeopleManager.bans = (List<Exchange>) ois.readObject();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -247,9 +352,16 @@ public class PeopleManager {
      * Defines that the first country will visit the second country (guest -> host).
      * This sets up the association for later creation of country visits.
      */
-    public void firstWillVisitSecond(String country1, String country2) {
+    /**
+     * Defines that the first country will visit the second country (guest -> host) for a given year.
+     * This sets up the association for later creation of country visits.
+     */
+    public void firstWillVisitSecond(int year, String country1, String country2) {
         try {
-            this.countriesAssociations.put(country1, country2);
+            // Get or create the map for this year
+            Map<String, String> assoc = this.countriesAssociations.getOrDefault(year, new HashMap<>());
+            assoc.put(country1, country2);
+            this.countriesAssociations.put(year, assoc);
         } catch (NullPointerException e) {
             System.out.println("One of the countries is associated to a null value : " + e.getMessage());
         } catch (Exception e) {
@@ -257,25 +369,39 @@ public class PeopleManager {
         }   
     }
 
+    // Overloading method without a year
+    public void firstWillVisitSecond(String country1, String country2) {
+        this.firstWillVisitSecond(LocalDate.now().getYear(), country1, country2) ; 
+    }
+
     // Creating country visits based on the associations
     // All the Person from the CSV File will be added to the country visit following the guest | host nature of their country in the visit
     /**
-     * Creates CountryVisit objects for each guest-host association.
+     * Creates CountryVisit objects for each guest-host association for all years.
      * Populates each visit with the appropriate guests and hosts.
+     * Iterates over the double map: year -> (guestCountry -> hostCountry).
      */
     public void createVisits() {
-        for (Map.Entry<String, String> entry : this.countriesAssociations.entrySet()) {
-            String guestCountry = entry.getKey();
-            String hostCountry = entry.getValue();
+        // For each year in the associations
+        for (Map.Entry<Integer, Map<String, String>> yearEntry : this.countriesAssociations.entrySet()) {
+            int year = yearEntry.getKey();
+            Map<String, String> assoc = yearEntry.getValue();
+            // For each guest-host pair in that year
+            for (Map.Entry<String, String> entry : assoc.entrySet()) {
+                String guestCountry = entry.getKey();
+                String hostCountry = entry.getValue();
 
-            List<Person> guestPersons = this.peopleByCountry.get(guestCountry);
-            List<Person> hostPersons = this.peopleByCountry.get(hostCountry);
+                List<Person> guestPersons = this.peopleByCountry.get(guestCountry);
+                List<Person> hostPersons = this.peopleByCountry.get(hostCountry);
 
-            if (guestPersons != null && hostPersons != null) {
-                CountryVisit visit = new CountryVisit(guestCountry, hostCountry);
-                visit.addGuests(guestPersons);
-                visit.addHosts(hostPersons);
-                this.countryVisits.add(visit);
+                // Only create a visit if both guest and host persons exist
+                if (guestPersons != null && hostPersons != null) {
+                    CountryVisit visit = new CountryVisit(year, guestCountry, hostCountry);
+                    // Optionally, set the year in CountryVisit if needed: visit.setYear(year);
+                    visit.addGuests(guestPersons);
+                    visit.addHosts(hostPersons);
+                    this.countryVisits.add(visit);
+                }
             }
         }
     }
