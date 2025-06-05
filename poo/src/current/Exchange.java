@@ -5,6 +5,8 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * The Exchange class represents a pairing between a host and a guest for an exchange program.
@@ -26,6 +28,9 @@ public class Exchange implements Serializable {
     // Default affinity score before any calculation
     private static final double DEFAULT_AFFINITY_SCORE = 10.0;
 
+    // Needed for the graphical version ; We need to see the criteria that aren't met in an exchange when clicking on it
+    private Set<Criteria> notMetCriteria = new HashSet<Criteria>() ;
+ 
     // Indicates if this exchange has been assigned/used in a solution
     public boolean affected = false ;
 
@@ -63,6 +68,7 @@ public class Exchange implements Serializable {
         return this.guest;
     }
 
+    // Year of exchange
     public int getYear() {
         return this.year ;
     }
@@ -72,6 +78,11 @@ public class Exchange implements Serializable {
         return this.evaluateAffinity();
     }
 
+    // Get the private notMetCriteria unique Set
+    public Set<Criteria> getNotMetCriteria() {
+        return this.notMetCriteria;
+    }
+
     // SETTERS
 
     /** Sets the affected status of the exchange (used in assignment algorithms). */
@@ -79,23 +90,34 @@ public class Exchange implements Serializable {
         this.affected = affected;
     }
 
-    /**
-     * Adds a value to the affinity score, weighted by the criteria's ratio.
-     * If the criteria is mandatory, a large penalty is added.
-     */
-    public void changeScore(int value, Criteria criteria) {
-        // No Integer.MAX_VALUE to avoid problems, not needed
-        if (criteria.isMandatory) value+=9999;
-        this.affinityScore += value * criteria.getRatio() ; // Default ratio is 1.0 
+    public void addNotMetCriterion(Criteria criterion) {
+        this.notMetCriteria.add(criterion);
     }
 
     /**
-     * Multiplies the affinity score by a value, weighted by the criteria's ratio.
-     * If the criteria is mandatory, a large penalty is added.
+     * Adds a value to the affinity score, weighted by the criterion's ratio.
+     * If the criterion is mandatory, a large penalty is added.
      */
-    public void changeScore(double value, Criteria criteria) {
-        if (criteria.isMandatory) value+=9999;
-        this.affinityScore *= (value * criteria.getRatio());
+    public void changeScore(int value, Criteria criterion) {
+        // No Integer.MAX_VALUE to avoid problems, not needed
+        if (criterion.isMandatory) value+=9999;
+        this.affinityScore += value * criterion.getRatio() ; // Default ratio is 1.0 
+        
+        // If this function was called to raise the score, it means that the criterion wasn't satisfied
+        if (value > 0) this.addNotMetCriterion(criterion);
+
+    }
+
+    /**
+     * Multiplies the affinity score by a value, weighted by the criterion's ratio.
+     * If the criterion is mandatory, a large penalty is added.
+     */
+    public void changeScore(double value, Criteria criterion) {
+        if (criterion.isMandatory) value+=9999;
+        this.affinityScore *= (value * criterion.getRatio());
+
+        // If this function was called to raise the score, it means that the criterion wasn't satisfied
+        if (value > 1.00) this.addNotMetCriterion(criterion);
     }
 
     // Compatibility check
@@ -330,7 +352,7 @@ public class Exchange implements Serializable {
         for (Exchange e : PeopleManager.history) {
             // They have been together before ?
 
-            // This person exchange shall be in the past
+            // This exchange shall be in the past
             if (e.isBefore(this)) {
                 if ((this.hasSamePersons(e)) && (this.pastPreferences().equals("sameX1"))) {
                     return "sameX1";
@@ -356,9 +378,9 @@ public class Exchange implements Serializable {
         // Same host/guest or inverted host/guest
         boolean direct = this.getHost().getID() == other.getHost().getID() &&
                         this.getGuest().getID() == other.getGuest().getID();
-        boolean inverse = this.getHost().getID() == other.getGuest().getID() &&
+        boolean reverse = this.getHost().getID() == other.getGuest().getID() &&
                         this.getGuest().getID() == other.getHost().getID();
-        return direct || inverse;
+        return direct || reverse;
     }
 
     // DISPLAY
@@ -403,7 +425,7 @@ public class Exchange implements Serializable {
         if (obj == null || getClass() != obj.getClass()) return false;
         Exchange other = (Exchange) obj;
         // On considère deux échanges égaux si host et guest sont égaux (dans le même sens ou inversés)
-        boolean samePeople = this.host.equals(other.host) && this.guest.equals(other.guest);
+        boolean samePeople = this.host.equals(other.getHost()) && this.guest.equals(other.getGuest());
         boolean sameYear = this.getYear() == other.getYear() ; 
         return samePeople && sameYear ;
     }

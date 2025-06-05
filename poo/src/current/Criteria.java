@@ -16,6 +16,14 @@ public enum Criteria {
     HISTORY('T'),
     NEED_ONE_HOBBY('B', true);
 
+    // 5 ajustable criteria
+    /* History
+     * Age difference (birth date)
+     * Pair gender
+     * Guest food constraint
+     * Guest animal allergy
+     */
+
     // Type of the criteria: 'B', 'T', 'N', or 'D'
     private final char type; 
 
@@ -26,6 +34,8 @@ public enum Criteria {
     public boolean isMandatory = false; 
 
     // CONSTRUCTORS
+
+    // Chained to maximize compatibility
     Criteria(char type) {
         this(type, 1.0);
     }
@@ -44,6 +54,7 @@ public enum Criteria {
         this.isMandatory = isMandatory;
     }
 
+    // GETTERS
     public char getType() {
         return this.type;
     }
@@ -98,6 +109,7 @@ public enum Criteria {
         }
         if(criteria==Criteria.BIRTH_DATE) {
             try {   // This exception handling is better placed at data entry.
+                // Any person aged 30 or more is not valid (get out)
                 return LocalDate.now().minusYears(30).isBefore((LocalDate.parse(value)));
             } catch (DateTimeParseException e) {
                 System.out.println("Invalid format, use the following format: yyyy-MM-dd."); 

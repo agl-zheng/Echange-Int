@@ -17,6 +17,11 @@ public class CountryVisit {
     // Start and end dates of the exchange
     private int year ;
     
+    // Best exchanges are found in a 
+    // Hungarian algorithm certainly is the best suited algorithm for our case, but the teachers wanted us to make our own algorithm
+    // As hungarian algorithm is mostly featured in libraries, it was forbid to us.
+
+    // We could have written it but it would have been too long and the teachers use case rarely featured more than 50 persons.
     private List<Exchange> bestExchanges = new ArrayList<Exchange>();
 
     // Affinity score cleaning threshold
@@ -63,12 +68,17 @@ public class CountryVisit {
     // Re-searching the best exchanges every time as the persons inside may have changed elsewhere
     public List<Exchange> getBestExchanges() {
         // Everyone is free again as we're searching another time
+        // If we don't unmark them as used, the exchanges found will skip the persons featured in the previous exchange as they're falsely used
         this.unmarkAsUsed();
+
+        // Size of the matrix
         int n = Math.min(this.hostPersons.size(), guestPersons.size());
         if (n > 10) {
             System.out.println("Warning: Bruteforce method is not recommended for more than 10 hosts/guests due to performance issues.");
             System.out.println("Therefore, the greedy method will be used instead. It does not guarantee the best matching, but is much faster.");
-            return this.getBestExchangesGreedy(); // Fallback to greedy method for large groups
+            
+            // Fallback to greedy method for large groups (it is rare)
+            return this.getBestExchangesGreedy(); 
         } else {
             return this.getBestExchangesBruteforce();
         }
@@ -203,7 +213,7 @@ public class CountryVisit {
         // Cleaning too high affinity scores
         this.cleanInvalidExchanges();
 
-        // Remaining exchanges persons are marked as matched and are not available for any other exchange yet
+        // Remaining exchanges persons are marked as matched and are not available for any other exchange yet (for this year only)
         this.markAsUsed();
         return this.bestExchanges;
     }

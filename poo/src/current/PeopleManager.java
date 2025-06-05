@@ -23,6 +23,7 @@ import java.util.Scanner;
  * 
  * This class acts as the main interface between the user and the program's core logic.
  * It is designed to be used by a main application class.
+ * See it as a semi-abstract class, with the object not really mattering much as the Manager is thought to be unique.
  */
 public class PeopleManager {
     // List of all people loaded from the CSV file (raw data)
@@ -67,6 +68,13 @@ public class PeopleManager {
     // CSV Readable export
     final static String HUMANLY_READABLE_VISIT_HISTORY_FILE = "HumanlyReadableVisitHistory.csv";
     final static String HUMANLY_READABLE_VISIT_HISTORY_PATH = MY_RESULT_PATH + HUMANLY_READABLE_VISIT_HISTORY_FILE;
+
+    // This part allows the user to choose whether a person that isn't valid 
+    // Example : a person, by error, entering "TOTO" instead of its birth date doesn't deserve to be put away...
+    
+    // Option to deactivate the check (might be long in case of testings)
+
+    public static boolean alwaysCheckCSVInputs = true ;
 
     // Scanner for Systemin
     private static final Scanner SCANNER_SYSTEM_IN = new Scanner(System.in);
@@ -154,16 +162,21 @@ public class PeopleManager {
                     // If there is one, ask the user if they want to add this person anyway
                     if (p.isThereIncoherence()) {
                         System.out.println("Warning: " + p.tinyToString() + " had an animal while being allergic to them...");
-                        System.out.print("Do you want to add this person anyway? (Yes/No): ");
-                        String response = SCANNER_SYSTEM_IN.nextLine().trim().toLowerCase();
-                        if (response.equals("yes") || response.equals("y")) {
-                            rawPeople.add(p);
-                            System.out.println("Person added.");
-                        } else {
-                            System.out.println("Person not added.");
+
+                        // If we chose to check manually, then check !
+                        if (PeopleManager.alwaysCheckCSVInputs) {
+                            System.out.print("Do you want to add this person anyway? (Yes/No): ");
+                            String response = SCANNER_SYSTEM_IN.nextLine().trim().toLowerCase();
+                            if (response.equals("yes") || response.equals("y")) {
+                                rawPeople.add(p);
+                                System.out.println("Person added.");
+                            } else {
+                                System.out.println("Person not added.");
+                            }
+                            System.out.println();
+                            // Do not close inputScanner here, as it would close System.in for the rest of the program
                         }
-                        System.out.println();
-                        // Do not close inputScanner here, as it would close System.in for the rest of the program
+
                     }
                     else { 
                         rawPeople.add(p);
