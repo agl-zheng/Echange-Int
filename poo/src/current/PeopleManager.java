@@ -35,6 +35,7 @@ public class PeopleManager {
     // Map of guest country to host country (defines which country visits which)
     // This map is contained in a map with Integer keys (year)
     // Countries associations depend of a year
+    // This way, a country visit can only happen once a year
     protected Map<Integer, Map<String, String>> countriesAssociations = new HashMap<>(); 
 
     // List of all country visits (each visit contains its own guest/host lists and exchanges)
