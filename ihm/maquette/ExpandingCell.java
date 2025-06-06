@@ -1,4 +1,4 @@
-package src;
+package maquette;
 
 import java.lang.ModuleLayer.Controller;
 
@@ -74,4 +74,8 @@ public class ExpandingCell extends ListCell<String> {
             cellContainer.getChildren().remove(detailsBox);
         }
         // TODO public void ajouteRedirectionAboutton() à implementer pour rendre fonctionnelle l'app
+
+        public String getTitleLabel(){
+            return this.titleLabel.getText();
+        }
     }

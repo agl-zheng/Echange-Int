@@ -1,4 +1,4 @@
-package src ;
+package maquette ;
 
 import java.io.IOException;
 import java.net.URL;
