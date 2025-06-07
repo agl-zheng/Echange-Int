@@ -3,16 +3,25 @@
   "configurations": [
     {
       "type": "java",
-      "name": "TestFX",
+      "name": "FluxAndExceptionsDemo",
       "request": "launch",
-      "mainClass": "src.TestFX",
+      "mainClass": "application.FluxAndExceptionsDemo",
       "projectName": "ihm_2da07408"
     },
     {
       "type": "java",
-      "name": "Lancer FXMLdemo",
+      "name": "FXMLdemo",
       "request": "launch",
-      "mainClass": "src.FXMLdemo",
+      "mainClass": "application.FXMLdemo",
+      "projectName": "ihm_2da07408",
+      "vmArgs": "--module-path ../javafx-sdk-21.0.7/lib --add-modules javafx.controls,javafx.fxml"
+    },
+    {
+      "type": "java",
+      "name": "FXMLdemo",
+      "request": "launch",
+      "mainClass": "maquette.FXMLdemo",
+      "projectName": "ihm_2da07408",
       "vmArgs": "--module-path ../javafx-sdk-21.0.7/lib --add-modules javafx.controls,javafx.fxml"
     }
   ]
