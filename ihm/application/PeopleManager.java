@@ -243,7 +243,7 @@ public class PeopleManager {
         //List<Exchange> allExchanges = new ArrayList<>();
         List<Exchange> allExchanges = history ;
         for (CountryVisit visit : this.countryVisits) {
-            for (Exchange e : visit.getExchanges()) {
+            for (Exchange e : visit.getRawExchanges()) {
                 //System.out.println(e);
 
                 // Won't add the same exchange twice
@@ -284,6 +284,32 @@ public class PeopleManager {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    // Returns a list of country visit corresponding to the exchanges in the history (for graphical use)
+    public List<CountryVisit> getCountryVisitsFromHistory() {
+        // Map: key = year:guestCountry:hostCountry, value = CountryVisit
+        Map<String, CountryVisit> visitMap = new HashMap<>();
+        for (Exchange e : PeopleManager.history) {
+            int year = e.getYear();
+            String guestCountry = e.getGuest().getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
+            String hostCountry = e.getHost().getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
+            if (guestCountry == null || hostCountry == null) continue;
+
+            String key = year + ":" + guestCountry.toLowerCase() + ":" + hostCountry.toLowerCase();
+            CountryVisit visit = visitMap.get(key);
+            if (visit == null) {
+                visit = new CountryVisit(year, guestCountry, hostCountry);
+                visitMap.put(key, visit);
+            }
+            // Ajoute l'échange à la visite (en utilisant setArbitraryBestExchanges plus tard)
+            visit.getRawExchanges().add(e);
+        }
+        // Pour chaque visite, on met à jour les exchanges arbitraires
+        for (CountryVisit visit : visitMap.values()) {
+            visit.setArbitraryBestExchanges(visit.getRawExchanges());
+        }
+        return new ArrayList<>(visitMap.values());
     }
 
 

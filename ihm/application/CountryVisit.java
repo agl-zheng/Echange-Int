@@ -60,7 +60,7 @@ public class CountryVisit {
         return this.year ;
     }
 
-    public List<Exchange> getExchanges() {
+    public List<Exchange> getRawExchanges() {
         return this.bestExchanges;
     }
 
@@ -120,6 +120,11 @@ public class CountryVisit {
                 this.hostPersons.add(p);
             }
         }
+    }
+
+    // Adds the corresponding exchanges in the history to the country visit (for graphical use)
+    public void setArbitraryBestExchanges(List<Exchange> arbitraryBestExchanges) {
+        this.bestExchanges = arbitraryBestExchanges ;
     }
 
     /*
