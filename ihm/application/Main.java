@@ -5,8 +5,6 @@ public class Main {
     public static void main(String[] args) {
         PeopleManager handler = new PeopleManager("HalfStack") ;
 
-        //PeopleManager handler = new PeopleManager("StackOfStudents") ;
-
         // Disable checking to test faster
         PeopleManager.alwaysCheckCSVInputs = false ;
 
@@ -15,11 +13,8 @@ public class Main {
 
         handler.firstWillVisitSecond(2023, "germany", "egypt");
         handler.firstWillVisitSecond(2023, "germany", "egypt");
-
         handler.firstWillVisitSecond(2023, "germany", "iran");
-
         handler.firstWillVisitSecond(2024, "germany", "egypt");
-
         handler.firstWillVisitSecond(2025, "germany", "iran");
         
         handler.createVisits(); // 2. Calculs avec historique figé
@@ -29,10 +24,15 @@ public class Main {
         for (CountryVisit c : handler.countryVisits) {
             c.getBestExchanges();
             handler.serializeExchanges();
-            //System.out.println("historique : " + PeopleManager.history);
         }
-        
-        // handler.serializeExchanges(); // 3. Mise à jour de l'historique APRÈS tous les calculs
         handler.exportCSV();
+
+        // --- Test graphique en mode terminal ---
+        System.out.println("\n=== Synthèse des visites depuis l'historique ===");
+        for (CountryVisit visit : handler.getCountryVisitsFromHistory()) {
+            String label = visit.getYear() + ":" + visit.getGuestCountry() + "->" + visit.getHostCountry();
+            int count = visit.getRawExchanges().size();
+            System.out.printf("%-30s | %d échanges\n", label, count);
+        }
     }
 }
