@@ -1,30 +1,37 @@
 package current;
 
-// This class is used to visually test the banPair and isBanned logic
+import java.util.Set;
+
 public class ArbitraryTest {
     public static void main(String[] args) {
-        PeopleManager handler = new PeopleManager("StackOfStudents");
-
-        // Create two persons with manual IDs for testing
+        // Création de deux personnes avec plusieurs critères incompatibles
         Person alice = new Person("Alice", "Smith");
         Person bob = new Person("Bob", "Marley");
-        Person charlie = new Person("Charlie", "Brown");
 
-        // Suppose you have a way to set IDs manually for the test
+        // Critères incompatibles
+        alice.addCriteriaValue(Criteria.HOST_HAS_ANIMAL, "true");
+        bob.addCriteriaValue(Criteria.GUEST_ANIMAL_ALLERGY, "true");
 
-        // Ban the pair Alice/Bob
-        handler.banExchange(alice, bob);
+        alice.addCriteriaValue(Criteria.GENDER, "female");
+        bob.addCriteriaValue(Criteria.PAIR_GENDER, "male"); // Bob veut une paire masculine
 
-        // Create exchanges
-        Exchange e1 = new Exchange(alice, bob);
-        Exchange e2 = new Exchange(alice, charlie);
+        alice.addCriteriaValue(Criteria.HOST_FOOD, "vegetarian");
+        bob.addCriteriaValue(Criteria.GUEST_FOOD_CONSTRAINT, "vegan"); // Bob veut vegan
+        
+        // Création de l'échange
+        Exchange e = new Exchange(alice, bob);
 
-        // Visual test: should print true for Alice/Bob, false for Alice/Charlie
-        System.out.println("Is Alice/Bob banned? " + PeopleManager.isBanned(e1));      // true
-        System.out.println("Is Alice/Charlie banned? " + PeopleManager.isBanned(e2));  // false
+        // Calcul de l'affinité (remplit notMetCriteria)
+        e.evaluateAffinity();
 
-        // Try the reverse order
-        Exchange e3 = new Exchange(bob, alice);
-        System.out.println("Is Bob/Alice banned? " + PeopleManager.isBanned(e3));      // true
+        // Affichage des critères non respectés
+        Set<Criteria> notMet = e.getNotMetCriteria();
+        System.out.println("Critères non respectés pour l'échange Alice/Bob :");
+        for (Criteria c : notMet) {
+            System.out.println("- " + c);
+        }
+
+        System.out.println();
+        System.out.println(e);
     }
 }

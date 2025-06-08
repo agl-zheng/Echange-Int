@@ -6,7 +6,10 @@ public class Main {
         PeopleManager handler = new PeopleManager("HalfStack") ;
 
         //PeopleManager handler = new PeopleManager("StackOfStudents") ;
-        handler.updateLocalHistory(); // 1. Charger l'historique AVANT tout
+
+        // Disable checking to test faster
+        PeopleManager.alwaysCheckCSVInputs = false ;
+
         handler.readCSV();
         handler.sortByCountry();
 

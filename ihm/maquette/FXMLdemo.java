@@ -1,8 +1,4 @@
-<<<<<<< HEAD:ihm/src/current/FXMLdemo.java
-package current ;
-=======
-package src ;
->>>>>>> dd5590943665d7f20fdfb2bab68007c8fa8213fa:ihm/src/FXMLdemo.java
+package maquette ;
 
 import java.io.IOException;
 import java.net.URL;
@@ -26,10 +22,7 @@ public class FXMLdemo extends Application {
                 Parent root = loader.load();
 
                 Scene scene = new Scene(root);
-<<<<<<< HEAD:ihm/src/current/FXMLdemo.java
-=======
            
->>>>>>> dd5590943665d7f20fdfb2bab68007c8fa8213fa:ihm/src/FXMLdemo.java
                 stage.setScene(scene);
                 stage.setTitle("FXML demo");
                 stage.show();

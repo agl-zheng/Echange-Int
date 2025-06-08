@@ -1640,6 +1640,40 @@ Notre programme répond aux demandes de ce rendu, mais il se peut qu'il ait des 
 
 \section{Rendu 4}
 
+Ces deux semaines de réalisation seront assez maigres mais importantes : il s'agira ici de peaufiner les résultats et d'éliminer certaines incohérences remarquées.
+
+\subsection{Attentes}
+
+Au programme, nous avons :
+
+\begin{itemize}
+	\item Prétraitement des critères des adolescents sur demande
+	\item Prétraitement automatique des critères en cas d’existence d’un fichier de configuration à un emplacement prédéfini
+\end{itemize}
+
+Ces demandes paraissent assez floues, et pour y répondre au mieux, nous nous sommes renseignés.
+
+Il s'agit alors, de : 
+
+\begin{itemize}
+	\item \textit{Prétraitement des critères des adolescents sur demande} : Lorsqu'un ajout d'une personne est refusé pour cause de critères d'entrée insatisfaits (incohérences), l'utilisateur doit avoir le choix de l'ajouter ou non à la liste effective.
+	\item \textit{Prétraitement automatique des critères en cas d’existence d’un fichier de configuration à un emplacement prédéfini}
+\end{itemize}
+
+\subsection{Réflexion}
+
+\subsection{UML}
+
+\subsection{Modifications de PeopleManager}
+
+Le principal angle d'attaque a été l'historique.
+Après avoir réfléchi, il n'est que logique qu'un échange déjà présent dans l'historique n'ait tout simplement pas lieu.
+Par conséquent, l'historique a été révisé, afin que la classe Exchange, pour que ce soit le cas.
+
+Si bien que lorsqu'on lance le programme un nombre infini de fois, l'historique atteigne à un moment une taille maximale, tous les échanges possibles s'étant déroulés.
+
+% figureexemple
+
 \merci
 
 \end{document}

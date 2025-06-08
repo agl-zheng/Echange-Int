@@ -1,63 +1,61 @@
 {
-<<<<<<< HEAD
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "type": "java",
-            "name": "GoodExample",
-            "request": "launch",
-            "mainClass": "current.GoodExample",
-            "projectName": "ihm_7a7f6d8e"
-        },
-        {
-            "type": "java",
-            "name": "Main",
-            "request": "launch",
-            "mainClass": "current.Main",
-            "projectName": "ihm_7a7f6d8e"
-        },
-        {
-            "type": "java",
-            "name": "FXMLdemo",
-            "request": "launch",
-            "mainClass": "current.FXMLdemo",
-            "projectName": "ihm_3cce4a43",
-            "vmArgs": "--module-path /home/public/javafx-sdk-21.0.7/lib --add-modules=javafx.controls,javafx.fxml"
-        },
-        {
-            "type": "java",
-            "name": "Main",
-            "request": "launch",
-            "mainClass": "current.Main",
-            "projectName": "ihm_7b8ecd16",
-            "vmArgs": "--module-path /home/public/javafx-sdk-21.0.7/lib --add-modules=javafx.controls,javafx.fxml"
-        },
-        {
-            "type": "java",
-            "name": "FXMLdemo",
-            "request": "launch",
-            "mainClass": "current.FXMLdemo",
-            "projectName": "ihm_7b8ecd16",
-            "vmArgs": "--module-path /home/public/javafx-sdk-21.0.7/lib --add-modules=javafx.controls,javafx.fxml"
-        },
-        {
-            "name": "Run current file",
-            "type": "java",
-            "request": "launch",
-            "mainClass": "${file}",
-            "vmArgs": "--module-path /home/public/javafx-sdk-21.0.7/lib --add-modules=javafx.controls,javafx.fxml"
-        }
-    ]
-=======
   "version": "0.2.0",
   "configurations": [
     {
       "type": "java",
-      "name": "Lancer FXMLdemo",
+      "name": "HelloFX",
       "request": "launch",
-      "mainClass": "src.FXMLdemo",
-      "vmArgs": "--module-path javafx-sdk-21.0.7/lib --add-modules javafx.controls,javafx.fxml"
+      "mainClass": "application.HelloFX",
+      "projectName": "ihm_7a7f6d8e",
+      "vmArgs": "--module-path lib/javafx-sdk-21.0.7/lib --add-modules javafx.controls,javafx.fxml"
+    },
+    {
+      "type": "java",
+      "name": "maquette.FXMLdemo",
+      "request": "launch",
+      "mainClass": "maquette.FXMLdemo",
+      "projectName": "ihm_7a7f6d8e",
+      "vmArgs": "--module-path lib/javafx-sdk-21.0.7/lib --add-modules javafx.controls,javafx.fxml"
+    },
+    {
+      "type": "java",
+      "name": "application.FXMLdemo",
+      "request": "launch",
+      "mainClass": "application.FXMLdemo",
+      "projectName": "ihm_7a7f6d8e",
+      "vmArgs": "--module-path lib/javafx-sdk-21.0.7/lib --add-modules javafx.controls,javafx.fxml"
+    },
+    {
+      "type": "java",
+      "name": "application.Main",
+      "request": "launch",
+      "mainClass": "application.Main",
+      "projectName": "ihm_7a7f6d8e",
+      "vmArgs": "--module-path lib/javafx-sdk-21.0.7/lib --add-modules javafx.controls,javafx.fxml"
+    },
+    {
+      "type": "java",
+      "name": "application.FluxAndExceptionsDemo",
+      "request": "launch",
+      "mainClass": "application.FluxAndExceptionsDemo",
+      "projectName": "ihm_2da07408",
+      "vmArgs": "--module-path lib/javafx-sdk-21.0.7/lib --add-modules javafx.controls,javafx.fxml"
+    },
+    {
+      "type": "java",
+      "name": "application.FXMLdemo (2da07408)",
+      "request": "launch",
+      "mainClass": "application.FXMLdemo",
+      "projectName": "ihm_2da07408",
+      "vmArgs": "--module-path lib/javafx-sdk-21.0.7/lib --add-modules javafx.controls,javafx.fxml"
+    },
+    {
+      "type": "java",
+      "name": "maquette.FXMLdemo (2da07408)",
+      "request": "launch",
+      "mainClass": "maquette.FXMLdemo",
+      "projectName": "ihm_2da07408",
+      "vmArgs": "--module-path lib/javafx-sdk-21.0.7/lib --add-modules javafx.controls,javafx.fxml"
     }
   ]
->>>>>>> dd5590943665d7f20fdfb2bab68007c8fa8213fa
 }
