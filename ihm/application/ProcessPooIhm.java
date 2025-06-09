@@ -16,7 +16,7 @@ public class ProcessPooIhm {
         List<String> exString = new ArrayList<String>();
 
         for(Exchange ex : exList){
-            exString.add(ex.toTinyString());
+            exString.add(ex.toGraphicalString());
         }
 
         return exString;

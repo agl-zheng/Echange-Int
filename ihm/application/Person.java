@@ -147,6 +147,11 @@ public class Person implements Serializable {
         return this.ID;
     }
 
+    // Useful for graphical interface
+    public String getFullName() {
+        return this.firstName + " " + this.lastName ;
+    }
+
     public String getCountry() {
         // Returns the country of origin of the person
         String country = this.getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);

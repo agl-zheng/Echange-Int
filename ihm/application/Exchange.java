@@ -410,8 +410,13 @@ public class Exchange implements Serializable {
         return this.libelle +":"+this.affinityScore;
     }
 
+    // Useful for graphical interface
+    public String toGraphicalString() {
+        return "Échange entre " + this.getHost().getFullName() + " et " + this.getGuest().getFullName() + " avec une affinité de " + this.affinityScore ;
+    }
+
     /**
-     * Returns a compact string representation: label and affinity score.
+     * Returns chosen mode
      */
     public String toString() {
         return this.toTinyString();
