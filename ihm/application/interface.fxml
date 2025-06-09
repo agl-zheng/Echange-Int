@@ -79,11 +79,27 @@
             </Pane>
          </children>
       </VBox>
+      <Pane fx:id="home" prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ffdca6" height="155.0" layoutX="39.0" layoutY="278.0" stroke="BLACK" strokeType="INSIDE" width="669.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c0e1ff" height="155.0" layoutX="39.0" layoutY="95.0" stroke="BLACK" strokeType="INSIDE" width="669.0" />
+            <ListView fx:id="listHistoAccueil" layoutX="50.0" layoutY="293.0" prefHeight="98.0" prefWidth="646.0" />
+            <Label layoutX="38.0" layoutY="24.0" prefHeight="52.0" prefWidth="111.0" text="Accueil">
+               <font>
+                  <Font size="28.0" />
+               </font>
+            </Label>
+            <Button ellipsisString="" layoutX="580.0" layoutY="214.0" mnemonicParsing="false" onAction="#buttonEnCours" text="Échanges en Cours" />
+            <Button layoutX="596.0" layoutY="399.0" mnemonicParsing="false" onAction="#buttonHisto" text="Voir l'historique" />
+            <ListView fx:id="listEnCoursAccueil" layoutX="50.0" layoutY="108.0" prefHeight="98.0" prefWidth="646.0" />
+            <Button layoutX="616.0" layoutY="14.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="116.0" text="Importer un fichier" />
+         </children>
+      </Pane>
       <Pane fx:id="modifPage" prefHeight="200.0" prefWidth="200.0">
          <children>
             <Button layoutX="71.0" layoutY="65.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="143.0" text="Ajout Paires" />
             <Button layoutX="513.0" layoutY="65.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="178.0" text="Interdire des Paires" />
-            <Slider layoutX="373.0" layoutY="178.0" />
+            <Slider fx:id="sliderriteria1" layoutX="373.0" layoutY="178.0" max="50.0" min="5.0" />
             <Slider layoutX="373.0" layoutY="213.0" />
             <Slider layoutX="373.0" layoutY="254.0" />
             <Slider layoutX="373.0" layoutY="291.0" />
@@ -101,22 +117,7 @@
                   <Font size="18.0" />
                </font>
             </Label>
-         </children>
-      </Pane>
-      <Pane fx:id="home" prefHeight="200.0" prefWidth="200.0">
-         <children>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ffdca6" height="155.0" layoutX="39.0" layoutY="278.0" stroke="BLACK" strokeType="INSIDE" width="669.0" />
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c0e1ff" height="155.0" layoutX="39.0" layoutY="95.0" stroke="BLACK" strokeType="INSIDE" width="669.0" />
-            <ListView fx:id="listHistoAccueil" layoutX="50.0" layoutY="293.0" prefHeight="98.0" prefWidth="646.0" />
-            <Label layoutX="38.0" layoutY="24.0" prefHeight="52.0" prefWidth="111.0" text="Accueil">
-               <font>
-                  <Font size="28.0" />
-               </font>
-            </Label>
-            <Button ellipsisString="" layoutX="580.0" layoutY="214.0" mnemonicParsing="false" onAction="#buttonEnCours" text="Échanges en Cours" />
-            <Button layoutX="596.0" layoutY="399.0" mnemonicParsing="false" onAction="#buttonHisto" text="Voir l'historique" />
-            <ListView fx:id="listEnCoursAccueil" layoutX="50.0" layoutY="108.0" prefHeight="98.0" prefWidth="646.0" />
-            <Button layoutX="616.0" layoutY="14.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="116.0" text="Importer un fichier" />
+            <Label fx:id="valCriteria1" layoutX="325.0" layoutY="178.0" text="Label" />
          </children>
       </Pane>
    </children>

@@ -1,6 +1,5 @@
 package application;
 
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;
@@ -12,7 +11,6 @@ public class ExpandingCellForEx extends ListCell<Exchange> implements ExpandingC
         private Label titleLabel = new Label();
         private VBox detailsBox = new VBox();
         private Label detailsLabel = new Label();
-        private Button actionButton = null;
         private boolean expanded = false;
         private final ListController controller;
         

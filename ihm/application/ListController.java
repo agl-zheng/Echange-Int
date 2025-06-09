@@ -8,7 +8,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 
 public class ListController {
@@ -43,6 +42,10 @@ public class ListController {
     private Pane modifPage;
     @FXML
     private Button buttonModif;
+    @FXML
+    private Label valCriteria1;
+    @FXML
+    private Slider sliderriteria1;
 
 
     private ArrayList<CountryVisit> listeEchange = new ArrayList<>();
@@ -61,6 +64,10 @@ public class ListController {
 
         this.initStringList(handler);
         this.homeList();
+
+        valCriteria1.textProperty().bind(sliderriteria1.valueProperty().multiply(0.1).asString("%.1f"));
+        //TODO utilise sliderriteria1.valueProperty().get() pour avoir la valeur en double
+
 
         listHistoAccueil.setCellFactory(list -> new ExpandingCellForCv(this, true));
         listEnCoursAccueil.setCellFactory(list -> new ExpandingCellForCv(this, true));
