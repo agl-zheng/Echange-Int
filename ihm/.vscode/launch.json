@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "test",
+      "request": "launch",
+      "mainClass": "application.test",
+      "projectName": "ihm_2da07408"
+    },
+    {
+      "type": "java",
       "name": "HelloFX",
       "request": "launch",
       "mainClass": "application.HelloFX",

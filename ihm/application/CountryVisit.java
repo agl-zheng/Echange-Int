@@ -367,4 +367,9 @@ public class CountryVisit {
         }
         return res ;
     }
+
+    // LIGHT DISPLAY FOR APP
+    public String toSimpleString(){
+        return this.year + " : " + this.getGuestCountry() + " -> " + this.hostCountry;
+    }
 }

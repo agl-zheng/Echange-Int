@@ -4,7 +4,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -44,23 +46,21 @@ public class ListController {
 
 
     private ArrayList<String> listeEchange = new ArrayList<>();
-    private ArrayList<String> listePairesARemplir = new ArrayList<>();
     private ArrayList<String> listEchangeEnCours = new ArrayList<>();
     private ExpandingCell currentlyExpandedCell = null;
+    private List<CountryVisit> CountryVisitList;
+
+    private List<Exchange> listePairesExchanges = new ArrayList<>();
+    private List<String> listePairesString = new ArrayList<>();
 
     public void initialize() {
-        PeopleManager data = new PeopleManager("data.csv");
+        PeopleManager handler = new PeopleManager("StackOfStudents");
+        PeopleManager.alwaysCheckCSVInputs = false;
+        handler.readCSV();
+        handler.sortByCountry();
 
-
-
-        this.fillListEchange();
-        this.fillListEchangeEnCours();
-        this.fillListPaires();
-
-        
-        listHistoAccueil.setItems(FXCollections.observableList(listeEchange.subList(0, 4)));
-        listEnCoursAccueil.setItems(FXCollections.observableList(listEchangeEnCours.subList(0, 4)));
-
+        this.initStringList(handler);
+        this.homeList();
 
         listHistoAccueil.setCellFactory(list -> new ExpandingCell(this, true));
         listEnCoursAccueil.setCellFactory(list -> new ExpandingCell(this, true));
@@ -76,25 +76,31 @@ public class ListController {
         modifPage.setVisible(false);
     }
 
-    //Fonction temporaire à remplacer aavec les valeurs finals
-    public void fillListEchange(){
-        for(int i = 1; i < 40 ; i++){
-            listeEchange.add("Echange "+ i);
+    public void initStringList(PeopleManager handler){
+        CountryVisitList = handler.getCountryVisitsFromHistory();
+
+        for(CountryVisit temp : CountryVisitList){
+            if(temp.getYear() == LocalDate.now().getYear()){
+                listEchangeEnCours.add(temp.toSimpleString());
+            }else{
+                listeEchange.add(temp.toSimpleString());
+            }
         }
     }
 
-    public void fillListEchangeEnCours(){
-        for(int i = 40; i < 80 ; i++){
-            listEchangeEnCours.add("Echange "+ i);
+    public void homeList(){
+        if(listeEchange.size()<3){
+            listHistoAccueil.setItems(FXCollections.observableList(listeEchange.subList(0, listeEchange.size())));
+        }else{
+            listHistoAccueil.setItems(FXCollections.observableList(listeEchange.subList(0, 3)));
+        }
+        if(listEchangeEnCours.size()<3){
+            listEnCoursAccueil.setItems(FXCollections.observableList(listEchangeEnCours.subList(0, listEchangeEnCours.size())));
+        }else{
+            listEnCoursAccueil.setItems(FXCollections.observableList(listEchangeEnCours.subList(0, 3)));
         }
     }
 
-    //Fonction temporaire à remplacer aavec les valeurs finals
-    public void fillListPaires(){
-        for(int i = 1; i < 40 ; i++){
-            listePairesARemplir.add("Paire "+ i);
-        }
-    }
     
     public void buttonHome(ActionEvent event) {
         home.setVisible(true);
@@ -103,13 +109,12 @@ public class ListController {
         enCours.setVisible(false);
         modifPage.setVisible(false);
         resetExpendingCell(currentlyExpandedCell);
-        listHistoAccueil.setItems(FXCollections.observableList(listeEchange.subList(0, 4)));
-        listEnCoursAccueil.setItems(FXCollections.observableList(listEchangeEnCours.subList(0, 4)));
+        homeList();
     }
 
     public void buttonHisto(ActionEvent event) {
-        pageNumber.setText("1");
-        listHisto.setItems(FXCollections.observableList(listeEchange.subList(0, 10)));
+        pageNumber.setText("0");
+        this.pressedButtonPlusHisto(event);
         home.setVisible(false);
         echange.setVisible(false);
         histo.setVisible(true);
@@ -119,8 +124,8 @@ public class ListController {
     }
 
     public void buttonEnCours(ActionEvent event) {
-        pageNumber2.setText("1");
-        listEnCours.setItems(FXCollections.observableList(listEchangeEnCours.subList(0, 10)));//TODO à modifier
+        pageNumber2.setText("0");
+        pressedButtonPlusEnCours(event);
         home.setVisible(false);
         echange.setVisible(false);
         histo.setVisible(false);
@@ -130,8 +135,11 @@ public class ListController {
     }
 
     public void buttonEchange(ActionEvent event,String nomEchangeSelect){
-        listPaires.setItems(FXCollections.observableList(listePairesARemplir.subList(0, 10)));
-        pageNumber1.setText("1");
+        CountryVisit cv = ProcessPooIhm.retriveCountryVisitOfSimpleString(nomEchangeSelect, CountryVisitList);
+        listePairesExchanges = PeopleManager.getExchangeOfCountryvisit(cv);
+        listePairesString = ProcessPooIhm.exchListToStrings(listePairesExchanges);
+        pageNumber1.setText("0");
+        pressedButtonPlusEchange(event);
         home.setVisible(false);
         echange.setVisible(true);
         histo.setVisible(false);
@@ -139,8 +147,7 @@ public class ListController {
         modifPage.setVisible(false);
 
         nomEchange.setText(nomEchangeSelect);
-        int nbEch = Integer.parseInt(nomEchangeSelect.substring(8, nomEchangeSelect.length()));
-        if(nomEchangeSelect.substring(0,8).equals("Echange ") && nbEch >= 40){// à remplacer par une foction qui verifie si c'est un echange en cours
+        if(cv.getYear() == LocalDate.now().getYear()){// à remplacer par une foction qui verifie si c'est un echange en cours
              buttonModif.setVisible(true);
         }else{
             buttonModif.setVisible(false);
@@ -149,8 +156,8 @@ public class ListController {
     }
 
     public void buttonRetour(ActionEvent event){
-        listPaires.setItems(FXCollections.observableList(listePairesARemplir.subList(0, 10)));
-        pageNumber1.setText("1");
+        pageNumber1.setText("0");
+        pressedButtonPlusEchange(event);
         home.setVisible(false);
         echange.setVisible(true);
         histo.setVisible(false);
@@ -218,12 +225,12 @@ public class ListController {
 
     public void pressedButtonPlusEchange(ActionEvent event) {
         int newValue = Integer.parseInt(pageNumber1.getText());
-        if(newValue*10 < listePairesARemplir.size()){
+        if(newValue*10 < listePairesExchanges.size()){
             pageNumber1.setText("" + (newValue + 1));
-            if(newValue*10 + 10 < listePairesARemplir.size()){
-                listPaires.setItems(FXCollections.observableList(listePairesARemplir.subList(newValue*10, newValue*10 + 10)));
+            if(newValue*10 + 10 < listePairesExchanges.size()){
+                listPaires.setItems(FXCollections.observableList(listePairesString.subList(newValue*10, newValue*10 + 10)));
             }else{
-                listPaires.setItems(FXCollections.observableList(listePairesARemplir.subList(newValue*10, this.listePairesARemplir.size())));
+                listPaires.setItems(FXCollections.observableList(listePairesString.subList(newValue*10, this.listePairesString.size())));
             }
         }
         resetExpendingCell(currentlyExpandedCell);
@@ -231,10 +238,10 @@ public class ListController {
 
     public void pressedButtonMinusEchange(ActionEvent event) {
         int newValue = Integer.parseInt(pageNumber1.getText()) - 1;
-        if(newValue*10 < listePairesARemplir.size() && newValue > 0){
+        if(newValue*10 < listePairesExchanges.size() && newValue > 0){
             pageNumber1.setText("" + newValue);
-            if(newValue*10 + 10 < listePairesARemplir.size()){
-                listPaires.setItems(FXCollections.observableList(listePairesARemplir.subList((newValue)*10 - 10,(newValue)*10)));
+            if(newValue*10 + 10 < listePairesExchanges.size()){
+                listPaires.setItems(FXCollections.observableList(listePairesString.subList((newValue)*10 - 10,(newValue)*10)));
             }
         }
         resetExpendingCell(currentlyExpandedCell);

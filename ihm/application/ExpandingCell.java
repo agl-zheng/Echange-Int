@@ -71,8 +71,7 @@ public class ExpandingCell extends ListCell<String> {
             expanded = false;
             cellContainer.getChildren().remove(detailsBox);
         }
-        // TODO public void ajouteRedirectionAboutton() à implementer pour rendre fonctionnelle l'app
-
+    
         public String getTitleLabel(){
             return this.titleLabel.getText();
         }

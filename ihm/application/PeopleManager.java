@@ -474,4 +474,16 @@ public class PeopleManager {
             System.out.println(p);
         }
     }
+
+    // APP
+    public static List<Exchange> getExchangeOfCountryvisit(CountryVisit cv){
+
+        List<Exchange> cvExchanges = new ArrayList<Exchange>();
+        for(Exchange temp : PeopleManager.history){
+            if(cv.getHostCountry().equals(temp.getHost().getCountry()) && cv.getGuestCountry().equals(temp.getGuest().getCountry()) && cv.getYear() == temp.getYear()){
+                cvExchanges.add(temp);
+            }
+        }
+        return cvExchanges;
+    }
 }
