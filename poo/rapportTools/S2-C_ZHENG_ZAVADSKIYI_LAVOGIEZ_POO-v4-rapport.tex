@@ -1653,14 +1653,26 @@ Au programme, nous avons :
 
 Ces demandes paraissent assez floues, et pour y répondre au mieux, nous nous sommes renseignés.
 
-Il s'agit alors, de : 
+Il s'agit alors de : 
 
 \begin{itemize}
 	\item \textit{Prétraitement des critères des adolescents sur demande} : Lorsqu'un ajout d'une personne est refusé pour cause de critères d'entrée insatisfaits (incohérences), l'utilisateur doit avoir le choix de l'ajouter ou non à la liste effective.
-	\item \textit{Prétraitement automatique des critères en cas d’existence d’un fichier de configuration à un emplacement prédéfini}
+	\item \textit{Prétraitement automatique des critères en cas d’existence d’un fichier de configuration à un emplacement prédéfini} : Un fichier de configuration doit pouvoir donner les instructions à suivre (par exemple minAge=15, maxAge=20) et le programme doit valider automatiquement les entrées des personnes selon cette configuration.
 \end{itemize}
 
 \subsection{Réflexion}
+
+Le prétraitement sur demande n'est pas quelque chose de complexe à réaliser, puisqu'il s'agira sûrement de l'ensemble suivant :
+
+\begin{itemize}
+	\item Si une personne est refusée, donner le texte : \textit{Voulez-vous entrer cette personne ? Oui/Non}
+	\item Lire cette entrée avec un Scanner positionné sur System.in
+	\item Agir selon la réponse
+\end{itemize}
+
+Le prétraitement automatique, lui, nécessitera un peu plus. Il nécessite d'abord un fichier de configuration. Le format XML sera choisi car il est une des solutions les plus efficaces dans ce cas.
+
+La forme de ce fichier peut d'ailleurs être réalisée dès maintenant :
 
 \subsection{UML}
 
@@ -1670,7 +1682,7 @@ Le principal angle d'attaque a été l'historique.
 Après avoir réfléchi, il n'est que logique qu'un échange déjà présent dans l'historique n'ait tout simplement pas lieu.
 Par conséquent, l'historique a été révisé, afin que la classe Exchange, pour que ce soit le cas.
 
-Si bien que lorsqu'on lance le programme un nombre infini de fois, l'historique atteigne à un moment une taille maximale, tous les échanges possibles s'étant déroulés.
+Si bien que lorsqu'on lance le programme un nombre infini de fois, l'historique atteindra à un moment une taille maximale, tous les échanges possibles s'étant déroulés.
 
 % figureexemple
 
