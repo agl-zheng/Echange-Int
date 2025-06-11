@@ -3,13 +3,6 @@
   "configurations": [
     {
       "type": "java",
-      "name": "Main",
-      "request": "launch",
-      "mainClass": "application.Main",
-      "projectName": "ihm_2da07408"
-    },
-    {
-      "type": "java",
       "name": "test",
       "request": "launch",
       "mainClass": "application.test",
