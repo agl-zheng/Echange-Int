@@ -1,20 +1,8 @@
 package current ;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Scanner;
+import java.io.* ;
+import java.time.* ;
+import java.util.* ;
 
 /**
  * PeopleManager is the main class responsible for managing all persons, exchanges, and country associations
@@ -43,6 +31,45 @@ public class PeopleManager {
 
     // Two followings lists are based on serialized files
     // Static list of all past exchanges (used as history for affinity calculations)
+
+    /* RULES FOR HISTORY
+    Someone cannot figure in more than one exchange in a year
+    History won't contain exchanges having an affinity that finds itself over the cleaning threshold (check Exchange)
+    History won't contain the same exchange twice
+    For more informations as of how the history is dealt with, check the "HumanlyReadableVisitHistory" file.
+
+    A valid history would be similar to the following:
+    YEAR,HOST_COUNTRY,GUEST_COUNTRY,HOST_ID,GUEST_ID,AFFINITY_SCORE
+    2023,iran,germany,29,90,9.35
+    2023,iran,germany,93,61,16.00
+    2023,iran,germany,95,83,10.00
+    2024,egypt,germany,10,32,11.00
+    2024,egypt,germany,39,83,11.00
+    2024,egypt,germany,42,2,7.95
+    2024,egypt,germany,84,88,10.00
+    2024,egypt,germany,86,90,15.00
+
+    Guest number 83 appears two times, but over two different years.
+
+    An invalid history would be similar to the following:
+    YEAR,HOST_COUNTRY,GUEST_COUNTRY,HOST_ID,GUEST_ID,AFFINITY_SCORE
+    2023,iran,germany,29,90,9.35
+    2023,iran,germany,93,61,16.00
+    2023,iran,germany,95,83,10.00
+    2024,egypt,germany,10,32,11.00
+    2024,egypt,germany,39,83,11.00
+    2024,egypt,germany,42,2,7.95
+    2024,egypt,germany,84,88,10.00
+    2024,egypt,germany,86,90,15.00
+    2023,iran,germany,29,83,11.00
+    2023,iran,germany,93,2,11.90
+    2023,iran,germany,95,32,15.00
+
+    Guest number 83 appears three times (twice in 2023)
+    It is not with the same host, but it is not possible as there is only one exchange possible per year for a person.
+
+    Following all these rules, the history has a limited size. It cannot be infinite (with a reasonable amount of persons).
+    */
     public static List<Exchange> history = new ArrayList<Exchange>();
 
     // Static list of bans
@@ -73,12 +100,15 @@ public class PeopleManager {
     // This part allows the user to choose whether a person that isn't valid 
     // Example : a person, by error, entering "TOTO" instead of its birth date doesn't deserve to be put away...
     
-    // Option to deactivate the check (might be long in case of testings)
-
+    // Option to deactivate the check (yes | no) (might be long in case of testings)
     public static boolean alwaysCheckCSVInputs = true ;
 
     // Scanner for Systemin
-    private static final Scanner SCANNER_SYSTEM_IN = new Scanner(System.in);
+    public static final Scanner SCANNER_SYSTEM_IN = new Scanner(System.in);
+
+    // The person can be valid following the criteria mentionned in a config (xml) file
+    private static CriteriaConfigValidator configValidator = new CriteriaConfigValidator();
+
 
     // File name and path for the person database (modifiable)
     String myPersonFile ; // Set in constructor
@@ -113,11 +143,15 @@ public class PeopleManager {
     // Reads people from the CSV file and populates the rawPeople list.
     // Handles criteria and hobbies, and skips invalid or incoherent persons.
     // Criteria validation is delegated to the Person class.
+    // Automatic preprocessing based on XML configuration file.
     public void readCSV() {
         try (Scanner scanner = new Scanner(new File(this.myPeoplePath))) {
             if (!scanner.hasNextLine()) return; // Empty file
             String headerLine = scanner.nextLine();
             String[] headers = headerLine.split(",");
+            
+            System.out.println("=== START OF CSV TREATMENT USING AUTOMATIC VALIDATION ===\n");
+            
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
                 String[] values = line.split(",", -1);
@@ -155,35 +189,24 @@ public class PeopleManager {
                         }
                     }
                 }
+                
                 if (!forename.isEmpty() && !name.isEmpty()) {
                     // Creating the person
                     Person p = new Person(forename, name, criteriaValues, hobbies);
 
-                    // Checking incoherence in the Person criterias (check function doc)
-                    // If there is one, ask the user if they want to add this person anyway
-                    if (p.isThereIncoherence()) {
-                        System.out.println("Warning: " + p.tinyToString() + " had an animal while being allergic to them...");
-
-                        // If we chose to check manually, then check !
-                        if (PeopleManager.alwaysCheckCSVInputs) {
-                            System.out.print("Do you want to add this person anyway? (Yes/No): ");
-                            String response = SCANNER_SYSTEM_IN.nextLine().trim().toLowerCase();
-                            if (response.equals("yes") || response.equals("y")) {
-                                rawPeople.add(p);
-                                System.out.println("Person added.");
-                            } else {
-                                System.out.println("Person not added.");
-                            }
-                            System.out.println();
-                            // Do not close inputScanner here, as it would close System.in for the rest of the program
-                        }
-
-                    }
-                    else { 
-                        rawPeople.add(p);
+                    // === NOUVELLE ÉTAPE : VALIDATION AUTOMATIQUE XML ===
+                    boolean passedAutoValidation = configValidator.shouldAcceptPerson(p);
+                    
+                    if (!passedAutoValidation) {
+                        // La personne a été refusée par la validation automatique
+                        continue; // Passer à la personne suivante
                     }
                 }
             }
+            
+            System.out.println("\n=== END OF CSV TREATMENT ===");
+            System.out.println("Number of persons added: " + rawPeople.size());
+            
         } catch (FileNotFoundException e) {
             System.out.println("File not found : " + e.getMessage());
         }
@@ -267,6 +290,21 @@ public class PeopleManager {
     public static boolean isInHistory(Exchange e1) {
         for (Exchange e2 : PeopleManager.history) {
             if (e1.equals(e2)) return true ;
+        }
+        return false ;
+    }
+
+    // Is the person matched in the history this year ?
+    // (history only contains exchanges, so it only contains matched people)
+    // Static as to be used in CountryVisit
+    public static boolean isMatchedThisYearInHistory(Person p, int year) {
+        for (Exchange e : PeopleManager.history) {
+            if (e.getGuest().equals(p) || e.getHost().equals(p)) {
+                if (e.getYear() == year) {
+                    return true ;
+                    
+                }
+            }
         }
         return false ;
     }

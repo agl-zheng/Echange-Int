@@ -3,12 +3,12 @@ package current ;
 // Main example of usage
 public class Main {
     public static void main(String[] args) {
-        PeopleManager handler = new PeopleManager("HalfStack") ;
+        PeopleManager handler = new PeopleManager("CriteriaConfigTest") ;
 
         //PeopleManager handler = new PeopleManager("StackOfStudents") ;
 
         // Disable checking to test faster
-        PeopleManager.alwaysCheckCSVInputs = false ;
+        PeopleManager.alwaysCheckCSVInputs = true ;
 
         handler.readCSV();
         handler.sortByCountry();
@@ -20,7 +20,7 @@ public class Main {
 
         handler.firstWillVisitSecond(2024, "germany", "egypt");
 
-        handler.firstWillVisitSecond(2025, "germany", "iran");
+        //handler.firstWillVisitSecond(2025, "germany", "iran");
         
         handler.createVisits(); // 2. Calculs avec historique figé
 

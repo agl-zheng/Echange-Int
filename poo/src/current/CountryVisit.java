@@ -1,11 +1,7 @@
 package current ;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.time.* ;
+import java.util.* ;
 
 public class CountryVisit {
     private String guestCountry;
@@ -17,10 +13,9 @@ public class CountryVisit {
     // Start and end dates of the exchange
     private int year ;
     
-    // Best exchanges are found in a 
+    // Best exchanges are found in a bruteforce | greedy logic.
     // Hungarian algorithm certainly is the best suited algorithm for our case, but the teachers wanted us to make our own algorithm
     // As hungarian algorithm is mostly featured in libraries, it was forbid to us.
-
     // We could have written it but it would have been too long and the teachers use case rarely featured more than 50 persons.
     private List<Exchange> bestExchanges = new ArrayList<Exchange>();
 
@@ -29,8 +24,7 @@ public class CountryVisit {
 
     // First argument is the guest country, second is the host country
     public CountryVisit(String guestCountry, String hostCountry) {
-        // Default duration is 7 days from today
-        this(2022, guestCountry, hostCountry);
+        this(LocalDate.now().getYear(), guestCountry, hostCountry);
     }
 
     public CountryVisit(int year, String guestCountry, String hostCountry) {
@@ -177,7 +171,14 @@ public class CountryVisit {
                             // This way we'll ignore because there's only one country visit between two countries possible per year.
                             // It is hard to conceive this fact
                             //System.out.println(e) ;
-                            if (PeopleManager.isInHistory(e)) {
+
+                            if (
+                            PeopleManager.isInHistory(e) || 
+                            PeopleManager.isBanned(e) || 
+                            // Checking if the person is already matched in the current year in the history
+                            PeopleManager.isMatchedThisYearInHistory(e.getHost(), e.getYear()) ||
+                            PeopleManager.isMatchedThisYearInHistory(e.getGuest(), e.getYear())) {
+                                // Globally, if the exchange or its containing persons are not valid, the pair is skipped
                                 sum = Double.MAX_VALUE;
                                 break;
                             } else {

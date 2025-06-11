@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+    <!-- Règles de base -->
+    <refuseAnimalAllergy>false</refuseAnimalAllergy>
+    <minAge>17</minAge>
+    <maxAge>30</maxAge>
+    
+    <!-- Règles sur les critères obligatoires -->
+    <requireGenderSpecified>true</requireGenderSpecified>
+    <requireCountryOfOrigin>true</requireCountryOfOrigin>
+    <refuseEmptyHistory>true</refuseEmptyHistory>
+    
+    <!-- Règles sur les contraintes alimentaires -->
+    <requireFoodConstraintIfSpecified>false</requireFoodConstraintIfSpecified>
+    
+    <!-- Règles de cohérence -->
+    <refuseHostWithoutAnimalButGuestAllergic>false</refuseHostWithoutAnimalButGuestAllergic>
+    
+    <!-- Règles sur les hobbies -->
+    <minHobbies>1</minHobbies>
+    <maxHobbies>5</maxHobbies>
+</config>

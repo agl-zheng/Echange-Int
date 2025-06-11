@@ -1,12 +1,9 @@
 package current ;
 
-import java.io.Serializable;
-import java.time.LocalDate;
-import java.time.Period;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Set;
+import java.io.* ;
+import java.time.* ;
+import java.time.format.* ;
+import java.util.* ;
 
 /**
  * The Exchange class represents a pairing between a host and a guest for an exchange program.
