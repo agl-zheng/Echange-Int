@@ -1670,9 +1670,22 @@ Le prétraitement sur demande n'est pas quelque chose de complexe à réaliser, 
 	\item Agir selon la réponse
 \end{itemize}
 
-Le prétraitement automatique, lui, nécessitera un peu plus. Il nécessite d'abord un fichier de configuration. Le format XML sera choisi car il est une des solutions les plus efficaces dans ce cas.
+Le prétraitement automatique, lui, nécessitera un peu plus d'efforts ! Il nécessite d'abord un fichier de configuration. Le format XML sera choisi car il est une des solutions les plus efficaces dans ce cas.
 
 La forme de ce fichier peut d'ailleurs être réalisée dès maintenant :
+
+\insererfigure{img/version4/xmlApercu.png}{8cm}{Forme du fichier de configuration XML}{fig::v4::xmlapercu}
+
+Un exemple vaut souvent mille mots mais en nécessite tout de même un peu :
+
+\begin{itemize}
+	\item Ici, nous donnons une valeur booléenne ou un nombre au champ donné.
+	\item La forme est très simple et est facilement modifiable, le XML étant un format plus ou moins universel et répandu.
+	\item Toutes les règles des critères sont couvertes.
+	\item Ce fichier aura donc vocation à être lu et interprété par une fonction spécifique.
+\end{itemize}
+
+Pour ce faire, nous utiliserons une nouvelle classe, utilisée dans notre gestionnaire PeopleManager, nommée \texttt{CriteriaConfigValidator}.
 
 \subsection{UML}
 

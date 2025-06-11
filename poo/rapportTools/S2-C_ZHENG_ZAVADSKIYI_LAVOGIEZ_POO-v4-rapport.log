@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.5.18)  11 JUN 2025 16:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.5.18)  11 JUN 2025 16:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1957,14 +1957,35 @@ File: logos/logo_ECL.jpg Graphic file (type jpg)
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1641.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [53]
+Overfull \hbox (18.99147pt too wide) in paragraph at lines 1660--1661
+\T1/cmr/m/n/12 pou-voir don-ner les ins-truc-tions à suivre (par exemple mi-nAg
+e=15, maxAge=20)
+ []
+
+
+Overfull \hbox (3.45442pt too wide) in paragraph at lines 1673--1674
+[]\T1/cmr/m/n/12 Le pré-trai-te-ment au-to-ma-tique, lui, né-ces-si-tera un peu
+ plus d'ef-forts ! Il né-ces-site d'abord
+ []
+
+<img/version4/xmlApercu.png, id=1547, 487.8225pt x 304.7385pt>
+File: img/version4/xmlApercu.png Graphic file (type png)
+<use img/version4/xmlApercu.png>
+Package pdftex.def Info: img/version4/xmlApercu.png  used on input line 1677.
+(pdftex.def)             Requested size: 364.37726pt x 227.62204pt.
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1679.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1678.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
- [54
+[54
 
 ]
-runsystem(latexminted cleantemp  --timestamp 20250611161530 782A7F9CDFC9E57E403
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1704.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [55 <./img/version4/xmlApercu.png>]
+runsystem(latexminted cleantemp  --timestamp 20250611163250 782A7F9CDFC9E57E403
 1AEAC36F7C0BC)...disabled (restricted).
 
 
@@ -1982,10 +2003,10 @@ t.out' has not changed.
 (rerunfilecheck)             Checksum: 755C7E2CFC994BB619D8118E3A74144C;4030.
  ) 
 Here is how much of TeX's memory you used:
- 48807 strings out of 474485
- 1047851 string characters out of 5744678
+ 48817 strings out of 474485
+ 1048130 string characters out of 5744678
  2260542 words of memory out of 5000000
- 69158 multiletter control sequences out of 15000+600000
+ 69166 multiletter control sequences out of 15000+600000
  577066 words of font info for 72 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  125i,17n,121p,723b,1784s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -2011,10 +2032,10 @@ s\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc2074.pk><C:/U
 sers/lab/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsola
 ta-zi4b.pfb><C:/Users/lab/AppData/Local/Programs/MiKTeX/fonts/type1/public/inco
 nsolata/Inconsolata-zi4r.pfb>
-Output written on S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.pdf (55 pages, 
-924815 bytes).
+Output written on S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.pdf (56 pages, 
+958019 bytes).
 PDF statistics:
- 2417 PDF objects out of 2487 (max. 8388607)
- 1181 named destinations out of 1200 (max. 500000)
- 458 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 2434 PDF objects out of 2487 (max. 8388607)
+ 1183 named destinations out of 1200 (max. 500000)
+ 463 words of extra memory for PDF output out of 10000 (max. 10000000)
 
