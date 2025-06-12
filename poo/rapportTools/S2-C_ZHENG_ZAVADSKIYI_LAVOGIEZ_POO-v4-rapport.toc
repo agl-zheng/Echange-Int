@@ -28,4 +28,9 @@
 \contentsline {subsection}{\numberline {4.1}Attentes}{54}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Réflexion}{54}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}UML}{55}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Modifications de PeopleManager}{55}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.4}Nouvelle réflexion}{55}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Modifications de PeopleManager}{56}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Nouvelle classe : CriteriaConfigValidator}{59}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}Exemples de prétraitement}{63}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4.8}Modifications de Person}{64}{subsection.4.8}%
+\contentsline {subsection}{\numberline {4.9}Modifications de CountryVisit}{64}{subsection.4.9}%

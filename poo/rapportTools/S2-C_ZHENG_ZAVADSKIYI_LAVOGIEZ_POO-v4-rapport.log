@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.5.18)  11 JUN 2025 16:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.5.18)  13 JUN 2025 00:51
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1382,7 +1382,7 @@ Package hyperref Info: Link coloring OFF on input line 61.
 
 Package nomencl Info: Writing nomenclature file S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_
 POO-v4-rapport.nlo on input line 79.
-<logos/logo.png, id=162, 1204.5pt x 232.87pt>
+<logos/logo.png, id=178, 1204.5pt x 232.87pt>
 File: logos/logo.png Graphic file (type png)
 <use logos/logo.png>
 Package pdftex.def Info: logos/logo.png  used on input line 80.
@@ -1421,7 +1421,7 @@ LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
 \tf@toc=\write7
 \openout7 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.toc'.
 
-<logos/logo_ECL.jpg, id=206, 1204.5pt x 232.87pt>
+<logos/logo_ECL.jpg, id=226, 1204.5pt x 232.87pt>
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 81.
@@ -1441,7 +1441,7 @@ File: logos/logo_ECL.jpg Graphic file (type jpg)
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 88.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [2]
-<img/uml_v1.png, id=221, 486.01575pt x 386.04225pt>
+<img/uml_v1.png, id=241, 486.01575pt x 386.04225pt>
 File: img/uml_v1.png Graphic file (type png)
 <use img/uml_v1.png>
 Package pdftex.def Info: img/uml_v1.png  used on input line 102.
@@ -1480,7 +1480,7 @@ File: logos/logo_ECL.jpg Graphic file (type jpg)
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 195.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [6]
-<img/uml_v2.png, id=305, 273.4215pt x 334.851pt>
+<img/uml_v2.png, id=325, 273.4215pt x 334.851pt>
 File: img/uml_v2.png Graphic file (type png)
 <use img/uml_v2.png>
 Package pdftex.def Info: img/uml_v2.png  used on input line 234.
@@ -1575,7 +1575,7 @@ Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 484.
  [15
 
 ]
-<img/version3/uml.png, id=498, 456.20438pt x 986.18437pt>
+<img/version3/uml.png, id=518, 456.20438pt x 986.18437pt>
 File: img/version3/uml.png Graphic file (type png)
 <use img/version3/uml.png>
 Package pdftex.def Info: img/version3/uml.png  used on input line 493.
@@ -1591,12 +1591,12 @@ Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 498.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
 
 [17 <./img/version3/uml.png>]
-<img/version3/arbo.png, id=509, 845.40843pt x 185.94469pt>
+<img/version3/arbo.png, id=529, 845.40843pt x 185.94469pt>
 File: img/version3/arbo.png Graphic file (type png)
 <use img/version3/arbo.png>
 Package pdftex.def Info: img/version3/arbo.png  used on input line 505.
 (pdftex.def)             Requested size: 388.0928pt x 85.35826pt.
-<img/version3/apercufichier.png, id=510, 913.91437pt x 499.8675pt>
+<img/version3/apercufichier.png, id=530, 913.91437pt x 499.8675pt>
 File: img/version3/apercufichier.png Graphic file (type png)
 <use img/version3/apercufichier.png>
 Package pdftex.def Info: img/version3/apercufichier.png  used on input line 514
@@ -1632,7 +1632,7 @@ File: logos/logo_ECL.jpg Graphic file (type jpg)
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 614.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [20]
-<img/version3/greedyVsBf.png, id=578, 511.15968pt x 54.2025pt>
+<img/version3/greedyVsBf.png, id=598, 511.15968pt x 54.2025pt>
 File: img/version3/greedyVsBf.png Graphic file (type png)
 <use img/version3/greedyVsBf.png>
 Package pdftex.def Info: img/version3/greedyVsBf.png  used on input line 617.
@@ -1650,12 +1650,12 @@ File: logos/logo_ECL.jpg Graphic file (type jpg)
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 638.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [21 <./img/version3/greedyVsBf.png>]
-<img/version3/nocleaning.png, id=599, 241.65282pt x 218.31563pt>
+<img/version3/nocleaning.png, id=619, 241.65282pt x 218.31563pt>
 File: img/version3/nocleaning.png Graphic file (type png)
 <use img/version3/nocleaning.png>
 Package pdftex.def Info: img/version3/nocleaning.png  used on input line 641.
 (pdftex.def)             Requested size: 251.95459pt x 227.62204pt.
-<img/version3/cleaning.png, id=600, 611.28375pt x 206.27063pt>
+<img/version3/cleaning.png, id=620, 611.28375pt x 206.27063pt>
 File: img/version3/cleaning.png Graphic file (type png)
 <use img/version3/cleaning.png>
 Package pdftex.def Info: img/version3/cleaning.png  used on input line 643.
@@ -1771,7 +1771,7 @@ File: logos/logo_ECL.jpg Graphic file (type jpg)
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 984.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [33]
-<img/version3/main.png, id=920, 612.78937pt x 412.54124pt>
+<img/version3/main.png, id=940, 612.78937pt x 412.54124pt>
 File: img/version3/main.png Graphic file (type png)
 <use img/version3/main.png>
 Package pdftex.def Info: img/version3/main.png  used on input line 985.
@@ -1968,7 +1968,7 @@ Overfull \hbox (3.45442pt too wide) in paragraph at lines 1673--1674
  plus d'ef-forts ! Il né-ces-site d'abord
  []
 
-<img/version4/xmlApercu.png, id=1547, 487.8225pt x 304.7385pt>
+<img/version4/xmlApercu.png, id=1567, 487.8225pt x 304.7385pt>
 File: img/version4/xmlApercu.png Graphic file (type png)
 <use img/version4/xmlApercu.png>
 Package pdftex.def Info: img/version4/xmlApercu.png  used on input line 1677.
@@ -1982,10 +1982,106 @@ Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1678.
 ]
 File: logos/logo_ECL.jpg Graphic file (type jpg)
 <use logos/logo_ECL.jpg>
-Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1704.
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1708.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [55 <./img/version4/xmlApercu.png>]
-runsystem(latexminted cleantemp  --timestamp 20250611163250 782A7F9CDFC9E57E403
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing)
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing)
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1787.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [56]
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing)
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1817.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [57]
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing)
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1841.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [58]
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing)
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing)
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1877.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [59]
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing)
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1926.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [60]
+Overfull \vbox (11.16885pt too high) has occurred while \output is active []
+
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1926.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+
+[61]
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing'.
+
+ (S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing)
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing)
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 1989.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [62]
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing)
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 2026.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [63]
+\openout8 = `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing'.
+
+
+(S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.listing)
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 2061.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [64]
+File: logos/logo_ECL.jpg Graphic file (type jpg)
+<use logos/logo_ECL.jpg>
+Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 2064.
+(pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
+ [65]
+runsystem(latexminted cleantemp  --timestamp 20250613005115 782A7F9CDFC9E57E403
 1AEAC36F7C0BC)...disabled (restricted).
 
 
@@ -1998,15 +2094,22 @@ L3 programming layer <2024-01-04>
 
 LaTeX Warning: There were multiply-defined labels.
 
-Package rerunfilecheck Info: File `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rappor
-t.out' has not changed.
-(rerunfilecheck)             Checksum: 755C7E2CFC994BB619D8118E3A74144C;4030.
+
+Package rerunfilecheck Warning: File `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rap
+port.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-
+v4-rapport.out':
+(rerunfilecheck)             Before: 14B7D5EBBB13B25EB7FFBB788E3E39D9;4844
+(rerunfilecheck)             After:  086B7BBB7DE5E4B56F15AA6DC5ECE7B1;5036.
  ) 
 Here is how much of TeX's memory you used:
- 48817 strings out of 474485
- 1048130 string characters out of 5744678
+ 49233 strings out of 474485
+ 1056245 string characters out of 5744678
  2260542 words of memory out of 5000000
- 69166 multiletter control sequences out of 15000+600000
+ 69262 multiletter control sequences out of 15000+600000
  577066 words of font info for 72 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  125i,17n,121p,723b,1784s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -2032,10 +2135,10 @@ s\lab\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc2074.pk><C:/U
 sers/lab/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsola
 ta-zi4b.pfb><C:/Users/lab/AppData/Local/Programs/MiKTeX/fonts/type1/public/inco
 nsolata/Inconsolata-zi4r.pfb>
-Output written on S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.pdf (56 pages, 
-958019 bytes).
+Output written on S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.pdf (66 pages, 
+1043432 bytes).
 PDF statistics:
- 2434 PDF objects out of 2487 (max. 8388607)
- 1183 named destinations out of 1200 (max. 500000)
- 463 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 2858 PDF objects out of 2984 (max. 8388607)
+ 1481 named destinations out of 1728 (max. 500000)
+ 495 words of extra memory for PDF output out of 10000 (max. 10000000)
 

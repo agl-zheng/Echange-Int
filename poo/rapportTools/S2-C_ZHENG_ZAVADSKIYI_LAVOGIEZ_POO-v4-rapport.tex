@@ -1689,6 +1689,17 @@ Pour ce faire, nous utiliserons une nouvelle classe, utilisée dans notre gestio
 
 \subsection{UML}
 
+\subsection{Nouvelle réflexion}
+
+Il a été réflechi que pour qu'un échange soit valide, il doit :
+
+\begin{itemize}
+	\item Ne pas s'être produit auparavant lors de la même année (historique)
+	\item Ne pas contenir des membres contenus dans des échanges produits lors de la même année au sein même de cette visite (unicité locale)
+	\item Ne pas contenir des membres affectés dans d'autres échanges la même année (unicité universelle)
+	\item Ne pas contenir des membres n'étant plus disponibles
+\end{itemize}
+
 \subsection{Modifications de PeopleManager}
 
 Le principal angle d'attaque a été l'historique.
@@ -1697,7 +1708,357 @@ Par conséquent, l'historique a été révisé, afin que la classe Exchange, pou
 
 Si bien que lorsqu'on lance le programme un nombre infini de fois, l'historique atteindra à un moment une taille maximale, tous les échanges possibles s'étant déroulés.
 
+Les visites entre pays sont également uniques par année désormais.
+
+Le code suivant permet alors de tester cette nouvelle fonctionnalité :
+
+\begin{codebox}
+public static void main(String[] args) {
+	PeopleManager handler = new PeopleManager("HalfStack") ;
+	
+	PeopleManager.alwaysCheckCSVInputs = false ;
+	
+	handler.readCSV();
+	handler.sortByCountry();
+	
+	handler.firstWillVisitSecond(2023, "germany", "egypt");
+	handler.firstWillVisitSecond(2023, "germany", "egypt");
+	
+	handler.firstWillVisitSecond(2023, "germany", "iran");
+	
+	handler.firstWillVisitSecond(2024, "germany", "egypt");
+	
+	handler.firstWillVisitSecond(2025, "germany", "iran");
+	
+	handler.createVisits(); 
+	
+	int previousSize = -1 ;
+	int currentSize = PeopleManager.history.size() ;
+	while (currentSize != previousSize) {
+		previousSize = currentSize ;
+		for (CountryVisit c : handler.countryVisits) {
+			c.getBestExchanges();
+			handler.serializeExchanges();
+			//System.out.println("historique : " + PeopleManager.history);
+		}
+		currentSize = PeopleManager.history.size() ;
+	}
+	
+	System.out.println("historique : " + PeopleManager.history);
+	// historique : [2023:GER1->IRA92:11.9, 2023:GER82->IRA94:10.0, 2024:GER89->EGY9:14.03, 2024:GER1->EGY41:7.95, 2024:GER87->EGY83:10.0, 2025:GER1->IRA92:11.9, 2025:GER82->IRA94:1.0]
+\end{codebox}
+
+\tsec{Modifications relatives au traitement de l'historique}
+
+Afin que le code ci-dessus fonctionne, il a été nécessaire de modifier le traitement de l'historique. Le but est de constamment réalimenter l'historique à chaque nouvelle modification. Ce code a vocation à être utilisé comme dans l'exemple ci-dessus.
+
+\begin{codebox}
+// SERIALIZATION || HISTORY MANAGEMENT
+
+// We will save exchanges labeled as the best exchanges possible
+// Once these best exchanges are made, they are added to history
+// All in a single stream to ensure correct processing
+/**
+* Serializes all best exchanges from all country visits into one file.
+* This allows easy loading of exchange history in future runs.
+*/
+public void serializeExchanges() {
+	//List<Exchange> allExchanges = new ArrayList<>();
+	List<Exchange> allExchanges = history ;
+	for (CountryVisit visit : this.countryVisits) {
+		for (Exchange e : visit.getExchanges()) {
+			//System.out.println(e);
+			
+			// Do not add duplicates
+			if (PeopleManager.isInHistory(e)) continue ;
+			
+			// Otherwise, add
+			allExchanges.add(e);
+		}
+	}
+	try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(PeopleManager.SERIALIZED_VISIT_HISTORY_PATH))) {
+		//System.out.println(allExchanges);
+		oos.writeObject(allExchanges);
+	} catch (Exception e) {
+		System.out.println(e.getStackTrace());
+	} 
+	this.updateLocalHistory();
+}
+\end{codebox}
+
+De plus, la fonction static suivante vérifie au sein de l'historique la disponibilité de la personne par l'année.
+
+\begin{codebox}
+// Check if a person was matched in history this year
+// (history contains only exchanges, so only matched persons)
+// Static so it can be used in CountryVisit
+public static boolean isMatchedThisYearInHistory(Person p, int year) {
+	for (Exchange e : PeopleManager.history) {
+		if (e.getGuest().equals(p) || e.getHost().equals(p)) {
+			if (e.getYear() == year) {
+				return true ;
+			}
+		}
+	}
+	return false ;
+}
+
+// Supplémentaire :
+
+// Check if the exchange exists in history
+// Static so it can be used in CountryVisit
+public static boolean isInHistory(Exchange e1) {
+	for (Exchange e2 : PeopleManager.history) {
+		if (e1.equals(e2)) return true ;
+	}
+	return false ;
+}
+\end{codebox}
+
+\tsec{Modifications relatives à la configuration automatique}
+
+La fonction readCSV() a été adaptée d'une façon liée à la nouvelle classe CriteriaConfigValidator. Elle appelle une vérification au sein de cette classe et va, si échec de la vérification, donner le choix à l'utilisateur d'accepter ou non cette personne malgré l'échec de la vérification (en lui en donnant les raisons).
+
+\begin{codebox}
+...
+if (!forename.isEmpty() && !name.isEmpty()) {
+	// Creating the person
+	Person p = new Person(forename, name, criteriaValues, hobbies);
+	// === NEW STEP: AUTOMATIC XML VALIDATION ===
+	boolean passedAutoValidation = configValidator.shouldAcceptPerson(p);
+	// configValidator prints reasons of the rejection if so
+	
+	if (!passedAutoValidation) {
+		// The person was rejected by automatic validation
+		continue; // Skip to next person
+	} else {
+		System.out.println("\n==============================\n");
+		System.out.println("Person: " + p.tinyToString() + " automatically added.") ;
+		rawPeople.add(p);
+	}
+}
+\end{codebox}
+
+Cette fonction s'appuie sur une nouvelle classe qui vaut donc la peine d'être introduite !
+
+\subsection{Nouvelle classe : CriteriaConfigValidator}
+
+Des extraits de codes seront données ici afin de ne pas surcharger, mais la classe est pleinement commentée. Cette classe implémente aussi la classe interne ConfigurationRules afin de décomposer le code. 
+
+\tsec{Les attributs}
+
+\begin{codebox}
+// Default path for configuration file
+private static final String DEFAULT_CONFIG_PATH = "res/config/criteria_config.xml";
+
+// Configuration loaded from XML
+private ConfigurationRules config;    	
+\end{codebox}
+
+\tsec{La classe interne ConfigurationRules}
+
+\begin{codebox}
+/**
+* Inner class to store configuration rules
+*/
+public static class ConfigurationRules {
+	public boolean refuseAnimalAllergy = false;
+	public int minAge = 0;
+	public int maxAge = 150;
+	public boolean requireGenderSpecified = false;
+	public boolean refuseEmptyHistory = false;
+	public boolean requireFoodConstraintIfSpecified = false;
+	public boolean refuseGuestAllergicIfHostHasAnimal = false;
+	public int maxHobbies = -1; // -1 = no limit
+	public int minHobbies = 0;
+	public boolean requireCountryOfOrigin = false;
+}
+\end{codebox}
+
+\tsec{Lecture de la configuration XML}
+
+La configuration est un fichier XML placé dans le dossier res / config / *.xml. Elle sera lue ici et son contenu sera retranscris au sein des attributs locaux (ConfigurationRules).
+
+\begin{codebox}
+/**
+* Loads configuration from XML file
+*/
+private void loadConfiguration(String configPath) {
+	config = new ConfigurationRules();
+	
+	File configFile = new File(configPath);
+	if (!configFile.exists()) {
+		System.out.println("Configuration file not found: " + configPath);
+		System.out.println("Using default configuration.");
+		return;
+	}
+	
+	try {
+		DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+		DocumentBuilder builder = factory.newDocumentBuilder();
+		Document document = builder.parse(configFile);
+		document.getDocumentElement().normalize();
+		
+		Element root = document.getDocumentElement();
+		
+		// Reading different configuration criteria
+		config.refuseAnimalAllergy = getBooleanValue(root, "refuseAnimalAllergy", false);
+		config.minAge = getIntValue(root, "minAge", 0);
+		config.maxAge = getIntValue(root, "maxAge", 150);
+		config.requireGenderSpecified = getBooleanValue(root, "requireGenderSpecified", false);
+		config.refuseEmptyHistory = getBooleanValue(root, "refuseEmptyHistory", false);
+		config.requireFoodConstraintIfSpecified = getBooleanValue(root, "requireFoodConstraintIfSpecified", false);
+		config.refuseGuestAllergicIfHostHasAnimal = getBooleanValue(root, "refuseGuestAllergicIfHostHasAnimal", false);
+		config.maxHobbies = getIntValue(root, "maxHobbies", -1);
+		config.minHobbies = getIntValue(root, "minHobbies", 0);
+		config.requireCountryOfOrigin = getBooleanValue(root, "requireCountryOfOrigin", false);
+		
+		System.out.println("Configuration loaded successfully from: " + configPath);
+		System.out.println("Applied rules: " + config.toString());
+		
+	} catch (Exception e) {
+		System.err.println("Error loading XML configuration: " + e.getMessage());
+		System.out.println("Using default configuration.");
+	}
+}
+
+\end{codebox}
+
+\begin{codebox}
+/**
+* Utility methods for reading values from XML
+*/
+private boolean getBooleanValue(Element parent, String tagName, boolean defaultValue) {
+	NodeList nodeList = parent.getElementsByTagName(tagName);
+	if (nodeList.getLength() > 0) {
+		String value = nodeList.item(0).getTextContent().trim().toLowerCase();
+		return value.equals("true") || value.equals("1") || value.equals("yes");
+	}
+	return defaultValue;
+}
+
+private int getIntValue(Element parent, String tagName, int defaultValue) {
+	NodeList nodeList = parent.getElementsByTagName(tagName);
+	if (nodeList.getLength() > 0) {
+		try {
+			return Integer.parseInt(nodeList.item(0).getTextContent().trim());
+		} catch (NumberFormatException e) {
+			System.err.println("Invalid value for " + tagName + ": " + nodeList.item(0).getTextContent());
+		}
+	}
+	return defaultValue;
+}
+\end{codebox}
+
+\tsec{L'acceptation d'une personne ou non}
+
+Cette méthode déterminera si la personne en paramètre passe la vérification selon les critères chargés lors du fichier de configuration. Si elle ne les passe pas, la liste des raisons sera donnée.
+
+\begin{codebox}
+/**
+* Integrated method to use in readCSV() for automatic validation
+*/
+public boolean shouldAcceptPerson(Person person) {
+	ValidationResult result = validatePerson(person);
+	
+	if (!result.isValid()) {
+		System.out.println("=== AUTOMATIC VALIDATION ===");
+		System.out.println("Person: " + person.tinyToString());
+		System.out.println("Result: REJECTED");
+		System.out.println("Reasons:");
+		System.out.println(result.getReasons());
+		
+		// If manual verification is enabled, ask for confirmation
+		if (PeopleManager.alwaysCheckCSVInputs) {
+			System.out.print("Do you still want to add this person? (Yes/No): ");
+			String response = PeopleManager.SCANNER_SYSTEM_IN.nextLine().trim().toLowerCase();
+			boolean accepted = response.equals("oui") || response.equals("o") || response.equals("yes") || response.equals("y");
+			System.out.println(accepted ? "Person added despite the rules." : "Person definitively rejected.");
+			System.out.println("==============================\n");
+			return accepted;
+		} else {
+			System.out.println("Person automatically rejected.");
+			System.out.println("==============================\n");
+			return false;
+		}
+	}
+	
+	return true; // Accepted
+}
+\end{codebox}
+
+\tsec{Le reste}
+
+Le reste de la classe est assez implicite (nommage des fonctions) et ne vaut pas la peine d'être décrit.
 % figureexemple
+
+\subsection{Exemples de prétraitement}
+
+Les exemples suivants démontrent l'implémentation efficace de ce nouveau système.
+
+figure
+figure
+figure
+
+\subsection{Modifications de Person}
+
+La classe Person a également été modifiée afin d'inclure la notion de disponibilité par année.
+
+\begin{codebox}
+// Matched in the lowest weight graph
+// A matched person is still available, but is not available for new exchanges
+// Being matched depends of the year, because it only happens once a year
+private Map<Integer, Boolean> isMatched = new HashMap<Integer, Boolean>() ;
+
+public void setMatched(int year, boolean isMatched) {
+	this.isMatched.put(year, isMatched);
+}
+
+// Is this person matched?
+public boolean isMatched(int year) {
+	Boolean matched = this.isMatched.get(year);
+	return matched != null && matched;
+}
+
+public boolean canBeMatched(int year) {
+	// A person can be matched if it is available and not already matched
+	return this.isAvailable && !this.isMatched(year);
+}
+\end{codebox}
+
+\subsection{Modifications de CountryVisit}
+
+La classe CountryVisit doit également implémenter ces nouvelles considérations, et cela passe par de plus amples vérifications au sein de l'algorithme de recherche d'appariement :
+
+\begin{codebox}
+if (hostCombo.get(i).canBeMatched(this.getYear()) && permutedGuests.get(i).canBeMatched(this.getYear())) {
+	Exchange e = new Exchange(this.getYear(), hostCombo.get(i), permutedGuests.get(i));
+	// The current exchange being in history has no real sense :
+	// It just means the user has loaded it twice at least
+	// This way we'll ignore because there's only one country visit between two countries possible per year.
+	// It is hard to conceive this fact
+	//System.out.println(e) ;
+	
+	if (
+	PeopleManager.isInHistory(e) || 
+	PeopleManager.isBanned(e) || 
+	// Checking if the person is already matched in the current year in the history
+	PeopleManager.isMatchedThisYearInHistory(e.getHost(), e.getYear()) ||
+	PeopleManager.isMatchedThisYearInHistory(e.getGuest(), e.getYear())) {
+		// Globally, if the exchange or its containing persons are not valid, the pair is skipped
+		sum = Double.MAX_VALUE;
+		break;
+	} else {
+		current.add(e);
+	}
+	sum += e.getAffinityScore();
+	
+} else {
+	// If one of the persons cannot be matched, skip this pairing
+	sum = Double.MAX_VALUE;
+	break;
+}
+\end{codebox}
 
 \merci
 
