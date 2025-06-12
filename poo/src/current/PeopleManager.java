@@ -6,30 +6,31 @@ import java.util.* ;
 
 /**
  * PeopleManager is the main class responsible for managing all persons, exchanges, and country associations
- * in the exchange program. It handles reading and writing data from/to CSV and serialized files, 
+ * in the exchange program. It handles reading and writing data from/to CSV and serialized files,
  * manages the mapping between people and their countries, and keeps track of exchange history.
- * 
+ *
  * This class acts as the main interface between the user and the program's core logic.
  * It is designed to be used by a main application class.
- * See it as a semi-abstract class, with the object not really mattering much as the Manager is thought to be unique.
+ * Consider it as a semi-abstract class, with the instance not being of particular importance,
+ * as the Manager is intended to be unique.
  */
 public class PeopleManager {
     // List of all people loaded from the CSV file (raw data)
     protected List<Person> rawPeople = new ArrayList<Person>();
 
-    // Map of country name to list of people from that country
+    // Map from country name to list of people from that country
     protected Map<String, List<Person>> peopleByCountry = new HashMap<String, List<Person>>();
 
     // Map of guest country to host country (defines which country visits which)
-    // This map is contained in a map with Integer keys (year)
-    // Countries associations depend of a year
-    // This way, a country visit can only happen once a year
+    // This map is contained within another map keyed by Integer (year)
+    // Country associations depend on a year
+    // This way, a country visit can only occur once per year
     protected Map<Integer, Map<String, String>> countriesAssociations = new HashMap<>(); 
 
     // List of all country visits (each visit contains its own guest/host lists and exchanges)
     protected List<CountryVisit> countryVisits = new ArrayList<CountryVisit>();
 
-    // Two followings lists are based on serialized files
+    // The following two lists are based on serialized files
     // Static list of all past exchanges (used as history for affinity calculations)
 
     /* RULES FOR HISTORY
@@ -72,11 +73,11 @@ public class PeopleManager {
     */
     public static List<Exchange> history = new ArrayList<Exchange>();
 
-    // Static list of bans
+    // Static list of banned exchanges
     public static List<Exchange> bans = new ArrayList<Exchange>() ;
     
     // Some file names | file paths
-    // Final paths that may not be modified
+    // Final paths that must not be modified
 
     // Base resource directory
     final static String MY_PATH = "res/";
@@ -93,24 +94,24 @@ public class PeopleManager {
     final static String SERIALIZED_BANNED_EXCHANGES_FILE = "SerializedBannedExchanges";
     final static String SERIALIZED_BANNED_EXCHANGES_PATH = MY_RESULT_PATH + SERIALIZED_BANNED_EXCHANGES_FILE;
 
-    // CSV Readable export
+    // CSV readable export
     final static String HUMANLY_READABLE_VISIT_HISTORY_FILE = "HumanlyReadableVisitHistory.csv";
     final static String HUMANLY_READABLE_VISIT_HISTORY_PATH = MY_RESULT_PATH + HUMANLY_READABLE_VISIT_HISTORY_FILE;
 
-    // This part allows the user to choose whether a person that isn't valid 
-    // Example : a person, by error, entering "TOTO" instead of its birth date doesn't deserve to be put away...
-    
-    // Option to deactivate the check (yes | no) (might be long in case of testings)
+    // This section allows the user to choose whether to enforce validation for invalid persons
+    // Example: a person mistakenly entering "TOTO" instead of birth date shouldn’t necessarily be excluded…
+
+    // Option to disable the validation check (yes | no) (may be slow during testing)
     public static boolean alwaysCheckCSVInputs = true ;
 
-    // Scanner for Systemin
+    // Scanner for System.in
     public static final Scanner SCANNER_SYSTEM_IN = new Scanner(System.in);
 
-    // The person can be valid following the criteria mentionned in a config (xml) file
+    // The validity of a person is determined according to criteria specified in a config (XML) file
     private static CriteriaConfigValidator configValidator = new CriteriaConfigValidator();
 
 
-    // File name and path for the person database (modifiable)
+    // Filename and path for the person database (modifiable)
     String myPersonFile ; // Set in constructor
     String myPeoplePath ;
 
@@ -125,33 +126,30 @@ public class PeopleManager {
 
     /**
      * Constructor with a custom file name (without extension).
-     * @param fileName The base this.guestCountry = guestCountry.toLowerCase();
-        this.hostCountry = hostCountry.toLowerCase();
-        this.exchanges = new ArrayList<Exchange>();
-    } name of the CSV file (without ".csv")
+     * @param fileName The base name of the CSV file (without ".csv")
      */
     public PeopleManager(String fileName) {
-        this.myPersonFile = fileName+".csv";
+        this.myPersonFile = fileName + ".csv";
         this.myPeoplePath = MY_DATA_PATH + this.myPersonFile;
 
-        // Updating history / bans right after creation
+        // Update history / bans immediately after creation
         this.updateLocalHistory();
         this.updateLocalBans();
     }
 
     // CSV Import
     // Reads people from the CSV file and populates the rawPeople list.
-    // Handles criteria and hobbies, and skips invalid or incoherent persons.
+    // Handles criteria and hobbies, skips invalid or inconsistent persons.
     // Criteria validation is delegated to the Person class.
-    // Automatic preprocessing based on XML configuration file.
+    // Automatic preprocessing based on XML config file.
     public void readCSV() {
         try (Scanner scanner = new Scanner(new File(this.myPeoplePath))) {
             if (!scanner.hasNextLine()) return; // Empty file
             String headerLine = scanner.nextLine();
             String[] headers = headerLine.split(",");
-            
-            System.out.println("=== START OF CSV TREATMENT USING AUTOMATIC VALIDATION ===\n");
-            
+
+            System.out.println("=== START OF CSV PROCESSING WITH AUTO VALIDATION ===\n");
+
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
                 String[] values = line.split(",", -1);
@@ -175,12 +173,11 @@ public class PeopleManager {
                             if (!h.trim().isEmpty()) hobbies.add(h.trim());
                         }
                     } else {
-                        /* Important mention :
-                        The Criteria validation and check for its validity is in the Person class.
-                        It is called when adding a new criteria.
-                        If it is not valid, whether concerning the type or the value entered, the Criteria won't be added and marked as empty.
-                        But for our logic, the person will still be added. The invalid criteria will just be ignored and converted to empty.
-                        */ 
+                        /* Important note:
+                           Criteria validation and type/value checking is done in Person class.
+                           If invalid, the Criteria is ignored and considered empty.
+                           But the Person is still added.
+                        */
                         try {
                             Criteria crit = Criteria.valueOf(col);
                             criteriaValues.put(crit, val);
@@ -189,39 +186,42 @@ public class PeopleManager {
                         }
                     }
                 }
-                
+
                 if (!forename.isEmpty() && !name.isEmpty()) {
                     // Creating the person
                     Person p = new Person(forename, name, criteriaValues, hobbies);
-
-                    // === NOUVELLE ÉTAPE : VALIDATION AUTOMATIQUE XML ===
+                    // === NEW STEP: AUTOMATIC XML VALIDATION ===
                     boolean passedAutoValidation = configValidator.shouldAcceptPerson(p);
-                    
+
                     if (!passedAutoValidation) {
-                        // La personne a été refusée par la validation automatique
-                        continue; // Passer à la personne suivante
+                        // The person was rejected by automatic validation
+                        continue; // Skip to next person
+                    } else {
+                        System.out.println("\n==============================\n");
+                        System.out.println("Person: " + p.tinyToString() + " automatically added.") ;
+                        rawPeople.add(p);
                     }
                 }
             }
-            
-            System.out.println("\n=== END OF CSV TREATMENT ===");
+
+            System.out.println("\n=== END OF CSV PROCESSING ===");
             System.out.println("Number of persons added: " + rawPeople.size());
-            
+
         } catch (FileNotFoundException e) {
-            System.out.println("File not found : " + e.getMessage());
+            System.out.println("File not found: " + e.getMessage());
         }
     }
 
     // CSV Export
     // This method exports the best exchanges for each country visit to a human-readable CSV file.
-    // The CSV includes host/guest countries, dates, IDs, and affinity scores for each exchange.
+    // The CSV includes year, host/guest countries, IDs, and affinity scores.
     // It is useful for sharing results or analyzing them outside the program.
-    // To get things done faster, we use the serialized history ; after all, the CSV is only the readable serialized history.
+    // We use the serialized history to speed things up; the CSV is just a readable version.
     public void exportCSV() {
         try (FileWriter fw = new FileWriter(HUMANLY_READABLE_VISIT_HISTORY_PATH)) {
-            // Write the CSV header
+            // Write CSV header
             fw.write("YEAR,HOST_COUNTRY,GUEST_COUNTRY,HOST_ID,GUEST_ID,AFFINITY_SCORE\r\n");
-            // Utilise l'historique sérialisé
+            // Use serialized history
             for (Exchange e : PeopleManager.history) {
                 int year = e.getYear();
                 String hostCountry = e.getHost().getCriteriaValue(Criteria.COUNTRY_OF_ORIGIN);
@@ -253,14 +253,14 @@ public class PeopleManager {
         }
     }
 
-    // SERIALIZATION || HISTORY MANAGING
+    // SERIALIZATION || HISTORY MANAGEMENT
 
-    // We will save exchanges labelled as the best exchanges possible
-    // As these best exchanges are done, they are part of history
-    // Adding everything on one only stream to do things properly
+    // We will save exchanges labeled as the best exchanges possible
+    // Once these best exchanges are made, they are added to history
+    // All in a single stream to ensure correct processing
     /**
-     * Serializes all best exchanges from all country visits into a single file.
-     * This allows for easy loading of exchange history in future runs.
+     * Serializes all best exchanges from all country visits into one file.
+     * This allows easy loading of exchange history in future runs.
      */
     public void serializeExchanges() {
         //List<Exchange> allExchanges = new ArrayList<>();
@@ -269,10 +269,10 @@ public class PeopleManager {
             for (Exchange e : visit.getExchanges()) {
                 //System.out.println(e);
 
-                // Won't add the same exchange twice
+                // Do not add duplicates
                 if (PeopleManager.isInHistory(e)) continue ;
 
-                // Else, add
+                // Otherwise, add
                 allExchanges.add(e);
             }
         }
@@ -285,8 +285,8 @@ public class PeopleManager {
         this.updateLocalHistory();
     }
 
-    // Is the exchange in the history ?
-    // Static as to be used in CountryVisit
+    // Check if the exchange exists in history
+    // Static so it can be used in CountryVisit
     public static boolean isInHistory(Exchange e1) {
         for (Exchange e2 : PeopleManager.history) {
             if (e1.equals(e2)) return true ;
@@ -294,66 +294,64 @@ public class PeopleManager {
         return false ;
     }
 
-    // Is the person matched in the history this year ?
-    // (history only contains exchanges, so it only contains matched people)
-    // Static as to be used in CountryVisit
+    // Check if a person was matched in history this year
+    // (history contains only exchanges, so only matched persons)
+    // Static so it can be used in CountryVisit
     public static boolean isMatchedThisYearInHistory(Person p, int year) {
         for (Exchange e : PeopleManager.history) {
             if (e.getGuest().equals(p) || e.getHost().equals(p)) {
                 if (e.getYear() == year) {
                     return true ;
-                    
                 }
             }
         }
         return false ;
     }
 
-    // Associating history  
+    // Load serialized history
     /**
-     * Loads the exchange history from the serialized file and updates the static history list.
-     * This is useful for affinity calculations that depend on past exchanges.
+     * Loads exchange history from the serialized file and updates the static history list.
+     * This is needed for affinity calculations relying on past exchanges.
      */
     public void updateLocalHistory() {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File(PeopleManager.SERIALIZED_VISIT_HISTORY_PATH)))) {
             // Read the list of exchanges
-            // History is now the list of exchanges read from the file
+            // History is now the list read from the file
             PeopleManager.history = (List<Exchange>) ois.readObject();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-
-    // Adding an arbitrary exchange is actually the same as adding one to the history
+    // Adding a custom exchange is equivalent to adding one to history
     public void addArbitraryExchange(int year, Person p1, Person p2) {
         Exchange e = new Exchange(year, p1, p2);
         PeopleManager.history.add(e);
     }
 
-    // Overloading
+    // Overloaded
     public void addArbitraryExchange(Person p1, Person p2) {
         this.addArbitraryExchange(LocalDate.now().getYear(), p1, p2);
     }
 
-    // Banning logics
+    // BANNING LOGIC
 
-    // Banning an exchange with two persons as parameters
+    // Ban an exchange involving two persons
     public void banExchange(Person p1, Person p2) {
-        // Year doesn't matter, only the IDs of the persons (used in hasSamePersons)
+        // Year doesn't matter, only person IDs matter (using hasSamePersons)
         this.banExchange(new Exchange(p1, p2));
     }
 
-    // Banning an exchange with an exchange as parameter
+    // Ban an exchange via an Exchange object
     public void banExchange(Exchange e) {
-        // Year doesn't matter, only the IDs of the persons (used in hasSamePersons)
+        // Year irrelevant, only IDs matter (as per hasSamePersons)
         System.out.println(e);
         PeopleManager.bans.add(e);
         this.serializeBans();
     }
 
-    // Is the exchange banned ?
-    // Static as to be used in CountryVisit
+    // Check if an exchange is banned
+    // Static so it can be used in CountryVisit
     public static boolean isBanned(Exchange e1) {
         for (Exchange e2 : PeopleManager.bans) {
             if (e1.hasSamePersons(e2)) return true ;
@@ -361,7 +359,7 @@ public class PeopleManager {
         return false ;
     }
 
-    // Same logic as history adapted to bans
+    // Serialize bans in the same way as history
     public void serializeBans() {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(PeopleManager.SERIALIZED_BANNED_EXCHANGES_PATH))) {
             oos.writeObject(bans);
@@ -370,11 +368,10 @@ public class PeopleManager {
         } 
         this.updateLocalBans();
     }
-    // Updating local bans
+    // Load local bans
     public void updateLocalBans() {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File(PeopleManager.SERIALIZED_BANNED_EXCHANGES_PATH)))) {
-            // Read the list of exchanges
-            // Bans is now the list of exchanges read from the file
+            // Read list of banned exchanges
             PeopleManager.bans = (List<Exchange>) ois.readObject();
         } catch (Exception e) {
             e.printStackTrace();
@@ -383,10 +380,10 @@ public class PeopleManager {
 
     // SORTING
 
-    // Sorting the people by their country using a map
+    // Sort people by their country using a map
     /**
-     * Sorts all people into the peopleByCountry map based on their country of origin.
-     * This allows for efficient grouping and lookup by country.
+     * Sorts all people into peopleByCountry map based on their country of origin.
+     * This allows efficient grouping and lookup by country.
      */
     public void sortByCountry() {
         for (Person p : this.rawPeople) {
@@ -399,14 +396,14 @@ public class PeopleManager {
         }
     }
 
-    // A country visiting another
+    // Define that first country visits second
     /**
      * Defines that the first country will visit the second country (guest -> host).
-     * This sets up the association for later creation of country visits.
+     * Sets up the association for later creation of country visits.
      */
     /**
      * Defines that the first country will visit the second country (guest -> host) for a given year.
-     * This sets up the association for later creation of country visits.
+     * Sets up the association for later creation of country visits.
      */
     public void firstWillVisitSecond(int year, String country1, String country2) {
         try {
@@ -415,26 +412,26 @@ public class PeopleManager {
             assoc.put(country1, country2);
             this.countriesAssociations.put(year, assoc);
         } catch (NullPointerException e) {
-            System.out.println("One of the countries is associated to a null value : " + e.getMessage());
+            System.out.println("One of the countries is associated with a null value: " + e.getMessage());
         } catch (Exception e) {
-            System.out.println("Error while associating the countries : " + e.getMessage());
+            System.out.println("Error while associating the countries: " + e.getMessage());
         }   
     }
 
-    // Overloading method without a year
+    // Overloaded without year
     public void firstWillVisitSecond(String country1, String country2) {
         this.firstWillVisitSecond(LocalDate.now().getYear(), country1, country2) ; 
     }
 
-    // Creating country visits based on the associations
-    // All the Person from the CSV File will be added to the country visit following the guest | host nature of their country in the visit
+    // Create country visits based on the associations
+    // All persons from the CSV file are added to the country visit following guest | host roles
     /**
      * Creates CountryVisit objects for each guest-host association for all years.
-     * Populates each visit with the appropriate guests and hosts.
-     * Iterates over the double map: year -> (guestCountry -> hostCountry).
+     * Populates each visit with the relevant guests and hosts.
+     * Iterates through the nested map: year -> (guestCountry -> hostCountry).
      */
     public void createVisits() {
-        // For each year in the associations
+        // For each year in associations
         for (Map.Entry<Integer, Map<String, String>> yearEntry : this.countriesAssociations.entrySet()) {
             int year = yearEntry.getKey();
             Map<String, String> assoc = yearEntry.getValue();
@@ -446,10 +443,10 @@ public class PeopleManager {
                 List<Person> guestPersons = this.peopleByCountry.get(guestCountry);
                 List<Person> hostPersons = this.peopleByCountry.get(hostCountry);
 
-                // Only create a visit if both guest and host persons exist
+                // Only create a visit if both guest and host lists exist
                 if (guestPersons != null && hostPersons != null) {
                     CountryVisit visit = new CountryVisit(year, guestCountry, hostCountry);
-                    // Optionally, set the year in CountryVisit if needed: visit.setYear(year);
+                    // Optionally set year in CountryVisit if needed: visit.setYear(year);
                     visit.addGuests(guestPersons);
                     visit.addHosts(hostPersons);
                     this.countryVisits.add(visit);
@@ -460,14 +457,15 @@ public class PeopleManager {
 
     // GETTERS
 
-    // Get a CountryVisit object matching the countries in argument
+    // Get a CountryVisit object matching the specified countries
     /**
      * Returns the CountryVisit object matching the given guest and host countries.
      * Returns null if no such visit exists.
      */
     public CountryVisit getCountryVisit(String country1, String country2) {
         for (CountryVisit visit : this.countryVisits) {
-            if (visit.getGuestCountry().equalsIgnoreCase(country1) && visit.getHostCountry().equalsIgnoreCase(country2)) {
+            if (visit.getGuestCountry().equalsIgnoreCase(country1)
+             && visit.getHostCountry().equalsIgnoreCase(country2)) {
                 return visit;
             }
         }
@@ -477,7 +475,7 @@ public class PeopleManager {
     // DISPLAY
 
     /**
-     * Displays a list of people with a separator for readability.
+     * Displays a list of people with separators for readability.
      * Useful for debugging or presenting the loaded data.
      */
     public static void displayPeople(List<Person> people) {

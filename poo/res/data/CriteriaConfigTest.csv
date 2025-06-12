@@ -1,5 +1,4 @@
 FORENAME,NAME,COUNTRY_OF_ORIGIN,BIRTH_DATE,GUEST_ANIMAL_ALLERGY,HOST_HAS_ANIMAL,GUEST_FOOD_CONSTRAINT,HOST_FOOD,HOBBIES,GENDER,PAIR_GENDER,HISTORY
-Sarah,CHANG,,2008-03-10,no,no,nonuts,gluten-free,reading;technology;gaming;hiking,female,female,
 Sarah,CHANG,GERMANY,2008-03-10,no,no,nonuts,gluten-free,reading;technology;gaming;hiking,female,female,
 Andrew,SHEPPARD,SWEDEN,2008-06-19,yes,no,,vegetarian;gluten-free,chess;sports;fashion,male,,same
 Jennifer,BOWERS,HUNGARY,2007-09-10,no,no,nonuts,vegetarian,films;robotics;anime;painting,female,,
