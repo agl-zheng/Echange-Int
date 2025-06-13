@@ -60,7 +60,7 @@
 \begin{titlepage}
  % date complète avec jour
 
-% \ThisLRCornerWallPaper{0.4}{logos/SteinECL.jpg} % Réduire l'opacité de l'image de fond
+\ThisLRCornerWallPaper{0.3}{logos/folded.png} % Réduire l'opacité de l'image de fond
 	\centering %Centraliser le contenu
 	\includegraphics[width=0.8\textwidth]{logos/logo.png}\par\vspace{1cm} %Insertion du logo
 	{\scshape\LARGE \textcolor{black}{Université de Lille} \par} %Nom de l'université en noir
@@ -87,7 +87,7 @@
 	\end{minipage}\\[4cm]
 
 	\vfill
-	{\large \today\par}
+	{\LARGE \today\par}
 	\end{titlepage}
 }
 

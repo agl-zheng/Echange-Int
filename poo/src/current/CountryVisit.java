@@ -3,6 +3,10 @@ package current ;
 import java.time.* ;
 import java.util.* ;
 
+/**
+ * Represents a visit between two countries involving exchanges of people for a given year (if not, current).
+ * Each visit stores guests, hosts, and calculates the best pairings (exchanges) between them.
+ */
 public class CountryVisit {
     private String guestCountry;
     private String hostCountry;
@@ -310,7 +314,14 @@ public class CountryVisit {
                     if (!host.canBeMatched(this.getYear()) || !guest.canBeMatched(this.getYear())) continue; // Skip if either cannot be matched
                     Exchange e = new Exchange(this.getYear(), host, guest);
                     // Use static method to verify if already in history
-                    if (PeopleManager.isInHistory(e)) continue;
+                    if (
+                    PeopleManager.isInHistory(e) || 
+                    PeopleManager.isBanned(e) || 
+                    // Checking if the person is already matched in the current year in the history
+                    PeopleManager.isMatchedThisYearInHistory(e.getHost(), e.getYear()) ||
+                    PeopleManager.isMatchedThisYearInHistory(e.getGuest(), e.getYear())) {
+                        continue ;
+                    }
 
                     // Checking score
                     double affinity = e.getAffinityScore();

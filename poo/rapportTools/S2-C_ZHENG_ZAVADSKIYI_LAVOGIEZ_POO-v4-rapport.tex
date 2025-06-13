@@ -1689,6 +1689,12 @@ Pour ce faire, nous utiliserons une nouvelle classe, utilisée dans notre gestio
 
 \subsection{UML}
 
+Voici donc le nouvel UML, qui sera donc l'UML final !
+
+Cet UML cible tout ce qui est important en excluant getters | setters | constructeurs ou fonctions implicites de par leur nommage.
+
+\insererfigure{img/version4/uml.png}{21cm}{Relations UML}{fig::v4::uml.png}
+
 \subsection{Nouvelle réflexion}
 
 Il a été réflechi que pour qu'un échange soit valide, il doit :
@@ -1704,7 +1710,7 @@ Il a été réflechi que pour qu'un échange soit valide, il doit :
 
 Le principal angle d'attaque a été l'historique.
 Après avoir réfléchi, il n'est que logique qu'un échange déjà présent dans l'historique n'ait tout simplement pas lieu.
-Par conséquent, l'historique a été révisé, afin que la classe Exchange, pour que ce soit le cas.
+Par conséquent, l'historique a été révisé, ainsi que la classe Exchange, pour que ce soit le cas.
 
 Si bien que lorsqu'on lance le programme un nombre infini de fois, l'historique atteindra à un moment une taille maximale, tous les échanges possibles s'étant déroulés.
 
@@ -1994,11 +2000,15 @@ Le reste de la classe est assez implicite (nommage des fonctions) et ne vaut pas
 
 \subsection{Exemples de prétraitement}
 
-Les exemples suivants démontrent l'implémentation efficace de ce nouveau système.
+Les exemples suivants démontrent l'implémentation efficace de ce nouveau système. Une vérification manuelle est donc possible par dessus la vérification automatique, tout comme il est possible de la désactiver (PeopleManager.alwaysCheckCSVInputs : boolean).
 
-figure
-figure
-figure
+\insererfigure{img/version4/t0.png}{5cm}{Début des vérifications de l'effectif}{fig::v4::t0}
+
+\insererfigure{img/version4/t1.png}{5cm}{Une personne qui ne passe pas automatiquement}{fig::v4::t1}
+
+\insererfigure{img/version4/t2.png}{5cm}{Acceptation manuelle de la personne }{fig::v4::t2}
+
+\insererfigure{img/version4/t3.png}{5cm}{Fin des vérifications + effectif ajouté}{fig::v4::t3}
 
 \subsection{Modifications de Person}
 
@@ -2059,6 +2069,20 @@ if (hostCombo.get(i).canBeMatched(this.getYear()) && permutedGuests.get(i).canBe
 	break;
 }
 \end{codebox}
+
+\subsection{Classes de Test}
+
+Les classes de Test n'ont pas eu à être mises à jour car ce rendu s'appuyait principalement sur la gestion améliorée de l'historique (vérification manuelle possible) et sur la vérification automatico-manuelle des entrées de personnes.
+
+Néanmoins, la classe de test CriteriaConfigValidatorTest existe et est consultable dans le code. Elle n'a rien de très complexe, donc il vaut mieux ne pas surcharger en la mettant ici. 
+
+\subsection{Conclusion}
+
+C'était donc aujourd'hui le dernier rendu et le projet est donc terminé ! Il a été assez long et fastidieux, le plus long de l'année, mais nous avons tâché de séquencer au maximum la production dans le temps. Si bien que finalement, on ne se rend compte de certaines choses qu'en dehors du code. Une réflexion sur ce projet venait souvent dans les pensées quotidiennes et pas forcément devant un IDE. En somme, le séquencage du projet a permis de façonner le programme selon les règles les plus affinées possibles.
+
+Certains concepts nous ont été introduits sur le tas (sérialisation, scanner) et nous considérons les avoir assez bien maîtrisés. Des cas de test sont toujours présents et décrivent la manière d'utiliser le programme. De plus, ce programme est essentiellement une base à l'autre partie : Interaction Humain Machine, dans laquelle la partie \textit{Poo} réalise les calculs en arrière plan de l'interface.
+
+\textbf{Notre projet n'est donc pas parfait mais nous considérons qu'il est bien documenté, bien écrit, et qu'il répond pleinement aux demandes logiques formulées.}
 
 \merci
 

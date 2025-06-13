@@ -10,7 +10,8 @@ import org.junit.platform.suite.api.Suite;
     CriteriaTest.class,
     ExchangeTest.class,
     CountryVisitTest.class,
-    PeopleManagerTest.class
+    PeopleManagerTest.class,
+    CriteriaConfigValidator.class
 })
 public class AllTests {
     // No code needed, the annotations handle everything

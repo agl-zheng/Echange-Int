@@ -1,22 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- This file and its criteria values are used to check if the persons in the data files are valid or not.
+You can modify these to make your own rules ! -->
 <config>
-    <!-- Règles de base -->
+    <!-- Basic rules -->
     <refuseAnimalAllergy>false</refuseAnimalAllergy>
     <minAge>14</minAge>
-    <maxAge>30</maxAge>
+    <maxAge>20</maxAge>
     
-    <!-- Règles sur les critères obligatoires -->
-    <requireGenderSpecified>false</requireGenderSpecified>
-    <requireCountryOfOrigin>false</requireCountryOfOrigin>
+    <!-- Mandatory criteria rules -->
+    <requireGenderSpecified>true</requireGenderSpecified>
+    <requireCountryOfOrigin>true</requireCountryOfOrigin>
     <refuseEmptyHistory>false</refuseEmptyHistory>
     
-    <!-- Règles sur les contraintes alimentaires -->
-    <requireFoodConstraintIfSpecified>false</requireFoodConstraintIfSpecified>
+    <!-- Food constraint rules -->
+    <requireFoodConstraintIfSpecified>true</requireFoodConstraintIfSpecified>
     
-    <!-- Règles de cohérence -->
+    <!-- Coherence rule (allergic person must not have an animal) -->
     <refuseGuestAllergicIfHostHasAnimal>true</refuseGuestAllergicIfHostHasAnimal>
     
-    <!-- Règles sur les hobbies -->
+    <!-- Hobbies rule -->
     <minHobbies>1</minHobbies>
-    <maxHobbies>4</maxHobbies>
+    <maxHobbies>5</maxHobbies>
 </config>
