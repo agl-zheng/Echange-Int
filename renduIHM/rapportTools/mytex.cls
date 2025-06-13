@@ -24,6 +24,7 @@
 \RequirePackage{xcolor}
 \RequirePackage{tcolorbox}
 \RequirePackage{inconsolata}
+\RequirePackage{helvet}
 
 \tcbuselibrary{listings, skins}
 
@@ -60,7 +61,7 @@
 \begin{titlepage}
  % date complète avec jour
 
-% \ThisLRCornerWallPaper{0.9}{logos/Stein7.jpg} % Réduire l'opacité de l'image de fond
+\ThisLRCornerWallPaper{0.3}{logos/folded.png} % Réduire l'opacité de l'image de fond
 	\centering %Centraliser le contenu
 	\includegraphics[width=0.8\textwidth]{logos/logo.png}\par\vspace{1cm} %Insertion du logo
 	{\scshape\LARGE \textcolor{black}{Université de Lille} \par} %Nom de l'université en noir
@@ -87,7 +88,7 @@
 	\end{minipage}\\[4cm]
 
 	\vfill
-	{\large \today\par}
+	{\LARGE \today\par}
 	\end{titlepage}
 }
 
@@ -264,6 +265,9 @@
     literate={\\}{\textbackslash}1
              {_}{\_}1
              {^}{\^}1
+             {/}{\/}1
+             {{}{\{}1
+             {}}{\{}1
              {|}{\textbar}1
              {~}{\textasciitilde}1
   },
