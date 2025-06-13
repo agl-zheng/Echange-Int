@@ -24,6 +24,7 @@
 \RequirePackage{xcolor}
 \RequirePackage{tcolorbox}
 \RequirePackage{inconsolata}
+\RequirePackage{helvet}
 
 \tcbuselibrary{listings, skins}
 

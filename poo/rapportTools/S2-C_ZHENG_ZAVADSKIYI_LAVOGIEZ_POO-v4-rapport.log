@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.5.18)  13 JUN 2025 11:50
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.5.18)  13 JUN 2025 11:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -960,6 +960,9 @@ ty
 Package: inconsolata 2019/05/17 v1.12
  `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)
 \zifour@ocount=\count374
+)
+(C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\helvet.sty
+Package: helvet 2020/03/25 PSNFSS-v9.3 (WaS) 
 )
 (C:\Users\lab\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
@@ -2132,7 +2135,7 @@ File: logos/logo_ECL.jpg Graphic file (type jpg)
 Package pdftex.def Info: logos/logo_ECL.jpg  used on input line 2089.
 (pdftex.def)             Requested size: 120.45705pt x 23.28836pt.
  [69]
-runsystem(latexminted cleantemp  --timestamp 20250613115046 782A7F9CDFC9E57E403
+runsystem(latexminted cleantemp  --timestamp 20250613115633 782A7F9CDFC9E57E403
 1AEAC36F7C0BC)...disabled (restricted).
 
  (S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.aux)
@@ -2149,10 +2152,10 @@ t.out' has not changed.
 (rerunfilecheck)             Checksum: D4C8DDF3B8C90AA38EF51175C5462DF1;5285.
  ) 
 Here is how much of TeX's memory you used:
- 49296 strings out of 474485
- 1057629 string characters out of 5744678
+ 49319 strings out of 474485
+ 1058245 string characters out of 5744678
  2261542 words of memory out of 5000000
- 69313 multiletter control sequences out of 15000+600000
+ 69332 multiletter control sequences out of 15000+600000
  577838 words of font info for 73 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  125i,17n,121p,723b,1784s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -2180,7 +2183,7 @@ C:/Users/lab/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/Incon
 solata-zi4b.pfb><C:/Users/lab/AppData/Local/Programs/MiKTeX/fonts/type1/public/
 inconsolata/Inconsolata-zi4r.pfb>
 Output written on S2-C_ZHENG_ZAVADSKIYI_LAVOGIEZ_POO-v4-rapport.pdf (70 pages, 
-1268947 bytes).
+1268946 bytes).
 PDF statistics:
  2913 PDF objects out of 2984 (max. 8388607)
  1492 named destinations out of 1728 (max. 500000)

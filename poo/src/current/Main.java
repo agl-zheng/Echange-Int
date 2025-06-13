@@ -3,9 +3,20 @@ package current ;
 // Main example of usage
 public class Main {
     public static void main(String[] args) {
-        PeopleManager handler = new PeopleManager("HalfStack") ;
+        /* Resolve this error of history containing exchanges from another package (v3, v4, current...)
+         * Exception in thread "main" java.lang.ClassCastException: class v4.Exchange cannot be cast to class current.Exchange (v4.Exchange and current.Exchange are in unnamed module of loader 'app')
+        at current.Exchange.historyHandler(Exchange.java:349)
+        at current.Exchange.evaluateAffinity(Exchange.java:148)
+        at current.Exchange.<init>(Exchange.java:52)
+        at current.CountryVisit.getBestExchangesBruteforce(CountryVisit.java:172)
+        at current.CountryVisit.getBestExchanges(CountryVisit.java:81)
+        at current.Main.main(Main.java:34)
+         *
+         * 
+         * by just clearing history and bans files/ */
 
-        //PeopleManager handler = new PeopleManager("StackOfStudents") ;
+        PeopleManager.clearSerializedFiles() ;
+        PeopleManager handler = new PeopleManager("HalfStack") ;
 
         // Disable checking to test faster
         PeopleManager.alwaysCheckCSVInputs = false ;
@@ -22,7 +33,7 @@ public class Main {
 
         handler.firstWillVisitSecond(2025, "germany", "iran");
         
-        handler.createVisits(); // 2. Calculs avec historique figé
+        handler.createVisits();
 
         int previousSize = -1 ;
         int currentSize = PeopleManager.history.size() ;
@@ -31,14 +42,12 @@ public class Main {
             for (CountryVisit c : handler.countryVisits) {
                 c.getBestExchanges();
                 handler.serializeExchanges();
-                //System.out.println("historique : " + PeopleManager.history);
             }
             currentSize = PeopleManager.history.size() ;
         }
 
         System.out.println("historique : " + PeopleManager.history);
         
-        // handler.serializeExchanges(); // 3. Mise à jour de l'historique APRÈS tous les calculs
         handler.exportCSV();
     }
 }

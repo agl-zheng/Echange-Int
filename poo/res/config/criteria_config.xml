@@ -5,7 +5,7 @@ You can modify these to make your own rules ! -->
     <!-- Basic rules -->
     <refuseAnimalAllergy>false</refuseAnimalAllergy>
     <minAge>14</minAge>
-    <maxAge>20</maxAge>
+    <maxAge>19</maxAge>
     
     <!-- Mandatory criteria rules -->
     <requireGenderSpecified>true</requireGenderSpecified>
@@ -13,7 +13,7 @@ You can modify these to make your own rules ! -->
     <refuseEmptyHistory>false</refuseEmptyHistory>
     
     <!-- Food constraint rules -->
-    <requireFoodConstraintIfSpecified>true</requireFoodConstraintIfSpecified>
+    <requireFoodConstraintIfSpecified>false</requireFoodConstraintIfSpecified>
     
     <!-- Coherence rule (allergic person must not have an animal) -->
     <refuseGuestAllergicIfHostHasAnimal>true</refuseGuestAllergicIfHostHasAnimal>

@@ -285,6 +285,21 @@ public class PeopleManager {
         this.updateLocalHistory();
     }
 
+    public static void clearSerializedFiles() {
+        try (FileOutputStream fos = new FileOutputStream(PeopleManager.SERIALIZED_VISIT_HISTORY_PATH)) {
+            // Opening the file output stream in write mode overwrites the existing file
+            // Since we don't write anything, the file gets cleared (emptied)
+        } catch (Exception e) {
+            e.printStackTrace(); // Print the stack trace if an exception occurs
+        }
+        try (FileOutputStream fos = new FileOutputStream(PeopleManager.SERIALIZED_BANNED_EXCHANGES_PATH)) {
+            // Opening the file output stream in write mode overwrites the existing file
+            // Since we don't write anything, the file gets cleared (emptied)
+        } catch (Exception e) {
+            e.printStackTrace(); // Print the stack trace if an exception occurs
+        }
+    }
+
     // Check if the exchange exists in history
     // Static so it can be used in CountryVisit
     public static boolean isInHistory(Exchange e1) {
